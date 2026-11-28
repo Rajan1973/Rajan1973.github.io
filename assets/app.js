@@ -93,7 +93,7 @@ async function boot() {
 const NAV = [
   { id: 'home', href: '#/', num: '01', label: "Today's close", count: () => '' },
   { id: 'report', href: '#/report', num: '02', label: 'Daily report', count: () => String(state.reports.length) },
-  { id: 'rotation', href: '#/rotation', num: '03', label: 'Rotation · RRG', count: () => 'live' },
+  { id: 'rotation', href: '#/rotation', num: '03', label: 'Rotation · RRG', count: () => 'weekly' },
   { id: 'sectors', href: '#/sectors', num: '04', label: 'Sector research', count: () => String(state.sectors.length) },
   { id: 'catalysts', href: '#/catalysts', num: '05', label: 'Stock catalysts', count: () => String(state.catalysts.length) },
   { id: 'archive', href: '#/archive', num: '06', label: 'Archive', count: () => String(state.reports.length) },
@@ -114,7 +114,7 @@ function sidebar() {
       el('a', { href: n.href, class: n.id === active ? 'active' : '' }, [
         el('span', { class: 'num', text: n.num }),
         el('span', { class: 'lbl', text: n.label }),
-        el('span', { class: 'cnt' }, n.id === 'rotation' ? [el('span', { class: 'live-dot' }), 'live'] : [n.count()]),
+        el('span', { class: 'cnt' }, [n.count()]),
       ])
     )),
     el('div', { class: 'sidebar-foot' }, [
