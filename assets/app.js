@@ -283,7 +283,7 @@ function viewRotation() {
     ]),
     el('div', { class: 'rrg-note', html:
       'Weekly Relative Rotation Graph — Nifty sectoral and broad-market indices, index constituents, and your own watchlists, measured against a benchmark. ' +
-      'Points read straight from the read-only RRG&nbsp;V2 dataset; the app does not recompute. ' +
+      'A weekly snapshot &mdash; week ending 27&nbsp;Nov&nbsp;2026 with a five-week trail. Points are read from a baked dataset, not fetched live; the app does not recompute. ' +
       '<a href="rotation/user-manual.html" target="_blank" rel="noopener">User manual ↗</a> · ' +
       '<a href="rotation/" target="_blank" rel="noopener">Open full-screen ↗</a>' }),
     el('iframe', { class: 'rrg-frame', src: 'rotation/', title: 'India RRG — Relative Rotation', loading: 'eager' }),

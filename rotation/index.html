@@ -53,8 +53,8 @@ main{padding:18px;min-width:0}.toolbar{display:flex;align-items:end;justify-cont
 <div class="layout">
 <aside>
 <div class="section"><div class="label">Benchmark</div><select id="benchmark"></select></div>
-<div class="section"><div class="label">Tail</div><input id="tail" type="range" min="2" max="12" value="6">
-<div class="range-row"><span>2 weeks</span><strong id="tailValue">6 weeks</strong><span>12</span></div></div>
+<div class="section"><div class="label">Tail</div><input id="tail" type="range" min="2" max="5" value="5">
+<div class="range-row"><span>2 weeks</span><strong id="tailValue">5 weeks</strong><span>5</span></div></div>
 <div class="section"><div class="label">Search</div><input id="search" placeholder="Index / sector…"></div>
 <div class="section"><div class="label">Nifty index drill-down</div><div id="indexList" class="index-list"></div></div>
 <div class="section"><div class="label">Show quadrants</div>
@@ -74,7 +74,7 @@ main{padding:18px;min-width:0}.toolbar{display:flex;align-items:end;justify-cont
 <div class="datebox">Completed trading week<br><strong id="dateLabel">—</strong></div>
 </div>
 <div class="card universe-strip"><div class="strip-head"><div><div class="strip-title" id="stripTitle">Indices shown on chart</div><div class="strip-hint">Select or clear names to control the graph</div></div><div><button id="showAll" class="chip">Show all</button> <button id="hideAll" class="chip">Hide all</button></div></div><div id="chips" class="chips"></div></div>
-<div class="card history"><div class="history-head"><div><div class="history-title">8-week Weekly RRG history</div><div class="history-sub">Drag to move the complete snapshot through Friday closes</div></div><div id="historyValue" class="history-value">—</div></div><input id="history" type="range" min="0" max="7" value="0" step="1" aria-label="Choose one of the past 8 weekly RRG snapshots"><div id="ticks" class="ticks"></div></div>
+<div class="card history"><div class="history-head"><div><div class="history-title">Weekly RRG history (6 Friday closes)</div><div class="history-sub">Drag to move the complete snapshot through Friday closes</div></div><div id="historyValue" class="history-value">—</div></div><input id="history" type="range" min="0" max="7" value="0" step="1" aria-label="Choose one of the past 8 weekly RRG snapshots"><div id="ticks" class="ticks"></div></div>
 <div class="card chart-card"><div id="chart" class="chart-wrap"><div class="loading">Loading RRG data…</div></div></div>
 <div class="underchart"><span>Click a point for details · tails show recent rotation</span><span id="coverage"></span></div>
 <div id="summary" class="summary"></div>
@@ -95,13 +95,32 @@ main{padding:18px;min-width:0}.toolbar{display:flex;align-items:end;justify-cont
 </div>
 <aside id="drawer" class="drawer" aria-label="Trading chart details" aria-hidden="true"><div class="drawer-head"><div><div class="drawer-kicker">TradingView Lite</div><div id="drawerTitle" class="drawer-title">Selected instrument</div></div><button id="drawerClose" class="drawer-close" type="button" aria-label="Close chart panel">×</button></div><div class="drawer-body"><iframe id="tvFrame" class="tv-frame" title="TradingView Lite chart" loading="lazy" src="about:blank"></iframe><div class="drawer-note">This TradingView chart is provided for visual reference. The RRG calculations remain powered by the read-only RRG V2 dataset.</div></div></aside>
 <script>
-const SUPA_URL="https://wtbufledttydooazwiuw.supabase.co";
-const SUPA_KEY="sb_publishable__y6D6M1arQpM0ebcjlyj4A_KLwWYrkE";
+const SNAPSHOT_URL="snapshot.json";
 const VERSION="v3-ema10-jdk-lasttd";
 let benchmarks=[], instruments=new Map(), rows=[], grouped={}, weeks=[], selected=null, activeUniverse=null, activeWatchlist=null, selectedIds=new Set(), zoomScale=1, watchlists=loadWatchlists();
 
 const $=id=>document.getElementById(id);
-async function api(path){const out=[];let start=0;while(true){const u=new URL(SUPA_URL+"/rest/v1/"+path);u.searchParams.set("offset",start);u.searchParams.set("limit",1000);const r=await fetch(u,{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});if(!r.ok)throw Error(await r.text());const batch=await r.json();out.push(...batch);if(batch.length<1000)return out;start+=1000}}
+let SNAP=null;
+// Served from a baked snapshot, not Supabase: one 280 KB file per visit instead of a multi-MB REST pull.
+// Filters PostgREST-style so the five call sites below are unchanged. A filter on a column the snapshot
+// does not carry (is_active, calculation_version) is already baked in, so it is skipped.
+async function api(path){
+ SNAP??=fetch(SNAPSHOT_URL,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(SNAPSHOT_URL+" "+r.status);return r.json()});
+ const SNAPSHOT=await SNAP;
+ const [table,qs]=path.split("?");
+ let rows=(SNAPSHOT[table]||[]).slice(),order=null;
+ for(const [k,v] of new URLSearchParams(qs||"")){
+  if(k==="select"||k==="offset"||k==="limit")continue;
+  if(k==="order"){order=v;continue}
+  if(rows.length&&!(k in rows[0]))continue;
+  if(v.startsWith("eq."))rows=rows.filter(r=>String(r[k])===v.slice(3));
+  else if(v.startsWith("gte."))rows=rows.filter(r=>String(r[k])>=v.slice(4));
+  else if(v.startsWith("in.(")){const set=new Set(v.slice(4,-1).split(","));rows=rows.filter(r=>set.has(String(r[k])))}
+  else throw Error("snapshot api: unsupported filter "+k+"="+v);
+ }
+ if(order){const [f,d]=order.split(".");rows.sort((a,b)=>(a[f]>b[f])-(a[f]<b[f]));if(d==="desc")rows.reverse()}
+ return rows;
+}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function tipDate(iso){const d=new Date(iso+"T00:00:00");if(isNaN(d))return iso;const n=d.getDate();const suf=(n%10==1&&n!=11)?"st":(n%10==2&&n!=12)?"nd":(n%10==3&&n!=13)?"rd":"th";return n+suf+" "+d.toLocaleString("en-US",{month:"short"})+" "+d.getFullYear()}
 function color(q){return q==="Leading"?"#2e8b57":q==="Improving"?"#2563eb":q==="Weakening"?"#b8860b":"#c94b4b";}
