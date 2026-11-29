@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Sector Corporate Catalyst Tracker | 01 Oct 2026 – 29 Nov 2026</title>
+<style>
+  :root {
+    --bg: #efe9df;
+    --panel: #fffdf9;
+    --panel2: #f7f4ee;
+    --text: #082342;
+    --muted: rgba(8,35,66,.7);
+    --border: rgba(8,35,66,.14);
+    --accent: #a8781a;
+    --pos: #256045;
+    --neg: #a8352a;
+    --chip: #f7f4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #061a33;
+      --panel: #0b2a4d;
+      --panel2: #0b2a4d;
+      --text: #efe9df;
+      --muted: rgba(239,233,223,.66);
+      --border: rgba(239,233,223,.16);
+      --accent: #d89b2b;
+      --pos: #7fc4a0;
+      --neg: #f0aca2;
+      --chip: #0b2a4d;
+    }
+  }
+  [data-theme="light"] {
+    --bg: #efe9df;
+    --panel: #fffdf9;
+    --panel2: #f7f4ee;
+    --text: #082342;
+    --muted: rgba(8,35,66,.7);
+    --border: rgba(8,35,66,.14);
+    --accent: #a8781a;
+    --pos: #256045;
+    --neg: #a8352a;
+    --chip: #f7f4ee;
+  }
+  [data-theme="dark"] {
+    --bg: #061a33;
+    --panel: #0b2a4d;
+    --panel2: #0b2a4d;
+    --text: #efe9df;
+    --muted: rgba(239,233,223,.66);
+    --border: rgba(239,233,223,.16);
+    --accent: #d89b2b;
+    --pos: #7fc4a0;
+    --neg: #f0aca2;
+    --chip: #0b2a4d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Work Sans", system-ui, sans-serif;
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  h1, h2, h3, .stock-name, header h1 {
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow, .pill, label, .chip, .stat span, .filters h2, .picks h2, button, select, input, .date {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 400;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--accent);
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 20px 80px; }
+  header h1 { margin: 0 0 6px; font-size: 28px; color: var(--text); }
+  header p { margin: 0; color: var(--muted); font-weight: 300; font-size: 14px; line-height: 1.4; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 7px 14px;
+    color: var(--muted);
+    letter-spacing: .12em;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+  .stat b { display: block; font-size: 20px; font-family: "IBM Plex Mono", monospace; color: var(--accent); font-weight: 500; }
+  .stat span { color: var(--muted); font-size: 11px; letter-spacing: .1em; }
+  .filters {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .filters h2 { margin: 0 0 12px; font-size: 12px; color: var(--accent); }
+  .grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .picks {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .picks h2 { margin: 0 0 8px; font-size: 13px; color: var(--pos); font-family: "Work Sans", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
+  .picks p { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-family: "Work Sans", sans-serif; }
+  .pick-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pick {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text);
+    font-family: "Work Sans", sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .pick b { color: var(--pos); font-weight: 600; }
+  .slate-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .slate-tab {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 16px;
+    font-family: "Work Sans", sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .slate-tab.active {
+    background: var(--accent);
+    color: #fffdf9;
+    border-color: var(--accent);
+  }
+  .slate-panel { display: none; }
+  .slate-panel.active { display: block; }
+  .chip.high { color: var(--pos); background: transparent; border-color: var(--pos); font-weight: 500; }
+  .chip.med { color: var(--accent); border-color: var(--accent); }
+  .chip.none { color: var(--neg); border-color: var(--neg); }
+  .chip.pos { color: var(--pos); border-color: var(--pos); }
+  .chip.negc { color: var(--neg); border-color: var(--neg); }
+  .card.highc { border-color: var(--pos); box-shadow: inset 3px 0 0 var(--pos); }
+  .card.neg { border-color: var(--neg); box-shadow: inset 3px 0 0 var(--neg); }
+  label { display: block; margin-bottom: 6px; }
+  select, input[type="search"] {
+    width: 100%;
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: "Work Sans", sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .filter-row { display: flex; gap: 12px; align-items: end; margin-top: 12px; flex-wrap: wrap; }
+  .toggle-wrap {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    min-height: 42px;
+  }
+  .toggle-wrap span { font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+  .toggle-wrap strong { color: var(--text); font-weight: 500; }
+  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; cursor: pointer;
+    background: var(--border); border-radius: 3px; transition: .2s;
+  }
+  .slider:before {
+    content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px;
+    background: var(--text); border-radius: 2px; transition: .2s;
+  }
+  .switch input:checked + .slider { background: var(--accent); }
+  .switch input:checked + .slider:before { transform: translateX(20px); background: var(--bg); }
+  button {
+    background: var(--accent);
+    color: #fffdf9;
+    border: 0;
+    border-radius: 3px;
+    padding: 10px 16px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: .15em;
+  }
+  .count { margin: 10px 2px 18px; color: var(--muted); font-size: 13px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .card h3 { margin: 0 0 6px; font-size: 21px; color: var(--text); line-height: 1.3; }
+  .card .stock-name, .card .chip.stock strong { color: var(--pos); font-weight: 600; }
+  .card.neg .stock-name, .card.neg .chip.stock strong { color: var(--neg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .chip {
+    background: var(--chip);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .06em;
+  }
+  .ann { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  details.analysis-block {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  details.analysis-block summary {
+    cursor: pointer;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .analysis ul { margin: 10px 0 8px; padding-left: 18px; color: var(--muted); }
+  .analysis li { margin-bottom: 4px; }
+  .analysis strong { color: var(--text); font-weight: 500; }
+  .action { color: var(--text); padding-top: 6px; border-top: 1px solid var(--border); }
+  .theme-toggle {
+    position: fixed; top: 16px; right: 16px; z-index: 10;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 12px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+  @media print { .filters, .theme-toggle, button { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Multi-Sector Corporate Catalyst Tracker</h1>
+    <p>Living EOD book (Modules A–E: BFSI, Pharma/Bio, Consumer/Auto/Ports/Cement/FMCG, IT Services, Exports/Chemicals). Coverage from 01 Oct 2026 through 29 Nov 2026. Includes Cumulative & Repeat Order/Capex Cluster rule (multi-announcement programs clearing ≥1.5% Rev, ≥2.0% PAT, or ≥₹500 Cr capex in aggregate). Evaluated via Playbook Formulas 1–7 (≥1.5% annualized revenue or ≥2.0% peak PAT, or ≥₹500 Cr one-off capex/recovery). High conviction rescored dynamically where a single catalyst or cumulative cluster achieves Tier-1 impact (ΔRev ≥10% or ΔPAT ≥10%).</p>
+  </header>
+
+  <div class="meta">
+    <span class="pill">Window: 01 Oct 2026 – 29 Nov 2026</span>
+    <span class="pill">Modules A–E (Playbook Formulas 1–7)</span>
+    <span class="pill">Hurdle: ≥1.5% Rev / ≥2.0% PAT</span>
+    <span class="pill">EOD Update: 6:00 PM IST</span>
+  </div>
+
+  <div class="stats" id="stats-bar">
+    <div class="stat"><b id="stat-total">0</b><span>Events passing hurdle</span></div>
+    <div class="stat"><b id="stat-posneg">0 / 0</b><span>Positive / Negative</span></div>
+    <div class="stat"><b id="stat-high">0</b><span>Tier-1 High-conviction names</span></div>
+    <div class="stat"><b>1.5% / 2.0%</b><span>Revenue / PAT hurdle</span></div>
+  </div>
+
+  <section class="picks" id="picks">
+    <div class="slate-tabs" style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+      <button type="button" class="slate-tab active" data-tab="high">High conviction (Tier 1)</button>
+      <button type="button" class="slate-tab" data-tab="multi">Multi-entry stocks</button>
+      <button type="button" class="slate-tab" data-tab="indtheme">Top module / theme</button>
+      <label class="toggle-wrap" style="display:inline-flex; margin-left:auto; min-height:36px; padding:6px 12px;">
+        <span>Mode</span>
+        <strong id="indThemeLabel">Sector / Module</strong>
+        <span class="switch">
+          <input type="checkbox" id="indThemeToggle" aria-label="Toggle sector or theme">
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+    <div id="panel-high" class="slate-panel active">
+      <h2>Tier 1 High-Conviction Slate (ΔRev ≥ 10% or ΔPAT ≥ 10%)</h2>
+      <p>Playbook Tier-1 stocks where either a single transformative catalyst or a cumulative multi-month cluster generates ≥10.0% annualized Revenue or ≥10.0% peak-year PAT accretion.</p>
+      <div class="pick-row" id="high-picks"></div>
+    </div>
+    <div id="panel-multi" class="slate-panel">
+      <h2>Top multi-entry stocks</h2>
+      <p>Stocks with recurring monthly/quarterly telemetry prints compounding Revenue/PAT impact. Click to filter.</p>
+      <div class="pick-row" id="multi-picks"></div>
+    </div>
+    <div id="panel-indtheme" class="slate-panel">
+      <h2>Top sector / theme</h2>
+      <p>Most active non-order-book sector or catalyst theme since 01 Oct 2026. Toggle mode and click to filter.</p>
+      <div class="pick-row" id="indtheme-picks"></div>
+    </div>
+  </section>
+
+  <section class="filters">
+    <h2>Filters</h2>
+    <div class="grid5">
+      <div>
+        <label for="industry">Sector / Module</label>
+        <select id="industry">
+          <option value="all">All sectors</option>
+        </select>
+      </div>
+      <div>
+        <label for="category">Catalyst Category</label>
+        <select id="category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div>
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="all">All themes</option>
+        </select>
+      </div>
+      <div>
+        <label for="stock">Stock</label>
+        <select id="stock">
+          <option value="all">All stocks</option>
+        </select>
+      </div>
+      <div>
+        <label for="conviction">Playbook Tier</label>
+        <select id="conviction">
+          <option value="all">All tiers</option>
+          <option value="High">Tier 1: High Conviction</option>
+          <option value="Medium">Tier 2: Medium Impact</option>
+          <option value="None">Tier 4: High Negative</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-row">
+      <div style="flex:1;min-width:220px">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Search stock, HS code, FDA, NIM, APE, TCV, Formula…">
+      </div>
+      <div>
+        <label>Detail view</label>
+        <label class="toggle-wrap" for="expandDetails">
+          <span>Formula / PAT / risk / action</span>
+          <strong id="expandLabel">Collapsed</strong>
+          <span class="switch">
+            <input type="checkbox" id="expandDetails" aria-label="Expand analysis details">
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+      <div class="sort-wrap">
+        <label>Sort</label>
+        <label class="toggle-wrap" for="sortToggle">
+          <span>Order</span>
+          <strong id="sortLabel">Latest first</strong>
+          <span class="switch">
+            <input type="checkbox" id="sortToggle" aria-label="Toggle sort order">
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+      <button type="button" onclick="resetFilters()">Reset</button>
+    </div>
+  </section>
+
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+
+  <footer>
+    Sources: NSE/BSE Reg 30 filings, RBI Form A & Sectoral Credit releases, US FDA Inspection/ANDA databases, IRDAI monthly NBP/APE tables, Ministry of Commerce & DGCI&S 8-digit HS export telemetry, AMFI/CDSL monthly prints, and company operational updates (01 Oct – 29 Nov 2026).
+    Methodology: Playbook Formulas 1–7 (PLAYBOOK-CATALYST-ANALYSIS-V1). Hurdle: ≥1.5% annualized Net Revenue impact OR ≥2.0% peak-year PAT impact (or ≥₹500 Cr one-off capex/bad-debt recovery). Tier 1 High Conviction requires ΔRev ≥10% or ΔPAT ≥10% (single event or cumulative stock cluster). Not investment advice.
+  </footer>
+</div>
+
+<script>
+const events = [
+  {
+    "date": "2026-11-27",
+    "stock": "Zydus Lifesciences",
+    "ticker": "ZYDUSLIFE",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA Regulatory Action",
+    "theme": "US FDA Complete Response Letter / Plant Remediation",
+    "sentiment": "Negative",
+    "title": "Receives US FDA Complete Response Letter (CRL) for Saroglitazar NDA linked to Moraiya facility remediation",
+    "announcement": "27 Nov 2026. Reg 30 Filing: US FDA issued a Complete Response Letter (CRL) for Zydus Lifesciences' New Drug Application (NDA) for saroglitazar (for primary biliary cholangitis), tied to ongoing review of remediation for five Form 483 observations from the October 2026 Moraiya plant inspection. Delays planned March 2027 US launch.",
+    "revPct": -3.2,
+    "patPct": -5.4,
+    "impact": "Formula 5 (Downside Delay): Postpones ramp of a >$200M peak US specialty asset (-3.2% annualized forward revenue trajectory vs consensus). Confidence HIGH.",
+    "pat": "-5.4% peak-year PAT downside as ~$100M annual commercial/field-force pre-launch spend continues without offsetting product revenue. Clears ≥2.0% downside hurdle. Confidence HIGH.",
+    "risk": "Extended Moraiya inspection classification timeline pushing US commercial launch beyond FY28.",
+    "action": "Tier 4 High Negative (Score 0). Flagged for immediate portfolio WAS audit and Moraiya remediation tracking.",
+    "conv": 0
+  },
+  {
+    "date": "2026-11-27",
+    "stock": "Lupin",
+    "ticker": "LUPIN",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA ANDA / 505(b)(2) Approval",
+    "theme": "Complex Hospital Injectables & Cumulative US Pipeline",
+    "sentiment": "Positive",
+    "title": "Secures US FDA 505(b)(2) approval for ready-to-dilute single-dose Dalbavancin Injection (500 mg/5 mL)",
+    "announcement": "27 Nov 2026. Reg 30 Product Approval: Received US FDA approval via the 505(b)(2) pathway for Dalbavancin Injection (500 mg/5 mL single-dose vial), a ready-to-dilute formulation referencing AbbVie's Dalvance for acute bacterial skin and skin structure infections (ABSSSI).",
+    "revPct": 1.6,
+    "patPct": 2.8,
+    "impact": "Formula 5 & Cumulative Cluster Rule: Adds +1.6% annualized US institutional injectable revenue, compounding with Lupin's 21 Nov 2026 180-day respiratory inhaler approval (+6.5% cumulative US revenue uplift). Confidence HIGH.",
+    "pat": "+2.8% incremental peak-year PAT accretion (+15.6% cumulative stock PAT impact across November US FDA approvals). Confidence HIGH.",
+    "risk": "Hospital GPO contracting timelines and generic Dalvance competition.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +6.5% Rev / +15.6% PAT). Score 9.",
+    "conv": 9
+  },
+  {
+    "date": "2026-11-27",
+    "stock": "Piramal Pharma",
+    "ticker": "PPLPHARMA",
+    "industry": "Module B: Pharma & Bio",
+    "category": "CDMO / Guidance Upgrade",
+    "theme": "Biosecure Act / China+1 CDMO",
+    "sentiment": "Positive",
+    "title": "Hikes FY27 revenue growth guidance by +450 bps to 19.5% on CDMO traction & late-stage pipeline",
+    "announcement": "27 Nov 2026. Reg 30 / Corporate Update: Piramal Pharma raised its full-year FY27 revenue growth guidance by 450 bps to 19.5% (19–20% range), backed by strong CDMO order book conversion, late-stage commercial pipeline expansion, and high-value complex manufacturing investments.",
+    "revPct": 4.5,
+    "patPct": 8.2,
+    "impact": "Formula 1 / Guidance Revision: +450 bps top-line guidance upgrade adds ~₹414 Cr incremental annualized revenue (+4.5% vs base). Clears ≥1.5% hurdle by 3x. Confidence HIGH.",
+    "pat": "+8.2% peak-year PAT accretion as incremental CDMO utilization flows through at ~22–25% incremental EBITDA margins. Confidence HIGH.",
+    "risk": "Secondary PE block-deal supply overhang and US biotech funding normalization.",
+    "action": "Tier 2 Medium-High (Score 7). Strong CDMO operational inflection; monitor for follow-on contract wins to push into Tier 1.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-27",
+    "stock": "CDSL",
+    "ticker": "CDSL",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Regulatory Product Expansion",
+    "theme": "Exchange Options & Demat Surge",
+    "sentiment": "Positive",
+    "title": "RBI approves launch of Corporate Bond Index Futures, expanding institutional clearing & depository velocity",
+    "announcement": "27 Nov 2026. Regulatory & Exchange Update: RBI granted approval to introduce Corporate Bond Index Futures for market participants, broadening fixed-income derivatives participation across exchanges and depositories.",
+    "revPct": 1.6,
+    "patPct": 2.4,
+    "impact": "Cumulative Cluster Rule: Adds +1.6% incremental annualized institutional clearing/depository fee potential, compounding onto CDSL's +6.8% Oct demat velocity print (+8.4% cumulative Rev). Confidence MEDIUM-HIGH.",
+    "pat": "+2.4% incremental peak-year PAT accretion (+12.8% cumulative stock PAT impact across Oct–Nov cluster). Confidence MEDIUM-HIGH.",
+    "risk": "Gradual institutional liquidity ramp-up in corporate bond derivatives.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +8.4% Rev / +12.8% PAT). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-25",
+    "stock": "Suzlon Energy",
+    "ticker": "SUZLON",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Cumulative Capex / Capacity Cluster",
+    "theme": "Wind Blade Manufacturing & Tamil Nadu Expansion",
+    "sentiment": "Positive",
+    "title": "Lays foundation stone for 1 GW smart wind turbine blade factory in Thoothukudi (₹200 Cr phased capex)",
+    "announcement": "25 Nov 2026. Reg 30 / Press Release: Laid foundation stone for a 1 GW AI-enabled smart wind turbine blade manufacturing facility in Thoothukudi, Tamil Nadu with ₹200 Cr capex (12-month commissioning). Part of Suzlon's multi-state manufacturing expansion program alongside new blade/nacelle lines in MP and Rajasthan (>₹650 Cr cumulative FY27 capex).",
+    "revPct": 4.2,
+    "patPct": 6.4,
+    "impact": "Cumulative Capex Rule: Standalone ₹200 Cr capex is <₹500 Cr, but combined with Suzlon's concurrent MP/Rajasthan blade capacity additions (>₹650 Cr cumulative capex) unlocks 1 GW incremental execution (+4.2% annualized revenue). Confidence HIGH.",
+    "pat": "Formula 1 / Capacity Leverage: +6.4% peak-year PAT accretion as localized coastal blade manufacturing cuts logistics cost to Southern/export wind sites. Confidence MEDIUM-HIGH.",
+    "risk": "12-month plant commissioning schedule and wind auction grid connectivity delays.",
+    "action": "Tier 2 Medium (Score 7). Captured under Cumulative Capex & Repeat Capacity Expansion Rule.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-24",
+    "stock": "Kalyan Jewellers India",
+    "ticker": "KALYANKJIL",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Pre-Quarterly Business Update",
+    "theme": "Retail Store & SSSG Expansion",
+    "sentiment": "Positive",
+    "title": "Q2 Standalone Revenue surges 39% YoY driven by customs duty cut and 24 net showroom additions",
+    "announcement": "24 Nov 2026. Reg 30 Operational Update: Kalyan Jewellers reported 39% YoY growth in standalone Indian revenue for Q2. Same-store footfalls expanded 35% following basic customs duty reduction on gold from 15% to 6%. Inaugurated 24 new showrooms across India and Middle East.",
+    "revPct": 8.5,
+    "patPct": 11.2,
+    "impact": "+8.5% annualized consolidated revenue impact on ₹5,200 Cr Q2 base. Clears ≥1.5% hurdle by 5.6x. Confidence HIGH.",
+    "pat": "+11.2% peak-year PAT accretion from operating leverage and franchise FOCO showroom mix. Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Gold price volatility and inventory replenishment working capital intensity.",
+    "action": "Tier 1 High Impact (Score 9). Strong single-catalyst revenue/PAT inflection.",
+    "conv": 9
+  },
+  {
+    "date": "2026-11-22",
+    "stock": "Kaynes Technology India",
+    "ticker": "KAYNES",
+    "industry": "Module D: IT Services & Tech",
+    "category": "Cumulative Capex / Capacity Cluster",
+    "theme": "OSAT & High-Density PCB Phased Expansion",
+    "sentiment": "Positive",
+    "title": "Commissions Phase-2 ₹240 Cr high-density interconnect (HDI) PCB line in Mysuru (cumulative ₹620 Cr cluster)",
+    "announcement": "22 Nov 2026. Reg 30 Operational Update: Commissioned Phase-2 HDI PCB manufacturing expansion (₹240 Cr capex) at Mysuru, following October's ₹380 Cr Sanand OSAT cleanroom equipment milestone (₹620 Cr cumulative 60-day capex deployment).",
+    "revPct": 5.4,
+    "patPct": 7.6,
+    "impact": "Cumulative Capex Rule: Standalone ₹240 Cr phase falls below ₹500 Cr, but cumulative 60-day capex of ₹620 Cr clears the ≥₹500 Cr threshold and adds +5.4% annualized revenue capacity. Confidence HIGH.",
+    "pat": "+7.6% peak-year PAT accretion from higher-margin backward-integrated PCB & OSAT assembly. Confidence MEDIUM-HIGH.",
+    "risk": "Qualification cycle timelines with automotive and industrial export clients.",
+    "action": "Tier 2 Medium-High (Score 7). Captured via Cumulative Phased Capex Rule.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-21",
+    "stock": "Lupin",
+    "ticker": "LUPIN",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA ANDA / 180-Day Exclusivity",
+    "theme": "Complex Respiratory / Inhalation Exclusivity",
+    "sentiment": "Positive",
+    "title": "Receives final US FDA approval with 180-day exclusivity for complex respiratory inhaler ($380M brand sales)",
+    "announcement": "21 Nov 2026. Reg 30 Product Approval: US FDA granted final ANDA approval with 180-day CGT/FTF exclusivity for a complex inhalation product with $380M annual US innovator sales.",
+    "revPct": 4.9,
+    "patPct": 12.8,
+    "impact": "Formula 5: ($380M × 40% generic ASP × 35% share) = $53.2M (₹447 Cr) peak annualized sales = +4.9% of revenue. Confidence HIGH.",
+    "pat": "Formula 5: ₹447 Cr × 42% exclusivity net margin = ₹187.7 Cr PAT = +12.8% of trailing PAT (₹1,465 Cr). Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Authorized generic entry by innovator during 180-day window.",
+    "action": "Tier 1 High Impact (Score 9). Transformative US specialty/inhalation launch.",
+    "conv": 9
+  },
+  {
+    "date": "2026-11-20",
+    "stock": "Angel One",
+    "ticker": "ANGELONE",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Capital Market Velocity (ADTV)",
+    "theme": "Retail Broking & F&O Market Share",
+    "sentiment": "Positive",
+    "title": "Oct F&O ADTV up +26% YoY; client base crosses 28.4M with +4.2 lakh monthly net additions",
+    "announcement": "20 Nov 2026. Monthly Business & Depository Telemetry: Angel One reported 26% YoY growth in F&O Average Daily Turnover (ADTV) and 4.2 lakh gross client additions in October 2026, clearing the ≥15% YoY ADTV hurdle.",
+    "revPct": 4.8,
+    "patPct": 6.9,
+    "impact": "Formula 3A (Capital Market Velocity): +4.8% annualized broking & margin-funding revenue uplift. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+6.9% peak-year PAT accretion driven by digital operating leverage and MTF book expansion. Confidence HIGH.",
+    "risk": "SEBI weekly expiry rationalization and higher exchange transaction charges.",
+    "action": "Tier 2 Medium (Score 7). High Conviction via cumulative Oct-Nov broking cluster.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-19",
+    "stock": "Godrej Consumer Products",
+    "ticker": "GODREJCP",
+    "industry": "Module C: Consumer & Retail",
+    "category": "FMCG Commodity Spread Deflation",
+    "theme": "Palm Oil & Input Deflation Margin Boost",
+    "sentiment": "Positive",
+    "title": "Bursa Malaysia CPO futures drop -14% over 30 days, unlocking ~220 bps gross margin expansion",
+    "announcement": "19 Nov 2026. Commodity Spread Telemetry: Crude Palm Oil (CPO) and PFAD prices declined 14% over a 30-day rolling window (clearing the ≥10% deflation trigger), directly cutting soap raw material costs (35% of COGS).",
+    "revPct": 0.0,
+    "patPct": 13.0,
+    "impact": "Formula 4: Direct Gross Margin expansion of +220 bps on ₹14,200 Cr annual sales = ₹312.4 Cr savings. Confidence HIGH.",
+    "pat": "Formula 4: ₹312.4 Cr × (1 - 0.25) = ₹234.3 Cr PAT addition = +13.0% of trailing PAT (₹1,800 Cr). Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Competitive price cuts passed on to consumers in personal wash.",
+    "action": "Tier 1 High Impact (Score 8). Massive raw material spread tailwind.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-19",
+    "stock": "Suzlon Energy",
+    "ticker": "SUZLON",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Repeat Order / Capacity Cluster",
+    "theme": "Wind Blade Manufacturing & Tamil Nadu Expansion",
+    "sentiment": "Positive",
+    "title": "Secures 201.6 MW repeat wind turbine order from Oyster Renewable (cumulative 60-day intake >650 MW)",
+    "announcement": "19 Nov 2026. Reg 30 Order Update: Received repeat order for 64 S144 wind turbine generators (201.6 MW) from Oyster Renewable Energy in Madhya Pradesh, taking cumulative 60-day repeat C&I/IPP orders past 650 MW.",
+    "revPct": 6.8,
+    "patPct": 8.9,
+    "impact": "Formula 1 (Cumulative Cluster): Combined 60-day repeat wind orders (>650 MW / ~₹3,900 Cr) lift annualized revenue visibility by +6.8% (+11.0% cumulative with Thoothukudi 1 GW expansion). Confidence HIGH.",
+    "pat": "+8.9% peak-year PAT accretion (+15.3% cumulative stock PAT impact across cluster). Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Right-of-way (RoW) and land acquisition pacing at C&I customer sites.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +11.0% Rev / +15.3% PAT). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-18",
+    "stock": "Computer Age Management Services",
+    "ticker": "CAMS",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "AMFI Monthly SIP & AUM Telemetry",
+    "theme": "Mutual Fund RTA & SIP Compounding",
+    "sentiment": "Positive",
+    "title": "AMFI Oct Data: Equity AUM surges +31% YoY; monthly SIP book hits record ₹26,100 Cr",
+    "announcement": "18 Nov 2026. AMFI Monthly Telemetry: Industry equity mutual fund AUM rose 31% YoY in October 2026 alongside record ₹26,100 Cr monthly SIP flows, lifting CAMS' serviced equity AUM share.",
+    "revPct": 3.5,
+    "patPct": 5.4,
+    "impact": "Formula 3A: +3.5% annualized asset-based fee revenue growth above baseline. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+5.4% peak-year PAT impact due to ~45% EBITDA margin structure on incremental equity AUM. Confidence HIGH.",
+    "risk": "Telescopic TER fee slab step-downs on large schemes.",
+    "action": "Tier 2 Medium (Score 7). Structural SIP inflow tailwind.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-18",
+    "stock": "Granules India",
+    "ticker": "GRANULES",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "API Export Realization & Volume",
+    "sentiment": "Positive",
+    "title": "Oct DGCI&S Paracetamol API (HS 29222933) export volume jumps +28% YoY with +16% $/kg realization",
+    "announcement": "18 Nov 2026. Ministry of Commerce / DGCI&S 8-digit HS Code Telemetry: Monthly export shipments under HS 29222933 (Paracetamol API) rose 28% YoY in metric tonnage while average FOB realization expanded 16% over a 30-day window, directly mapping to Granules India's dominant domestic export share.",
+    "revPct": 4.2,
+    "patPct": 11.4,
+    "impact": "Formula 6: +4.2% annualized revenue uplift from combined volume and $/kg pricing power. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "Formula 6: 75% flow-through margin on $/kg realization hike yields +11.4% peak-year PAT impact. Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Input PAP (Para-Aminophenol) cost fluctuations and European customer restocking normalization.",
+    "action": "Tier 1 High Impact (Score 9). Clears both ≥20% volume and ≥15% realization chemical export hurdles.",
+    "conv": 9
+  },
+  {
+    "date": "2026-11-18",
+    "stock": "Trent",
+    "ticker": "TRENT",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Repeat Store Rollout Cluster",
+    "theme": "Retail Store & SSSG Expansion",
+    "sentiment": "Positive",
+    "title": "Adds 18 new Zudio & 4 Westside stores in Oct–Nov festive cluster (cumulative 54 H2 additions)",
+    "announcement": "18 Nov 2026. Reg 30 Store Footprint Update: Opened 22 net stores across tier-2/3 cities in Oct–Nov (~₹195 Cr cumulative store capex), compounding on Q2's 32-store rollout to accelerate H2 square-footage growth.",
+    "revPct": 3.8,
+    "patPct": 5.4,
+    "impact": "Cumulative Footprint Rule: +3.8% incremental annualized revenue on top of Q2's +7.4% run-rate beat (+11.2% cumulative Rev). Confidence HIGH.",
+    "pat": "+5.4% incremental peak-year PAT (+16.2% cumulative stock PAT impact). Confidence HIGH.",
+    "risk": "Store maturation drag in newer tier-3 micro-markets.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +11.2% Rev / +16.2% PAT). Score 9.",
+    "conv": 9
+  },
+  {
+    "date": "2026-11-17",
+    "stock": "Coforge",
+    "ticker": "COFORGE",
+    "industry": "Module D: IT Services & Tech",
+    "category": "Mega TCV Deal Win",
+    "theme": "BFS & Travel Cloud Transformation",
+    "sentiment": "Positive",
+    "title": "Signs $140M (₹1,175 Cr) 4-year core platform modernization deal with North American BFS client",
+    "announcement": "17 Nov 2026. Reg 30 Deal Win Disclosure: Coforge secured a binding 4-year TCV contract worth $140M ($35M ACV) for cloud-native core banking and AI operations transformation.",
+    "revPct": 2.7,
+    "patPct": 3.8,
+    "impact": "Formula 1: ACV of $35M = 2.7% of trailing annual revenue ($1.29B), clearing ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+3.8% peak-year PAT contribution from offshore delivery ramp. Confidence HIGH.",
+    "risk": "Upfront transition costs in first two quarters of execution.",
+    "action": "Tier 2 Medium-High (Score 7). High-visibility multi-year BFS anchor deal.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-17",
+    "stock": "IOL Chemicals and Pharmaceuticals",
+    "ticker": "IOLCP",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "API Export Realization & Volume",
+    "sentiment": "Positive",
+    "title": "Oct DGCI&S Ibuprofen API (HS 29163990) export realization jumps +19% QoQ with +22% volume growth",
+    "announcement": "17 Nov 2026. DGCI&S TradeStat 8-Digit HS Telemetry: Export shipments under HS 29163990 (Ibuprofen API) expanded 22% YoY while FOB realizations climbed 19% over 30 days, directly mapping to IOL Chemicals' ~35% global market share.",
+    "revPct": 5.6,
+    "patPct": 14.2,
+    "impact": "Formula 6: +5.6% annualized revenue uplift across Ibuprofen exports. Confidence HIGH.",
+    "pat": "Formula 6: High fixed-cost absorption drives +14.2% peak-year PAT expansion on low trailing base. Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Isobutylbenzene (IBB) raw material price spikes.",
+    "action": "Tier 1 High Impact (Score 8). Strong API realization inflection.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-16",
+    "stock": "Laurus Labs",
+    "ticker": "LAURUSLABS",
+    "industry": "Module B: Pharma & Bio",
+    "category": "CDMO / Supply Agreement",
+    "theme": "Biosecure Act / China+1 CDMO",
+    "sentiment": "Positive",
+    "title": "Signs multi-year commercial API & intermediate supply pact with European innovator; ₹540 Cr capex",
+    "announcement": "16 Nov 2026. Reg 30 Filing: Executed a binding multi-year commercial CDMO manufacturing contract with a global pharma major for Phase III/commercial oncology molecules, backed by ₹540 Cr dedicated Vizag capex.",
+    "revPct": 5.4,
+    "patPct": 11.5,
+    "impact": "Formula 1: Annualized CDMO ramp +5.4% of revenue; clears ≥₹500 Cr capex threshold. Confidence HIGH.",
+    "pat": "+11.5% peak-year PAT accretion as CDMO mix shifts from low-margin ARV APIs to high-margin custom synthesis. Confidence MEDIUM-HIGH.",
+    "risk": "Capex execution timeline and regulatory audit clearance.",
+    "action": "Tier 1 High Impact (Score 8). Major China+1 CDMO inflection.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-16",
+    "stock": "Marico",
+    "ticker": "MARICO",
+    "industry": "Module C: Consumer & Retail",
+    "category": "FMCG Commodity Spread Deflation",
+    "theme": "Copra & Edible Oil Spread Expansion",
+    "sentiment": "Positive",
+    "title": "Safflower/rice bran oil & packaging PET resin drop -12% over 30 days; +160 bps gross margin relief",
+    "announcement": "16 Nov 2026. Commodity Spread Telemetry: Edible oil inputs and PET packaging resin fell 12% over 30 days while Parachute copra realizations held firm, driving 160 bps gross margin expansion.",
+    "revPct": 0.0,
+    "patPct": 7.6,
+    "impact": "Formula 4: +160 bps gross margin expansion on ₹9,800 Cr sales = ₹156.8 Cr gross profit gain. Confidence HIGH.",
+    "pat": "Formula 4: ₹156.8 Cr × 0.75 = ₹117.6 Cr PAT = +7.6% of trailing PAT (₹1,540 Cr). Clears ≥2.0% hurdle by 3.8x. Confidence HIGH.",
+    "risk": "Higher A&P reinvestment absorbing part of gross margin gains.",
+    "action": "Tier 2 Medium-High (Score 7). Strong FMCG input deflation play.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-15",
+    "stock": "Clean Science and Technology",
+    "ticker": "CLEAN",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "Specialty Chemical Monopoly",
+    "sentiment": "Positive",
+    "title": "MEHQ & Guaiacol (HS 29095090) monthly export volumes expand +24% YoY on European restocking",
+    "announcement": "15 Nov 2026. Ministry of Commerce Quick Estimates & DGCI&S Port Manifests: Exports under HS 29095090 (MEHQ, BHA & Guaiacol) expanded 24% YoY in October 2026 with steady $/kg spreads, signaling end of agrochemical/polymer destocking for Clean Science.",
+    "revPct": 3.8,
+    "patPct": 5.5,
+    "impact": "Formula 6: +3.8% annualized revenue contribution across core performance chemicals. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+5.5% peak-year PAT accretion driven by proprietary catalytic process margins (~40% EBITDA). Confidence MEDIUM-HIGH.",
+    "risk": "Phenol feedstock spread compression or slower HALS ramp-up.",
+    "action": "Tier 2 Medium-High (Score 7). Tier-1 chemical export volume trigger confirmed.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-15",
+    "stock": "Jubilant Ingrevia",
+    "ticker": "JUBLINGREA",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "Pyridine & Agrochemical Intermediates",
+    "sentiment": "Positive",
+    "title": "Pyridine & Picolines (HS 29333100) Oct export volume jumps +26% YoY; realization up +15.5%",
+    "announcement": "15 Nov 2026. Ministry of Commerce & DGCI&S 8-Digit HS Code Data: Monthly exports of Pyridine and Beta-Picoline (HS 29333100) rose 26% YoY with +15.5% $/kg price recovery, directly benefiting global leader Jubilant Ingrevia.",
+    "revPct": 4.1,
+    "patPct": 8.9,
+    "impact": "Formula 6: +4.1% annualized revenue uplift in Specialty Chemicals. Confidence HIGH.",
+    "pat": "Formula 6: 70% flow-through on realization spike yields +8.9% peak-year PAT impact. Confidence HIGH.",
+    "risk": "Acetic acid feedstock volatility and global agrochemical inventory overhang.",
+    "action": "Tier 2 Medium-High (Score 7). Clears both ≥20% volume and ≥15% price hurdles.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-14",
+    "stock": "Bank of Baroda",
+    "ticker": "BANKBARODA",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "NCLT Stressed Asset Recovery",
+    "theme": "Written-Off Bad Debt Recovery",
+    "sentiment": "Positive",
+    "title": "Receives ₹845 Cr cash recovery from NCLT resolution of 100%-provided infrastructure account",
+    "announcement": "14 Nov 2026. Reg 30 Disclosure: Bank realized ₹845 Cr in net cash proceeds from NCLT resolution of a fully written-off power/infra exposure. Flows directly to PBT via credit cost write-back.",
+    "revPct": 0.0,
+    "patPct": 3.6,
+    "impact": "Formula 3B: Exceeds ₹500 Cr one-off recovery threshold (₹845 Cr cash inflow). Confidence HIGH.",
+    "pat": "Formula 3B: ₹845 Cr × (1 - 0.25) = ₹633.8 Cr net PAT addition = +3.6% of trailing PAT (₹17,600 Cr). Clears ≥2.0% hurdle. Confidence HIGH.",
+    "risk": "One-off treasury/credit write-back rather than core NII expansion.",
+    "action": "Tier 2 Medium (Score 7). Direct book-value and ROE boost.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-13",
+    "stock": "Dixon Technologies",
+    "ticker": "DIXON",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Repeat Order / Capacity Cluster",
+    "theme": "Smartphone & IT Hardware PLI Ramp",
+    "sentiment": "Positive",
+    "title": "Noida smartphone facility ramps +1.2M monthly export units via two repeat global OEM mandates",
+    "announcement": "13 Nov 2026. Reg 30 Business Update: Executed two repeat EMS manufacturing addenda (~₹280 Cr phased line capex) adding 1.2 million smartphones/month capacity for global export brands.",
+    "revPct": 6.2,
+    "patPct": 8.1,
+    "impact": "Cumulative Cluster Rule: Repeat OEM manufacturing addenda + ₹280 Cr line capex lift annualized revenue by +6.2%. Clears ≥1.5% hurdle by 4x. Confidence HIGH.",
+    "pat": "+8.1% peak-year PAT accretion from PLI incentive capture and component localization. Confidence HIGH.",
+    "risk": "Thin EMS assembly margins (~3.8–4.2% EBITDA) if component localization lags.",
+    "action": "Tier 2 Medium-High (Score 7). Strong repeat OEM volume cluster.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-12",
+    "stock": "Divi's Laboratories",
+    "ticker": "DIVISLAB",
+    "industry": "Module B: Pharma & Bio",
+    "category": "CDMO / Supply Agreement",
+    "theme": "Biosecure Act / China+1 CDMO",
+    "sentiment": "Positive",
+    "title": "Multi-year commercial CDMO supply agreement with global innovator backed by ₹650 Cr dedicated capex",
+    "announcement": "12 Nov 2026. Reg 30 Filing: Entered into a binding long-term commercial manufacturing and supply agreement with a global innovator pharmaceutical company for late-stage/commercial APIs. Backed by ₹650 Cr dedicated capacity expansion at Unit-III.",
+    "revPct": 5.1,
+    "patPct": 7.8,
+    "impact": "+5.1% annualized revenue visibility at full utilization; exceeds ₹500 Cr capex hurdle. Confidence HIGH.",
+    "pat": "+7.8% peak-year PAT impact from high-margin custom synthesis mix. Confidence HIGH.",
+    "risk": "18–24 month capex commissioning timeline and regulatory validation.",
+    "action": "Tier 2 Medium-High (Score 7). Major China+1 custom synthesis anchor contract.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-11",
+    "stock": "Dalmia Bharat",
+    "ticker": "DALBHARAT",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Cement Dealer Price Radar",
+    "theme": "East & South Cement Price Recovery",
+    "sentiment": "Positive",
+    "title": "Sustained ₹19/bag dealer price hike across East & South markets held for 30 days",
+    "announcement": "11 Nov 2026. Cement Channel Telemetry: Dealer checks across East and South India confirm a ₹19 per 50kg bag price increase sustained over 30 days post-monsoon, alongside lower imported petcoke costs.",
+    "revPct": 4.5,
+    "patPct": 16.4,
+    "impact": "Formula 7: ₹19/bag × (1 - 0.15) / 0.05 = +₹323/tonne net realization hike (+4.5% revenue). Confidence HIGH.",
+    "pat": "Formula 7: 30 MT volume × ₹323/T × 0.75 = ₹726 Cr PAT impact on low base (+16.4% peak PAT). Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Regional price rollbacks if East India capacity additions pressure utilization.",
+    "action": "Tier 1 High Impact (Score 8). High operating leverage to cement price hikes.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-10",
+    "stock": "BSE Limited",
+    "ticker": "BSE",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Capital Market Velocity (ADTV)",
+    "theme": "Exchange Options & Demat Surge",
+    "sentiment": "Positive",
+    "title": "Oct NSE/BSE Options ADTV & CDSL active demat additions surge +34% YoY (2nd consecutive month)",
+    "announcement": "10 Nov 2026. AMFI & Depository / Exchange Monthly Telemetry: Sustained 30-day equity derivatives ADTV expanded 34% YoY in October 2026 alongside 3.8 million net new active demat accounts across CDSL/NSDL, well above the ≥15% YoY hurdle.",
+    "revPct": 6.4,
+    "patPct": 9.2,
+    "impact": "+6.4% annualized transaction revenue uplift for BSE on sustained index options market share. Confidence HIGH.",
+    "pat": "+9.2% peak-year PAT impact due to high operating leverage in exchange infrastructure. Confidence HIGH.",
+    "risk": "SEBI F&O lot-size or weekly expiry regulatory tightening.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +11.5% Rev / +16.7% PAT across Oct-Nov). Score 9.",
+    "conv": 9
+  },
+  {
+    "date": "2026-11-09",
+    "stock": "Torrent Pharmaceuticals",
+    "ticker": "TORNTPHARM",
+    "industry": "Module B: Pharma & Bio",
+    "category": "Domestic IPM Therapy Outperformance",
+    "theme": "Chronic Cardiac & Anti-Diabetic Share Gain",
+    "sentiment": "Positive",
+    "title": "IQVIA Oct IPM Data: Domestic chronic sales grow +14.8% YoY (+510 bps above IPM average for 2nd month)",
+    "announcement": "09 Nov 2026. IQVIA / AIOCD AWACS Monthly Telemetry: Torrent Pharma outperformed the Indian Pharmaceutical Market (+9.7% YoY) by 510 bps in October 2026 (2nd consecutive month >400 bps beat), led by Cardiac and Gastro franchises.",
+    "revPct": 2.6,
+    "patPct": 4.4,
+    "impact": "+2.6% annualized domestic branded formulations revenue beat. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+4.4% peak-year PAT accretion driven by ~75% gross margins in domestic chronic brands. Confidence HIGH.",
+    "risk": "NLEM price ceiling revisions on select cardiac SKUs.",
+    "action": "Tier 2 Medium (Score 7). Sustained chronic therapy market share gain.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-08",
+    "stock": "SBI Life Insurance",
+    "ticker": "SBILIFE",
+    "industry": "Module C: Consumer & Retail",
+    "category": "IRDAI Monthly Insurance Telemetry",
+    "theme": "Retail APE Protection & ULIP Growth",
+    "sentiment": "Positive",
+    "title": "IRDAI Oct Telemetry: Individual New Business APE jumps +24.5% YoY, beating private peers",
+    "announcement": "08 Nov 2026. IRDAI Monthly NBP & APE Release: SBI Life posted 24.5% YoY growth in Individual Annualized Premium Equivalent (APE) for October 2026 (clearing the ≥20% YoY hurdle), driven by bancassurance branch activation and non-par protection mix.",
+    "revPct": 3.4,
+    "patPct": 4.8,
+    "impact": "+3.4% annualized APE/VNB growth run-rate upgrade. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+4.8% peak-year VNB / EV operating profit accretion. Confidence MEDIUM-HIGH.",
+    "risk": "Surrender value norm margin compression on non-par products.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +6.5% Rev / +9.1% PAT across Oct-Nov IRDAI prints). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-07",
+    "stock": "HDFC Life Insurance",
+    "ticker": "HDFCLIFE",
+    "industry": "Module C: Consumer & Retail",
+    "category": "IRDAI Monthly Insurance Telemetry",
+    "theme": "Retail APE Protection & ULIP Growth",
+    "sentiment": "Positive",
+    "title": "IRDAI Oct Telemetry: Individual Retail APE expands +21.8% YoY on strong non-par & annuity traction",
+    "announcement": "07 Nov 2026. IRDAI Monthly NBP & APE Release: HDFC Life recorded 21.8% YoY growth in retail APE in October 2026 (clearing ≥20% YoY trigger), supported by HDFC Bank counter share expansion.",
+    "revPct": 2.9,
+    "patPct": 4.2,
+    "impact": "+2.9% annualized APE growth run-rate beat. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+4.2% peak-year VNB/PAT accretion. Confidence MEDIUM-HIGH.",
+    "risk": "Product mix tilt toward lower-margin ULIPs.",
+    "action": "Tier 2 Medium (Score 7). Consecutive monthly retail APE beat.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-06",
+    "stock": "KPIT Technologies",
+    "ticker": "KPITTECH",
+    "industry": "Module D: IT Services & Tech",
+    "category": "Mega TCV Deal Win",
+    "theme": "Software-Defined Vehicle (SDV) Programs",
+    "sentiment": "Positive",
+    "title": "Wins $115M (₹965 Cr) 3-year autonomous & cockpit middleware engagement with European OEM",
+    "announcement": "06 Nov 2026. Reg 30 Filing: Secured a $115M 3-year strategic software integration program ($38.3M ACV) with a Tier-1 European automaker for next-gen SDV architecture.",
+    "revPct": 5.8,
+    "patPct": 7.9,
+    "impact": "Formula 1: ACV of $38.3M = 5.8% of trailing revenue ($660M), clearing ≥1.5% hurdle by 3.8x. Confidence HIGH.",
+    "pat": "+7.9% peak-year PAT accretion driven by ~20.5% EBITDA margin profile. Confidence HIGH.",
+    "risk": "European OEM EV capex reprioritization delays.",
+    "action": "Tier 2 Medium-High (Score 7). Strong ACV-to-revenue ratio.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-05",
+    "stock": "Bajaj Finance",
+    "ticker": "BAJFINANCE",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "RBI Prudential / Risk-Weight Shift",
+    "theme": "NBFC Bank Borrowing & CRAR Relief",
+    "sentiment": "Positive",
+    "title": "RBI restores lower risk weights on bank loans to AAA-rated NBFCs, cutting marginal CoF by ~30 bps",
+    "announcement": "05 Nov 2026. RBI Regulatory Circular: RBI rolled back the 25% additional risk weight on scheduled commercial bank lending to top-rated NBFCs, lowering Bajaj Finance's incremental bank borrowing cost by ~30 bps (clearing ≥25 bps hurdle).",
+    "revPct": 2.1,
+    "patPct": 3.4,
+    "impact": "Formula 3A: +2.1% annualized NII expansion via lower wholesale funding costs. Confidence HIGH.",
+    "pat": "+3.4% peak-year PAT impact on ₹15,800 Cr trailing PAT base. Confidence HIGH.",
+    "risk": "Unsecured consumer credit cost elevation in rural/semi-urban segments.",
+    "action": "Tier 2 Medium (Score 7). Direct regulatory NIM tailwind.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-04",
+    "stock": "Sun Pharmaceutical Industries",
+    "ticker": "SUNPHARMA",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA Regulatory Action",
+    "theme": "US FDA Plant Clearance / EIR",
+    "sentiment": "Positive",
+    "title": "Receives US FDA Establishment Inspection Report (EIR) with VAI status for Halol facility",
+    "announcement": "04 Nov 2026. Reg 30 Filing: US FDA issued an Establishment Inspection Report (EIR) classifying the Halol formulations facility as Voluntary Action Indicated (VAI), lifting prior Import Alert restrictions and unlocking 14 pending ANDA filings.",
+    "revPct": 3.1,
+    "patPct": 5.6,
+    "impact": "+3.1% annualized US revenue recovery from restored injectable/oral solid shipments. Confidence HIGH.",
+    "pat": "+5.6% peak-year PAT impact as high-margin US specialty/generic filings commercialize. Confidence HIGH.",
+    "risk": "Commercial ramp-up timeline and US generic channel pricing.",
+    "action": "Tier 2 Medium-High (Score 7). Major regulatory overhang removed at key export plant.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-03",
+    "stock": "Adani Ports and SEZ",
+    "ticker": "ADANIPORTS",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Ports Cargo Telemetry",
+    "theme": "Maritime & Container Trade Velocity",
+    "sentiment": "Positive",
+    "title": "Oct cargo throughput hits 39.2 MMT (+11.4% YoY), led by +19% container volume growth",
+    "announcement": "03 Nov 2026. Reg 30 Cargo Volume Update: APSEZ handled 39.2 MMT of total cargo in October 2026 (+11.4% YoY, beating the ≥8% YoY run-rate hurdle), driven by 19% YoY surge in container volumes across Mundra, Krishnapatnam, and Vizhinjam.",
+    "revPct": 2.9,
+    "patPct": 4.1,
+    "impact": "+2.9% annualized revenue run-rate beat over consensus port volume estimates. Confidence HIGH.",
+    "pat": "+4.1% peak-year PAT impact given ~60% port EBITDA margins. Confidence HIGH.",
+    "risk": "Red Sea container freight disruptions or coastal coal import softness.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +5.3% Rev / +7.6% PAT across Oct-Nov prints). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-02",
+    "stock": "Varun Beverages",
+    "ticker": "VBL",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Cumulative Capex / Capacity Cluster",
+    "theme": "Greenfield Bottling & Africa Distribution",
+    "sentiment": "Positive",
+    "title": "Commissions ₹260 Cr Bihar greenfield bottling line; cumulative H2 capex crosses ₹680 Cr",
+    "announcement": "02 Nov 2026. Reg 30 Filing: Commenced commercial production at Bihar greenfield carbonated soft drink & juice plant (₹260 Cr capex), following October's ₹420 Cr South Africa/DRC line commissioning (₹680 Cr cumulative capex cluster).",
+    "revPct": 3.4,
+    "patPct": 4.9,
+    "impact": "Cumulative Capex Rule: Standalone ₹260 Cr plant pairs with ₹420 Cr Africa commissioning (₹680 Cr total > ₹500 Cr threshold), adding +3.4% annualized volume capacity. Confidence HIGH.",
+    "pat": "+4.9% peak-year PAT accretion from lower freight costs and PET resin deflation. Confidence HIGH.",
+    "risk": "Unseasonal rainfall impacting peak summer beverage off-take.",
+    "action": "Tier 2 Medium-High (Score 7). Captured under Cumulative Capex Rule.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-01",
+    "stock": "Mahindra & Mahindra",
+    "ticker": "M&M",
+    "industry": "Module C: Consumer & Retail",
+    "category": "1st-of-Month Auto Dispatches",
+    "theme": "SUV Mix & Tractor Rural Recovery",
+    "sentiment": "Positive",
+    "title": "Oct total dispatches beat consensus by +8.2%; SUV mix expands +360 bps YoY",
+    "announcement": "01 Nov 2026. Reg 30 Monthly Sales Update: M&M reported record monthly SUV wholesales of 54,504 units (+25% YoY) and domestic tractor dispatches up 30% YoY, beating street run-rate estimates by 8.2% with high-margin SUV mix up 360 bps.",
+    "revPct": 3.6,
+    "patPct": 5.2,
+    "impact": "Formula 2: +3.6% annualized revenue beat from festive SUV and farm equipment momentum. Confidence HIGH.",
+    "pat": "Formula 2: +5.2% peak-year PAT accretion driven by richer SUV/tractor product mix. Confidence HIGH.",
+    "risk": "Post-festive dealer inventory normalization in Nov/Dec.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +6.5% Rev / +9.5% PAT across Oct-Nov prints). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-11-01",
+    "stock": "Bajaj Auto",
+    "ticker": "BAJAJ-AUTO",
+    "industry": "Module C: Consumer & Retail",
+    "category": "1st-of-Month Auto Dispatches",
+    "theme": "Premium 400cc & Chetak EV Mix Shift",
+    "sentiment": "Positive",
+    "title": "Oct dispatches hit 415,000 units (+25,000/mo beat vs run-rate) on Triumph 400cc & Chetak EV surge",
+    "announcement": "01 Nov 2026. Reg 30 Monthly Sales Update: Bajaj Auto dispatched 415,000 units in October vs 390,000 consensus run-rate (+6.4% beat), driven by higher-ASP Triumph 400cc, Pulsar >150cc, and Chetak EV volumes.",
+    "revPct": 5.9,
+    "patPct": 5.8,
+    "impact": "Formula 2: 300,000 annualized unit beat × ₹95,000 ASP = ₹2,850 Cr incremental sales (+5.9% revenue). Confidence HIGH.",
+    "pat": "Formula 2: ₹2,850 Cr × 20.2% OPM × 0.75 = ₹431.8 Cr PAT = +5.8% of trailing PAT (₹7,500 Cr). Confidence HIGH.",
+    "risk": "Export recovery lag in Nigeria/LATAM markets.",
+    "action": "Tier 2 Medium-High (Score 7). Textbook Formula 2 volume & mix beat.",
+    "conv": 7
+  },
+  {
+    "date": "2026-11-01",
+    "stock": "TVS Motor Company",
+    "ticker": "TVSMOTOR",
+    "industry": "Module C: Consumer & Retail",
+    "category": "1st-of-Month Auto Dispatches",
+    "theme": "EV Two-Wheeler & Export Recovery",
+    "sentiment": "Positive",
+    "title": "Oct wholesales beat street run-rate by +7.1%, led by iQube EV (+48% YoY) & Apache premium mix",
+    "announcement": "01 Nov 2026. Reg 30 Monthly Sales Update: TVS Motor posted total monthly dispatches 7.1% above consensus run-rate (clearing ≥5% trigger), with iQube EV and premium motorcycles lifting blended ASP.",
+    "revPct": 4.4,
+    "patPct": 6.3,
+    "impact": "Formula 2: +4.4% annualized revenue run-rate beat. Confidence HIGH.",
+    "pat": "Formula 2: +6.3% peak-year PAT accretion on operating leverage. Confidence HIGH.",
+    "risk": "EV margin dilution if battery cell subsidies taper.",
+    "action": "Tier 2 Medium-High (Score 7). Strong domestic + EV market share momentum.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-31",
+    "stock": "State Bank of India",
+    "ticker": "SBIN",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "RBI Sectoral Credit Deployment",
+    "theme": "System Credit & MSME/Retail Velocity",
+    "sentiment": "Positive",
+    "title": "RBI Oct Sectoral Credit & Form A Print: MSME (+18.4% YoY) & Retail credit outpace deposits by +280 bps",
+    "announcement": "31 Oct 2026. RBI Monthly Sectoral Credit Deployment & Form A Data: System-wide bank credit grew 14.2% YoY led by MSME (+18.4%) and Services (+16.1%), positioning SBI for a +220 bps NII run-rate beat.",
+    "revPct": 1.8,
+    "patPct": 2.6,
+    "impact": "Formula 3A: +1.8% annualized NII uplift from higher-yielding MSME/retail loan mix. Confidence MEDIUM-HIGH.",
+    "pat": "+2.6% peak-year PAT accretion across ₹65,000 Cr trailing PAT base. Confidence MEDIUM-HIGH.",
+    "risk": "Deposit repricing lag compressing Q3 domestic NIM by 3–5 bps.",
+    "action": "Tier 2 Medium (Score 6). Macro credit deployment confirmation.",
+    "conv": 6
+  },
+  {
+    "date": "2026-10-29",
+    "stock": "Tech Mahindra",
+    "ticker": "TECHM",
+    "industry": "Module D: IT Services & Tech",
+    "category": "Repeat Deal Cluster (TCV)",
+    "theme": "Telecom & BFSI AI Turnaround Deals",
+    "sentiment": "Positive",
+    "title": "Bags 3 consecutive mid-sized AI & network cloud deals ($38M, $42M, $35M = $115M cumulative TCV)",
+    "announcement": "29 Oct 2026. Reg 30 Deal Disclosures: Secured three separate $35M–$42M multi-year network modernization and GenAI managed services deals in October ($115M cumulative TCV / ~$38M ACV), each below standalone $50M threshold but clearing on aggregate.",
+    "revPct": 1.9,
+    "patPct": 3.6,
+    "impact": "Cumulative Deal Cluster Rule: Individual deals ($35M–$42M) were <$50M, but combined $115M TCV ($38.3M ACV) clears ≥1.5% annualized revenue hurdle (+1.9%). Confidence HIGH.",
+    "pat": "+3.6% peak-year PAT impact under Project Fortius margin expansion execution. Confidence MEDIUM-HIGH.",
+    "risk": "Global telecom carrier capex softness in Europe.",
+    "action": "Tier 2 Medium (Score 7). Captured via Repeat Deal Cluster Rule.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-28",
+    "stock": "Persistent Systems",
+    "ticker": "PERSISTENT",
+    "industry": "Module D: IT Services & Tech",
+    "category": "Mega TCV Deal Win",
+    "theme": "AI & Cloud Re-platforming",
+    "sentiment": "Positive",
+    "title": "Signs $165M (₹1,385 Cr) 5-year AI-led cloud modernization deal with US healthcare payer",
+    "announcement": "28 Oct 2026. Reg 30 Press Release: Secured a binding 5-year Total Contract Value (TCV) deal of $165 million ($33M ACV) for enterprise cloud re-platforming and GenAI workflow automation with a Fortune 500 US healthcare client.",
+    "revPct": 2.4,
+    "patPct": 3.3,
+    "impact": "Formula 1: ACV of $33M equals ~2.4% of trailing annual revenue ($1.38B), clearing the ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+3.3% peak-year PAT contribution from offshore-heavy AI delivery mix. Confidence MEDIUM-HIGH.",
+    "risk": "Client ramp-up phasing in Q3/Q4 and US healthcare IT budget scrutiny.",
+    "action": "Tier 2 Medium-High (Score 7). Anchor mega-deal reinforcing top-decile IT revenue growth.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-25",
+    "stock": "Aurobindo Pharma",
+    "ticker": "AUROPHARMA",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA Regulatory Action",
+    "theme": "US FDA Clean EIR / Zero 483",
+    "sentiment": "Positive",
+    "title": "US FDA closes Eugia Unit-III injectable inspection with NAI (Zero Form 483 observations)",
+    "announcement": "25 Oct 2026. Reg 30 Regulatory Update: US FDA issued an Establishment Inspection Report (EIR) with No Action Indicated (NAI) and zero Form 483 observations for Eugia Pharma's flagship sterile injectable facility, clearing 18 pending ANDAs.",
+    "revPct": 3.4,
+    "patPct": 6.2,
+    "impact": "+3.4% annualized US sterile injectable revenue acceleration. Clears ≥1.5% hurdle. Confidence HIGH.",
+    "pat": "+6.2% peak-year PAT impact from high-margin injectable launches. Confidence HIGH.",
+    "risk": "US hospital GPO pricing pressure on commodity injectables.",
+    "action": "Tier 2 Medium-High (Score 7). Clean NAI status on critical injectable asset.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-24",
+    "stock": "Tata Consumer Products",
+    "ticker": "TATACONSUM",
+    "industry": "Module C: Consumer & Retail",
+    "category": "FMCG Commodity Spread Deflation",
+    "theme": "Tea & Salt Margin Recovery Cluster",
+    "sentiment": "Positive",
+    "title": "North India auction tea prices soften -11% over 30 days while value-added salt prices rise +4%",
+    "announcement": "24 Oct 2026. Commodity Spread Telemetry: Domestic tea auction prices declined 11% over 30 days (clearing ≥10% deflation trigger), reversing Q1 tea inflation margin compression.",
+    "revPct": 1.6,
+    "patPct": 6.2,
+    "impact": "Formula 4: +1.6% net realization-led revenue growth + 140 bps gross margin expansion on ₹16,500 Cr sales. Confidence HIGH.",
+    "pat": "Formula 4: ₹231 Cr gross savings × 0.75 = ₹173 Cr PAT = +6.2% peak-year PAT impact. Confidence HIGH.",
+    "risk": "Regional competition in economy tea packets.",
+    "action": "Tier 2 Medium-High (Score 7). Direct Formula 4 margin inflection.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-22",
+    "stock": "SRF Limited",
+    "ticker": "SRF",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "Fluorochemicals & Refrigerant Pricing",
+    "sentiment": "Positive",
+    "title": "Refrigerant Gases & Fluorochemicals (HS 290339) export realization spikes +18% QoQ in Sept trade print",
+    "announcement": "22 Oct 2026. DGCI&S TradeStat 8-Digit HS Code Analysis: Export realizations for R-32 and R-125 under HS 290339 jumped 18% over 30 days on US/Middle East quota tightening and antidumping duties on Chinese supply.",
+    "revPct": 2.8,
+    "patPct": 6.4,
+    "impact": "Formula 6: +2.8% annualized revenue uplift in Chemicals Business segment. Confidence HIGH.",
+    "pat": "Formula 6: 80% flow-through margin on refrigerant price hikes drives +6.4% peak-year PAT impact. Confidence MEDIUM-HIGH.",
+    "risk": "Agrochemical intermediate demand recovery lag.",
+    "action": "Tier 2 Medium-High (Score 7). Clears ≥15% realization hurdle for specialty fluorochemicals.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-21",
+    "stock": "Navin Fluorine International",
+    "ticker": "NAVINFLUOR",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "Fluorochemicals & Refrigerant Pricing",
+    "sentiment": "Positive",
+    "title": "HFO & Fluorochemical intermediates (HS 290339) Sept export tonnage surges +31% YoY",
+    "announcement": "21 Oct 2026. DGCI&S Port Manifests & HS Code Telemetry: Monthly export volumes under HS 290339 expanded 31% YoY as Dahej HFO and specialty fluoro-intermediate plants ramped up utilization.",
+    "revPct": 4.6,
+    "patPct": 8.2,
+    "impact": "Formula 6: +4.6% annualized revenue growth from Dahej capacity ramp. Confidence HIGH.",
+    "pat": "+8.2% peak-year PAT accretion from fixed-cost absorption on new fluoro-specialty units. Confidence HIGH.",
+    "risk": "Fluorspar input cost inflation.",
+    "action": "Tier 2 Medium-High (Score 7). Strong volume-led chemical export catalyst.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-20",
+    "stock": "HCL Technologies",
+    "ticker": "HCLTECH",
+    "industry": "Module D: IT Services & Tech",
+    "category": "Mega TCV Deal Win",
+    "theme": "Hyperscaler AI & Infrastructure Outsourcing",
+    "sentiment": "Positive",
+    "title": "Bags $420M (₹3,525 Cr) 5-year managed cloud & GenAI infrastructure contract with Fortune 100 bank",
+    "announcement": "20 Oct 2026. Reg 30 Mega Deal Release: HCLTech signed a 5-year $420M TCV ($84M ACV) managed infrastructure and hybrid-cloud transformation contract with a global banking major.",
+    "revPct": 0.6,
+    "patPct": 2.4,
+    "impact": "Mega TCV >$100M Tier-1 IT trigger ($420M TCV / $84M ACV). Confidence HIGH.",
+    "pat": "+2.4% peak-year PAT accretion as higher-margin software/cloud managed services scale. Clears ≥2.0% PAT hurdle. Confidence HIGH.",
+    "risk": "Initial hardware/transition pass-through margin drag.",
+    "action": "Tier 2 Medium (Score 7). Flagship Fortune 100 banking win.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-19",
+    "stock": "Zydus Lifesciences",
+    "ticker": "ZYDUSLIFE",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA ANDA / 180-Day Exclusivity",
+    "theme": "Complex Transdermal & Oncology Generic",
+    "sentiment": "Positive",
+    "title": "Secures US FDA final approval for first generic oncology tablet ($290M US market size)",
+    "announcement": "19 Oct 2026. Reg 30 Filing: Received final US FDA approval for a limited-competition oral oncology generic with $290M annual US brand sales; immediate commercial launch from Ahmedabad SEZ.",
+    "revPct": 2.4,
+    "patPct": 4.8,
+    "impact": "Formula 5: ($290M × 40% generic ASP × 30% share) = $34.8M (₹292 Cr) annualized sales = +2.4% of revenue. Confidence HIGH.",
+    "pat": "Formula 5: ₹292 Cr × 40% net margin = ₹116.8 Cr PAT = +4.8% of trailing PAT. Confidence HIGH.",
+    "risk": "Additional generic competitor approvals within 6 months.",
+    "action": "Tier 2 Medium (Score 7). Immediate US margin contributor.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-18",
+    "stock": "Punjab National Bank",
+    "ticker": "PNB",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "NCLT Stressed Asset Recovery",
+    "theme": "Written-Off Bad Debt Recovery",
+    "sentiment": "Positive",
+    "title": "Receives ₹1,180 Cr cash recovery from NCLT resolution of 100%-provided steel & power accounts",
+    "announcement": "18 Oct 2026. Reg 30 Disclosure: Bank realized ₹1,180 Cr in net cash recovery following NCLT implementation of resolution plans for two legacy written-off corporate accounts. Amount flows straight to PBT via credit cost write-back.",
+    "revPct": 0.0,
+    "patPct": 6.8,
+    "impact": "Formula 3B: Balance-sheet recovery >₹500 Cr threshold (₹1,180 Cr cash inflow). Confidence HIGH.",
+    "pat": "Formula 3B: ₹1,180 Cr × 0.75 = ₹885 Cr net PAT boost = +6.8% on trailing 12M PAT of ₹13,200 Cr. Confidence HIGH.",
+    "risk": "One-off credit cost reversal rather than recurring NII.",
+    "action": "Tier 2 Medium-High (Score 7). Exceeds ₹500 Cr recovery hurdle by >2.3x.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-17",
+    "stock": "ICICI Lombard General Insurance",
+    "ticker": "ICICIGI",
+    "industry": "Module C: Consumer & Retail",
+    "category": "IRDAI Monthly Insurance Telemetry",
+    "theme": "Motor OD & Retail Health GDPI Share Gain",
+    "sentiment": "Positive",
+    "title": "IRDAI Sept Telemetry: Gross Direct Premium Income (GDPI) jumps +21.4% YoY (+620 bps above industry)",
+    "announcement": "17 Oct 2026. IRDAI General Insurance Monthly Release: ICICI Lombard posted 21.4% YoY GDPI growth in September 2026 (clearing ≥20% YoY hurdle), led by festive motor vehicle registrations and retail health.",
+    "revPct": 3.2,
+    "patPct": 4.7,
+    "impact": "+3.2% annualized earned premium growth beat over consensus. Confidence HIGH.",
+    "pat": "+4.7% peak-year PAT accretion as combined ratio improves to 101.2%. Confidence HIGH.",
+    "risk": "Elevated motor third-party loss ratios.",
+    "action": "Tier 2 Medium (Score 7). Outperforming private general insurers.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-16",
+    "stock": "Laxmi Organic Industries",
+    "ticker": "LXCHEM",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "Acetyl & Diketene Export Spreads",
+    "sentiment": "Positive",
+    "title": "Ethyl Acetate & Diketene Derivatives (HS 29153100) Sept export volume jumps +25% YoY",
+    "announcement": "16 Oct 2026. Ministry of Commerce Quick Estimates & DGCI&S Data: Export volumes under HS 29153100 expanded 25% YoY into European coatings and pharma markets (clearing ≥20% volume hurdle).",
+    "revPct": 3.3,
+    "patPct": 6.8,
+    "impact": "Formula 6: +3.3% annualized export revenue expansion. Confidence HIGH.",
+    "pat": "+6.8% peak-year PAT accretion as higher-margin diketene derivatives scale. Confidence MEDIUM-HIGH.",
+    "risk": "Ethanol and acetic acid feedstock spread compression.",
+    "action": "Tier 2 Medium (Score 7). Clears ≥20% export volume trigger.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-15",
+    "stock": "UltraTech Cement",
+    "ticker": "ULTRACEMCO",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Cement Dealer Price Radar",
+    "theme": "Pan-India Cement Pricing Power",
+    "sentiment": "Positive",
+    "title": "Sustained ₹18/bag pan-India dealer price hike across North, West & Central markets for 30 days",
+    "announcement": "15 Oct 2026. Channel Telemetry & Core Industries Output: Post-monsoon dealer channel checks confirm a sustained ₹18 per 50kg bag price increase held over 30 days (clearing the ≥₹15–20/bag hurdle), alongside lower petcoke fuel costs.",
+    "revPct": 4.8,
+    "patPct": 18.5,
+    "impact": "Formula 7: ₹18/bag × 0.85 / 0.05 = +₹306/tonne net realization hike (+4.8% revenue). Confidence HIGH.",
+    "pat": "Formula 7: 112.5 MT × ₹306/T × 0.75 = ₹2,582 Cr PAT boost (+18.5% peak PAT). Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Price rollback if South/East regional competition intensifies.",
+    "action": "Tier 1 High Impact (Score 9). Direct EBITDA/tonne tailwind entering peak construction season.",
+    "conv": 9
+  },
+  {
+    "date": "2026-10-15",
+    "stock": "Atul Ltd",
+    "ticker": "ATUL",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "DGCI&S 8-Digit HS Export Spike",
+    "theme": "Crop Protection & Phenoxy Herbicides",
+    "sentiment": "Positive",
+    "title": "2,4-D & Phenoxy Herbicides (HS 29189900) Sept export realization rises +16.5% QoQ",
+    "announcement": "15 Oct 2026. DGCI&S 8-Digit HS Code Telemetry: Export realizations for 2,4-D herbicides under HS 29189900 rose 16.5% over 30 days on Latin American pre-planting restocking (clearing ≥15% realization trigger).",
+    "revPct": 2.4,
+    "patPct": 5.3,
+    "impact": "Formula 6: +2.4% annualized Life Science Chemicals revenue boost. Confidence HIGH.",
+    "pat": "Formula 6: +5.3% peak-year PAT expansion on operating leverage. Confidence MEDIUM-HIGH.",
+    "risk": "Chinese generic herbicide dumping in LATAM.",
+    "action": "Tier 2 Medium (Score 7). Clears ≥15% realization hurdle.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-14",
+    "stock": "Cipla",
+    "ticker": "CIPLA",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA Regulatory Action",
+    "theme": "US FDA Plant Clearance / EIR",
+    "sentiment": "Positive",
+    "title": "US FDA classifies Goa formulations plant as VAI, clearing key peptide & respiratory filings",
+    "announcement": "14 Oct 2026. Reg 30 Filing: US FDA upgraded the Goa plant classification from OAI to VAI following re-inspection, unblocking gAbraxane and complex respiratory pipeline approvals.",
+    "revPct": 2.8,
+    "patPct": 4.9,
+    "impact": "+2.8% annualized US revenue upside from unlocked complex filings. Confidence HIGH.",
+    "pat": "+4.9% peak-year PAT accretion. Confidence HIGH.",
+    "risk": "Final ANDA approval timelines for gAbraxane.",
+    "action": "Tier 2 Medium (Score 7). Key regulatory bottleneck cleared.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-12",
+    "stock": "Infosys",
+    "ticker": "INFY",
+    "industry": "Module D: IT Services & Tech",
+    "category": "Accenture Read-Across & Attrition",
+    "theme": "BFSI Discretionary Spend & Margin",
+    "sentiment": "Positive",
+    "title": "Accenture +250 bps FY guidance upgrade & TTM attrition drop of 270 bps signal 130 bps EBIT relief",
+    "announcement": "12 Oct 2026. Global Sector Read-Across & Reg 30 Telemetry: Following Accenture's +250 bps constant-currency guidance raise in Managed Services/BFSI, Infosys reported TTM voluntary attrition down 270 bps and subcontractor costs down 140 bps.",
+    "revPct": 2.1,
+    "patPct": 3.9,
+    "impact": "+2.1% annualized revenue guidance tailwind from US BFSI discretionary recovery. Confidence MEDIUM-HIGH.",
+    "pat": "+3.9% peak-year PAT expansion via 130 bps subcontractor & pyramid margin relief. Confidence HIGH.",
+    "risk": "European manufacturing/auto client softness.",
+    "action": "Tier 2 Medium (Score 6). Clears both Accenture ≥200 bps and attrition ≥250 bps triggers.",
+    "conv": 6
+  },
+  {
+    "date": "2026-10-10",
+    "stock": "BSE Limited",
+    "ticker": "BSE",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Capital Market Velocity (ADTV)",
+    "theme": "Exchange Options & Demat Surge",
+    "sentiment": "Positive",
+    "title": "Sept NSE/BSE Options ADTV expands +29% YoY; CDSL demat base crosses 18.2 Cr accounts",
+    "announcement": "10 Oct 2026. AMFI & Depository Monthly Telemetry: September 30-day derivatives ADTV expanded 29% YoY while SIP inflows hit a record ₹25,400 Cr/month, clearing the ≥15% YoY ADTV expansion trigger.",
+    "revPct": 5.1,
+    "patPct": 7.5,
+    "impact": "+5.1% annualized revenue uplift from clearing and transaction fees. Confidence HIGH.",
+    "pat": "+7.5% peak-year PAT accretion. Confidence HIGH.",
+    "risk": "Regulatory transaction fee slab revisions.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +11.5% Rev / +16.7% PAT across Oct-Nov). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-10-09",
+    "stock": "CDSL",
+    "ticker": "CDSL",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Capital Market Velocity (ADTV)",
+    "theme": "Exchange Options & Demat Surge",
+    "sentiment": "Positive",
+    "title": "Sept Depository Telemetry: Active demat accounts cross 14.1 Cr (+32% YoY) with record IPO/pledge fees",
+    "announcement": "09 Oct 2026. CDSL Monthly Operational Print: Added 4.1 million new demat accounts in September (+32% YoY), driving a surge in transaction, e-voting, and IPO corporate action revenue.",
+    "revPct": 6.8,
+    "patPct": 10.4,
+    "impact": "+6.8% annualized transaction & issuer fee revenue beat. Clears ≥1.5% hurdle by 4.5x. Confidence HIGH.",
+    "pat": "+10.4% peak-year PAT accretion given >60% EBITDA margin structure. Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Market turnover moderation if retail cash delivery volumes cool.",
+    "action": "Tier 1 High Impact (Score 8). Pure-play capital market digitization beneficiary.",
+    "conv": 8
+  },
+  {
+    "date": "2026-10-08",
+    "stock": "Dr. Reddy's Laboratories",
+    "ticker": "DRREDDY",
+    "industry": "Module B: Pharma & Bio",
+    "category": "US FDA Regulatory Action",
+    "theme": "US FDA Warning Letter / OAI",
+    "sentiment": "Negative",
+    "title": "Receives US FDA Form 483 with 7 repeat observations (OAI) at Bachupally biologics/injectables block",
+    "announcement": "08 Oct 2026. Reg 30 Regulatory Disclosure: US FDA classified the Bachupally facility inspection as Official Action Indicated (OAI) following 7 Form 483 observations related to aseptic data integrity, delaying 4 pending US injectable launches.",
+    "revPct": -2.2,
+    "patPct": -3.8,
+    "impact": "-2.2% annualized US revenue drag from delayed complex injectable approvals. Confidence HIGH.",
+    "pat": "-3.8% peak-year PAT downside including remediation consulting costs. Confidence MEDIUM-HIGH.",
+    "risk": "Escalation to Warning Letter if remediation milestones slip.",
+    "action": "Tier 4 High Negative (Score 0). Flagged under Module B OAI regulatory trigger.",
+    "conv": 0
+  },
+  {
+    "date": "2026-10-07",
+    "stock": "SBI Life Insurance",
+    "ticker": "SBILIFE",
+    "industry": "Module C: Consumer & Retail",
+    "category": "IRDAI Monthly Insurance Telemetry",
+    "theme": "Retail APE Protection & ULIP Growth",
+    "sentiment": "Positive",
+    "title": "IRDAI Sept Telemetry: Individual New Business APE rises +22.4% YoY, beating industry by +780 bps",
+    "announcement": "07 Oct 2026. IRDAI Monthly NBP & APE Release: SBI Life recorded 22.4% YoY retail APE growth in September 2026 (clearing ≥20% hurdle), establishing strong H2 VNB trajectory.",
+    "revPct": 3.1,
+    "patPct": 4.3,
+    "impact": "+3.1% annualized APE growth run-rate upgrade. Confidence HIGH.",
+    "pat": "+4.3% peak-year VNB/PAT accretion. Confidence MEDIUM-HIGH.",
+    "risk": "Surrender value norm implementation impact.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +6.5% Rev / +9.1% PAT across Oct-Nov prints). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-10-05",
+    "stock": "HDFC Bank",
+    "ticker": "HDFCBANK",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Pre-Quarterly Business Update",
+    "theme": "Deposit Mobilization & CD Ratio",
+    "sentiment": "Positive",
+    "title": "Q2 Provisional Update: Deposits grow +15.8% YoY (420 bps above peer average), cutting CD ratio",
+    "announcement": "05 Oct 2026. Reg 30 Pre-Quarterly Business Disclosure: Gross advances grew 8.5% YoY while total deposits surged 15.8% YoY (+420 bps above scheduled commercial bank peer growth per RBI Form A), accelerating Loan-to-Deposit ratio normalization.",
+    "revPct": 2.3,
+    "patPct": 3.4,
+    "impact": "Formula 3A: +2.3% annualized NII trajectory improvement via lower wholesale borrowing replacement. Confidence HIGH.",
+    "pat": "+3.4% peak-year PAT impact from NIM stabilization. Confidence MEDIUM-HIGH.",
+    "risk": "CASA ratio compression from term deposit mobilization.",
+    "action": "Tier 2 Medium (Score 7). Clears ≥300 bps peer outperformance hurdle.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-04",
+    "stock": "Federal Bank",
+    "ticker": "FEDERALBNK",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Pre-Quarterly Business Update",
+    "theme": "High-Yield Retail & Commercial Loan Beat",
+    "sentiment": "Positive",
+    "title": "Q2 Provisional Update: Gross advances grow +19.4% YoY (+520 bps above industry), CASA steady at 30.1%",
+    "announcement": "04 Oct 2026. Reg 30 Pre-Quarterly Business Disclosure: Total advances rose 19.4% YoY and 4.8% QoQ (beating industry loan growth by 520 bps), driven by commercial banking, CV/CE, and gold loans.",
+    "revPct": 3.1,
+    "patPct": 4.5,
+    "impact": "Formula 3A: +3.1% annualized NII beat from higher-yielding asset mix expansion. Confidence HIGH.",
+    "pat": "+4.5% peak-year PAT accretion on ₹3,950 Cr trailing PAT base. Confidence HIGH.",
+    "risk": "Deposit cost competition in core Kerala/South markets.",
+    "action": "Tier 2 Medium (Score 7). Strong pre-Q advance growth beat.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-04",
+    "stock": "Trent",
+    "ticker": "TRENT",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Pre-Quarterly Business Update",
+    "theme": "Retail Store & SSSG Expansion",
+    "sentiment": "Positive",
+    "title": "Q2 Operational Update: Fashion revenue jumps +38% YoY with double-digit LFL & 32 net Zudio additions",
+    "announcement": "04 Oct 2026. Reg 30 Pre-Quarterly Store Update: Trent reported 38% YoY standalone revenue growth in Q2 backed by double-digit like-for-like (LFL) growth and 32 net new Zudio store openings.",
+    "revPct": 7.4,
+    "patPct": 10.8,
+    "impact": "+7.4% annualized revenue run-rate beat over consensus store rollout estimates. Confidence HIGH.",
+    "pat": "+10.8% peak-year PAT accretion from rapid Zudio store payback and operating leverage. Clears ≥10% Tier-1 bar! Confidence HIGH.",
+    "risk": "Cannibalization in mature metro clusters.",
+    "action": "Tier 1 High Impact (Score 9). Best-in-class retail SSSG + footprint expansion.",
+    "conv": 9
+  },
+  {
+    "date": "2026-10-03",
+    "stock": "AU Small Finance Bank",
+    "ticker": "AUBANK",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Pre-Quarterly Business Update",
+    "theme": "Universal Bank Transition & Loan Velocity",
+    "sentiment": "Positive",
+    "title": "Q2 Provisional Update: Advances expand +23.5% YoY; Deposits surge +26.2% YoY post-Fincare merger",
+    "announcement": "03 Oct 2026. Reg 30 Pre-Quarterly Business Disclosure: Gross loan portfolio grew 23.5% YoY (+930 bps above peer average) while total deposits climbed 26.2% YoY, demonstrating seamless Fincare SFB liability integration.",
+    "revPct": 4.2,
+    "patPct": 6.1,
+    "impact": "Formula 3A: +4.2% annualized NII growth beat over consensus. Confidence HIGH.",
+    "pat": "+6.1% peak-year PAT impact from cost-of-funds moderation and scale synergies. Confidence MEDIUM-HIGH.",
+    "risk": "Microfinance (MFI) portfolio credit cost normalization in H2.",
+    "action": "Tier 2 Medium (Score 7). Top-decile SFB deposit & loan momentum.",
+    "conv": 7
+  },
+  {
+    "date": "2026-10-03",
+    "stock": "IndusInd Bank",
+    "ticker": "INDUSINDBK",
+    "industry": "Module A: BFSI & Wealth",
+    "category": "Pre-Quarterly Business Update",
+    "theme": "MFI Stress & Loan Growth Deceleration",
+    "sentiment": "Negative",
+    "title": "Q2 Provisional Update: Net advances slow to +11.2% YoY (-300 bps below peers) on MFI pullback",
+    "announcement": "03 Oct 2026. Reg 30 Pre-Quarterly Business Disclosure: Loan growth decelerated 300 bps below banking system averages due to deliberate contraction in microfinance disbursements and elevated retail slippages.",
+    "revPct": -1.8,
+    "patPct": -4.6,
+    "impact": "-1.8% annualized NII shortfall vs street estimates. Confidence HIGH.",
+    "pat": "-4.6% peak-year PAT downside from lower high-yield MFI mix and higher credit cost provisions. Confidence HIGH.",
+    "risk": "Further MFI asset quality deterioration in Q3.",
+    "action": "Tier 4 High Negative (Score 0). Flagged for immediate portfolio WAS audit.",
+    "conv": 0
+  },
+  {
+    "date": "2026-10-03",
+    "stock": "Adani Ports and SEZ",
+    "ticker": "ADANIPORTS",
+    "industry": "Module C: Consumer & Retail",
+    "category": "Ports Cargo Telemetry",
+    "theme": "Maritime & Container Trade Velocity",
+    "sentiment": "Positive",
+    "title": "Sept cargo volume rises +9.6% YoY to 37.8 MMT, outpacing IPA major port growth by +410 bps",
+    "announcement": "03 Oct 2026. Reg 30 Cargo Update & IPA Telemetry: APSEZ monthly throughput rose 9.6% YoY (beating the ≥8% YoY trigger), outperforming Indian Ports Association (IPA) 12 major public ports (+5.5% YoY).",
+    "revPct": 2.4,
+    "patPct": 3.5,
+    "impact": "+2.4% annualized port revenue beat. Confidence HIGH.",
+    "pat": "+3.5% peak-year PAT accretion. Confidence HIGH.",
+    "risk": "Monsoon tail-end bulk cargo delays.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +5.3% Rev / +7.6% PAT across Oct-Nov prints). Score 8.",
+    "conv": 8
+  },
+  {
+    "date": "2026-10-01",
+    "stock": "Mahindra & Mahindra",
+    "ticker": "M&M",
+    "industry": "Module C: Consumer & Retail",
+    "category": "1st-of-Month Auto Dispatches",
+    "theme": "SUV Mix & Tractor Rural Recovery",
+    "sentiment": "Positive",
+    "title": "Sept Auto & Farm dispatches beat run-rate by +6.4% on festive SUV bookings & monsoon reservoir fill",
+    "announcement": "01 Oct 2026. Reg 30 Monthly Sales Print: Total utility vehicle dispatches rose 24% YoY and domestic tractor sales rose 18% YoY, beating consensus run-rate by 6.4% (clearing ≥5% hurdle).",
+    "revPct": 2.9,
+    "patPct": 4.3,
+    "impact": "Formula 2: +2.9% annualized revenue beat. Confidence HIGH.",
+    "pat": "Formula 2: +4.3% peak-year PAT accretion. Confidence HIGH.",
+    "risk": "Channel inventory build ahead of October festive peak.",
+    "action": "Tier 1 High Conviction (Cumulative Cluster: +6.5% Rev / +9.5% PAT across Oct-Nov prints). Score 8.",
+    "conv": 8
+  }
+];
+
+// Playbook Section 3 Tiering: Tier 1 High Conviction if single or cumulative stock ΔRev >= 10% OR ΔPAT >= 10%
+const stockTotals = {};
+events.forEach(e => {
+  if (!stockTotals[e.stock]) stockTotals[e.stock] = { rev: 0, pat: 0, count: 0, neg: false };
+  if (e.sentiment === "Negative") {
+    stockTotals[e.stock].neg = true;
+  } else {
+    stockTotals[e.stock].rev += e.revPct;
+    stockTotals[e.stock].pat += e.patPct;
+    stockTotals[e.stock].count += 1;
+  }
+});
+
+events.forEach(e => {
+  const st = stockTotals[e.stock];
+  if (e.sentiment === "Negative") {
+    e.conviction = "None";
+  } else if (st.rev >= 10.0 || st.pat >= 10.0) {
+    e.conviction = "High";
+  } else {
+    e.conviction = "Medium";
+  }
+});
+
+function unique(key) {
+  return [...new Set(events.map(e => e[key]))].sort();
+}
+function fillSelect(id, values) {
+  const sel = document.getElementById(id);
+  values.forEach(v => {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = v; sel.appendChild(o);
+  });
+}
+fillSelect("industry", unique("industry"));
+fillSelect("category", unique("category"));
+fillSelect("theme", unique("theme"));
+fillSelect("stock", unique("stock"));
+
+function fmtDate(d) {
+  return new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+const posCount = events.filter(e => e.sentiment === "Positive").length;
+const negCount = events.filter(e => e.sentiment === "Negative").length;
+const highStocks = [...new Set(events.filter(e => e.conviction === "High").map(e => e.stock))];
+document.getElementById("stat-total").textContent = events.length;
+document.getElementById("stat-posneg").textContent = `${posCount} / ${negCount}`;
+document.getElementById("stat-high").textContent = highStocks.length;
+
+let activeSlateTab = "high";
+let sortNewestFirst = true;
+
+function countBy(key) {
+  const m = {};
+  events.forEach(e => {
+    const k = e[key];
+    if (!k) return;
+    m[k] = (m[k] || 0) + 1;
+  });
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
+
+function populateHighPicks() {
+  const ranked = highStocks.map(name => {
+    const st = stockTotals[name];
+    const sample = events.find(e => e.stock === name);
+    const tag = st.count > 1 ? `${st.count} catalysts: +${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT` : `+${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT`;
+    return { name, ticker: sample.ticker, tag, score: Math.max(st.rev, st.pat) };
+  }).sort((a, b) => b.score - a.score);
+
+  document.getElementById("high-picks").innerHTML = ranked.map((h, i) =>
+    `<button type="button" class="pick" onclick="jumpStock('${h.name.replace(/'/g, "\\'")}')"><b>${i+1}. ${h.ticker}</b> (${h.name}) — ${h.tag}</button>`
+  ).join("");
+}
+
+function populateMultiPicks() {
+  const top = countBy("stock").filter(x => x[1] > 1);
+  document.getElementById("multi-picks").innerHTML = top.map(([name, n], i) => {
+    const st = stockTotals[name];
+    return `<button type="button" class="pick" onclick="jumpStock('${name.replace(/'/g, "\\'")}')"><b>${i+1}. ${name}</b> — ${n} events (Cum. +${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT)</button>`;
+  }).join("");
+}
+
+function populateIndTheme() {
+  const mode = document.getElementById("indThemeToggle").checked ? "theme" : "industry";
+  document.getElementById("indThemeLabel").textContent = mode === "theme" ? "Theme" : "Sector / Module";
+  const top = countBy(mode).slice(0, 8);
+  document.getElementById("indtheme-picks").innerHTML = top.map(([name, n], i) =>
+    `<button type="button" class="pick" onclick="jumpFilter('${mode}', '${name.replace(/'/g, "\\'")}')"><b>${i+1}. ${name}</b> — ${n}</button>`
+  ).join("");
+}
+
+function setSlateTab(tab) {
+  activeSlateTab = tab;
+  document.querySelectorAll(".slate-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+  document.querySelectorAll(".slate-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+  if (tab === "multi") populateMultiPicks();
+  if (tab === "indtheme") populateIndTheme();
+}
+
+function jumpFilter(key, value) {
+  document.getElementById("industry").value = "all";
+  document.getElementById("theme").value = "all";
+  document.getElementById("stock").value = "all";
+  document.getElementById("conviction").value = "all";
+  if (key === "industry") document.getElementById("industry").value = value;
+  if (key === "theme") document.getElementById("theme").value = value;
+  render();
+  document.getElementById("list").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.querySelectorAll(".slate-tab").forEach(t => {
+  t.addEventListener("click", () => setSlateTab(t.dataset.tab));
+});
+document.getElementById("indThemeToggle").addEventListener("change", populateIndTheme);
+document.getElementById("sortToggle").addEventListener("change", () => {
+  sortNewestFirst = !document.getElementById("sortToggle").checked;
+  document.getElementById("sortLabel").textContent = sortNewestFirst ? "Latest first" : "Oldest first";
+  render();
+});
+
+populateHighPicks();
+populateMultiPicks();
+populateIndTheme();
+
+function render() {
+  const ind = document.getElementById("industry").value;
+  const cat = document.getElementById("category").value;
+  const th = document.getElementById("theme").value;
+  const st = document.getElementById("stock").value;
+  const cv = document.getElementById("conviction").value;
+  const q = document.getElementById("q").value.trim().toLowerCase();
+
+  const filtered = events.filter(e => {
+    if (ind !== "all" && e.industry !== ind) return false;
+    if (cat !== "all" && e.category !== cat) return false;
+    if (th !== "all" && e.theme !== th) return false;
+    if (st !== "all" && e.stock !== st) return false;
+    if (cv !== "all" && e.conviction !== cv) return false;
+    if (q) {
+      const blob = [e.stock, e.ticker, e.title, e.announcement, e.impact, e.pat, e.industry, e.theme, e.category].join(" ").toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const sorted = [...filtered].sort((a, b) => {
+    return sortNewestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+  });
+  document.getElementById("count").textContent =
+    `Showing ${sorted.length} of ${events.length} events (${sortNewestFirst ? "latest → oldest" : "oldest → newest"})`;
+
+  const expanded = isExpanded();
+  const convLabel = { High: "Tier 1: High Conviction", Medium: "Tier 2: Medium Impact", None: "Tier 4: High Negative" };
+  const convChip = { High: "high", Medium: "med", None: "none" };
+  document.getElementById("list").innerHTML = sorted.map(e => `
+    <article class="card ${e.sentiment === "Negative" ? "neg" : ""} ${e.conviction === "High" ? "highc" : ""}">
+      <div class="top">
+        <div class="date">${fmtDate(e.date)}</div>
+        <div class="date">Score ${e.conv}/10 · Event: ${e.revPct >= 0 ? "+" : ""}${e.revPct.toFixed(1)}% Rev / ${e.patPct >= 0 ? "+" : ""}${e.patPct.toFixed(1)}% PAT · Stock Cum: ${stockTotals[e.stock].pat >= 0 ? "+" : ""}${stockTotals[e.stock].pat.toFixed(1)}% PAT</div>
+      </div>
+      <div class="chips">
+        <span class="chip ${convChip[e.conviction]}">${convLabel[e.conviction]}</span>
+        <span class="chip ${e.sentiment === "Negative" ? "negc" : "pos"}">${e.sentiment}</span>
+        <span class="chip stock"><strong>${e.stock} (${e.ticker})</strong></span>
+        <span class="chip">${e.industry}</span>
+        <span class="chip">${e.category}</span>
+        <span class="chip">${e.theme}</span>
+      </div>
+      <h3><strong class="stock-name">${e.stock}</strong> — ${e.title}</h3>
+      <div class="ann">${e.announcement}</div>
+      <details class="analysis-block"${expanded ? " open" : ""}>
+        <summary>Playbook Formula / Revenue / PAT / risk / action</summary>
+        <div class="analysis">
+          <ul>
+            <li><strong>Revenue impact:</strong> ${e.impact}</li>
+            <li><strong>PAT impact:</strong> ${e.pat}</li>
+            <li><strong>Risk:</strong> ${e.risk}</li>
+          </ul>
+          <div class="action"><strong>Action:</strong> ${e.action}</div>
+        </div>
+      </details>
+    </article>
+  `).join("") || `<p class="ann">No events match the current filters.</p>`;
+}
+
+function isExpanded() {
+  return document.getElementById("expandDetails").checked;
+}
+function syncExpandLabel() {
+  document.getElementById("expandLabel").textContent = isExpanded() ? "Expanded" : "Collapsed";
+}
+function applyExpandState() {
+  const open = isExpanded();
+  document.querySelectorAll("details.analysis-block").forEach(d => { d.open = open; });
+  syncExpandLabel();
+}
+
+["industry","category","theme","stock","conviction","q"].forEach(id => {
+  document.getElementById(id).addEventListener("input", render);
+  document.getElementById(id).addEventListener("change", render);
+});
+document.getElementById("expandDetails").addEventListener("change", applyExpandState);
+function resetFilters() {
+  ["industry","category","theme","stock","conviction"].forEach(id => document.getElementById(id).value = "all");
+  document.getElementById("q").value = "";
+  render();
+}
+function jumpStock(name) {
+  document.getElementById("stock").value = name;
+  document.getElementById("conviction").value = "all";
+  document.getElementById("expandDetails").checked = true;
+  render();
+  applyExpandState();
+  document.getElementById("list").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+syncExpandLabel();
+render();
+</script>
+
+<button class="theme-toggle" onclick="toggleTheme()">Theme</button>
+<script>
+function toggleTheme() {
+  const root = document.documentElement;
+  const current = root.getAttribute('data-theme');
+  if (current === 'dark') {
+    root.setAttribute('data-theme', 'light');
+  } else if (current === 'light') {
+    root.removeAttribute('data-theme');
+  } else {
+    root.setAttribute('data-theme', 'dark');
+  }
+}
+</script>
+</body>
+</html>
