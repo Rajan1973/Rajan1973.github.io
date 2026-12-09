@@ -108,6 +108,18 @@
   @media (max-width:520px){.dgrid{grid-template-columns:1fr;}.dcard.tall{grid-row:auto;}}
 .split2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start;margin:8px 0;}.split2 .tblwrap{margin:0;}@media (max-width:860px){.split2{grid-template-columns:minmax(0,1fr);}}.regt th,.regt td{white-space:normal;text-align:left;vertical-align:top;}.split2 svg{display:block;max-width:100%;height:auto;}
 </style>
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:6px;align-items:start;margin:10px 0 18px;}
+.pair > h3{margin:6px 0 0;} .pair > p.note{margin:0;}
+.pair .tblwrap{margin:0;} .pair table{width:100%;}
+.pair th,.pair table.wrap th{height:34px;vertical-align:bottom;font-size:10px;line-height:1.2;padding:6px 6px;white-space:normal;min-width:0;}
+.pair td,.pair table.wrap td{height:28px;padding:4px 6px;white-space:nowrap;box-sizing:border-box;}
+.pair table.wrap th:last-child,.pair table.wrap td:last-child{min-width:0;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 14px;} .pcard > ul{margin:0;}
+@media (max-width:1000px){.pair{grid-template-columns:minmax(0,1fr);}
+ .pair .o1{order:1}.pair .o2{order:2}.pair .o3{order:3}.pair .o4{order:4}.pair .o5{order:5}.pair .o6{order:6}.pair .o7{order:7}.pair .o8{order:8}
+ .pair .o5{margin-top:14px;}}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -276,8 +288,8 @@
 <section id="s7">
   <div class="hdr"><span><span class="grp">C · The Structure</span>§7 · Index Market Structure</span></div>
   <div class="body">
-<h3>7a. Index Board — Broad Benchmarks</h3><p class="note">1D = vs 8-Dec. 1W = 5 sessions (2-Dec), 1M = 21 sessions (6-Nov), 3M = 63 sessions (4-Sep); session-based from <code>daily_prices</code>. Closes checked against NSE bhavcopy.</p>
-<div class="tblwrap"><table class=""><tr><th>Index</th><th>Close</th><th>1D%</th><th>1W%</th><th>1M%</th><th>3M%</th></tr>
+<p class="note">7a and 7b sit beside the matching breadth boards 8A and 8B, so each index's price move can be read against its participation on the same row. §8 keeps the SMA ladder (8c).</p>
+<div class="pair"><h3 class="pa o1">7a. Index Board — Broad Benchmarks (price)</h3><h3 class="pb o5">8A. Broader Index Board (breadth)</h3><p class="note pa o2">1D = vs 8-Dec. 1W = 5 sessions (2-Dec), 1M = 21 sessions (6-Nov), 3M = 63 sessions (4-Sep); session-based from <code>daily_prices</code>. Closes checked against NSE bhavcopy.</p><p class="note pb o6">The %&gt;20DMA columns track the change in the <i>share of stocks above their 20-day average</i> over three and five sessions — a technical-health signal that can lead or lag price — distinct from the same-day advance/decline count. 3D back = 4-Dec; 5D back = 2-Dec.</p><div class="pa o3"><div class="tblwrap"><table class=""><tr><th>Index</th><th>Close</th><th>1D%</th><th>1W%</th><th>1M%</th><th>3M%</th></tr>
 <tr><td>Nifty 50</td><td>25,963.35</td><td class="rank-top2"><span class="pos">+0.11%</span></td><td class=""><span class="pos">+1.14%</span></td><td class="rank-top2"><span class="pos">+3.73%</span></td><td class="rank-top1"><span class="pos">+8.64%</span></td></tr>
 <tr><td>Nifty 100</td><td>26,831.70</td><td class=""><span class="pos">+0.07%</span></td><td class="rank-bot2"><span class="pos">+1.00%</span></td><td class=""><span class="pos">+3.57%</span></td><td class="rank-top2"><span class="pos">+7.23%</span></td></tr>
 <tr><td>Nifty 200</td><td>14,698.65</td><td class=""><span class="pos">+0.03%</span></td><td class=""><span class="pos">+1.04%</span></td><td class=""><span class="pos">+3.59%</span></td><td class=""><span class="pos">+5.68%</span></td></tr>
@@ -286,14 +298,20 @@
 <tr><td>Nifty Midcap 100</td><td>62,836.65</td><td class="rank-bot2"><span class="neg">−0.12%</span></td><td class="rank-top2"><span class="pos">+1.23%</span></td><td class=""><span class="pos">+3.68%</span></td><td class="rank-bot2"><span class="neg">−0.38%</span></td></tr>
 <tr><td>Nifty Midcap 150</td><td>22,965.20</td><td class=""><span class="neg">−0.07%</span></td><td class=""><span class="pos">+1.10%</span></td><td class="rank-bot2"><span class="pos">+3.12%</span></td><td class="rank-bot1"><span class="neg">−0.88%</span></td></tr>
 <tr><td>Nifty Smallcap 100</td><td>20,100.30</td><td class="rank-top1"><span class="pos">+0.75%</span></td><td class="rank-top1"><span class="pos">+1.87%</span></td><td class="rank-top1"><span class="pos">+5.93%</span></td><td class=""><span class="pos">+0.02%</span></td></tr>
-</table></div>
-<ul>
-<li><b>Small caps led, mid caps gave back:</b> Smallcap 100 +0.75% against Midcap 100 −0.12% and Next 50 −0.13%. Nifty 50 +0.11% only after the auction. [Certain]</li>
+</table></div></div><div class="pb o7"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>Adv:Dec</th><th>Adv:Dec<br>(3D back)</th><th>%&gt;20DMA</th><th>%&gt;20DMA<br>(3D back)</th><th>%&gt;20DMA<br>(5D back)</th></tr>
+<tr><td>Nifty 50</td><td class="neg">20:30</td><td class="neg">19:31</td><td class="rank-top1">60%</td><td class="">44%</td><td class="rank-bot1">48%</td></tr>
+<tr><td>Nifty 100</td><td class="neg">43:57</td><td class="neg">38:62</td><td class="rank-top2">58%</td><td class="">47%</td><td class="rank-bot2">49%</td></tr>
+<tr><td>Nifty 200</td><td class="neg">82:115</td><td class="neg">79:121</td><td class="">53%</td><td class="">46%</td><td class="">51%</td></tr>
+<tr><td>Nifty 500</td><td class="neg">229:267</td><td class="neg">185:314</td><td class="">50%</td><td class="">47%</td><td class="rank-top1">52%</td></tr>
+<tr><td>Nifty Next 50</td><td class="neg">23:27</td><td class="neg">19:31</td><td class="">56%</td><td class="rank-top2">50%</td><td class="">50%</td></tr>
+<tr><td>Nifty Midcap 100</td><td class="neg">39:58</td><td class="neg">41:59</td><td class="rank-bot2">48%</td><td class="rank-bot2">44%</td><td class="rank-top2">52%</td></tr>
+<tr><td>Nifty Midcap 150</td><td class="neg">67:79</td><td class="neg">55:95</td><td class="rank-bot1">48%</td><td class="rank-bot1">43%</td><td class="">51%</td></tr>
+<tr><td>Nifty Smallcap 100</td><td class="pos">51:49</td><td class="neg">37:63</td><td class="">55%</td><td class="rank-top1">57%</td><td class="">51%</td></tr>
+</table></div></div><div class="pcard pa o4"><ul><li><b>Small caps led, mid caps gave back:</b> Smallcap 100 +0.75% against Midcap 100 −0.12% and Next 50 −0.13%. Nifty 50 +0.11% only after the auction. [Certain]</li>
 <li><b>The week is up about 1%</b> for every broad index (Nifty 50 +1.14% since 2-Dec). [Certain]</li>
 <li><b>3M still splits by size:</b> Nifty 50 +8.64% against Midcap 100 −0.38% and Smallcap 100 +0.02%. [Certain]</li>
-</ul>
-<h3>7b. Sector Performance (ranked by 1M)</h3><p class="note">Ranked by 1-month return, with 1D/1W/1M/3M side by side so one day's move can be checked against the longer trend. Capital Goods and Hospitals from NSE bhavcopy.</p>
-<div class="tblwrap"><table class=""><tr><th>Rank</th><th>Sector</th><th>Close</th><th>1D%</th><th>1W%</th><th>1M%</th><th>3M%</th></tr>
+</ul></div><div class="pcard pb o8"><ul><li>Nifty 50 rose on a 20 : 30 board: index weights (IT, banks) carried it, not breadth.</li><li>Mid caps gave back most of 8-Dec: Midcap 100 39 : 58, %&gt;20DMA 58% → 48%; Midcap 150 53% → 48%.</li><li>Smallcap 100 was the one positive broad board (51 : 49), with the index +0.75%.</li><li>Nifty 500 at 50% sits between 4-Dec (47%) and 2-Dec (52%): participation has gone nowhere in a week.</li></ul></div></div>
+<div class="pair"><h3 class="pa o1">7b. Sector Performance (ranked by 1M)</h3><h3 class="pb o5">8B. Sector Index Board (breadth, same order as 7b)</h3><p class="note pa o2">Ranked by 1-month return, with 1D/1W/1M/3M side by side so one day's move can be checked against the longer trend. Capital Goods and Hospitals from NSE bhavcopy.</p><p class="note pb o6">3D back = 4-Dec; 5D back = 2-Dec. Rows follow the 7b 1M ranking so each sector lines up with its price row.</p><div class="pa o3"><div class="tblwrap"><table class=""><tr><th>Rank</th><th>Sector</th><th>Close</th><th>1D%</th><th>1W%</th><th>1M%</th><th>3M%</th></tr>
 <tr><td>1</td><td>PSU Bank</td><td>9,798.65</td><td class="rank-top2"><span class="pos">+1.36%</span></td><td class=""><span class="pos">+2.26%</span></td><td class="rank-top1"><span class="pos">+13.77%</span></td><td class="rank-top1"><span class="pos">+15.08%</span></td></tr>
 <tr><td>2</td><td>Hospitals</td><td>4,583.18</td><td class=""><span class="pos">+0.16%</span></td><td class="rank-top2"><span class="pos">+4.15%</span></td><td class="rank-top2"><span class="pos">+11.28%</span></td><td class=""><span class="pos">+3.35%</span></td></tr>
 <tr><td>3</td><td>Healthcare</td><td>18,509.20</td><td class=""><span class="pos">+0.22%</span></td><td class=""><span class="pos">+2.78%</span></td><td class=""><span class="pos">+9.32%</span></td><td class=""><span class="pos">+12.81%</span></td></tr>
@@ -310,12 +328,27 @@
 <tr><td>14</td><td>Oil &amp; Gas</td><td>11,366.90</td><td class=""><span class="neg">−0.30%</span></td><td class=""><span class="pos">+0.96%</span></td><td class=""><span class="pos">+0.70%</span></td><td class=""><span class="pos">+1.60%</span></td></tr>
 <tr><td>15</td><td>Media</td><td>1,678.85</td><td class=""><span class="neg">−0.01%</span></td><td class=""><span class="pos">+0.06%</span></td><td class="rank-bot2"><span class="pos">+0.50%</span></td><td class=""><span class="pos">+7.24%</span></td></tr>
 <tr><td>16</td><td>Metal</td><td>11,938.50</td><td class=""><span class="neg">−0.51%</span></td><td class=""><span class="pos">+0.35%</span></td><td class="rank-bot1"><span class="neg">−5.83%</span></td><td class="rank-bot1"><span class="neg">−10.35%</span></td></tr>
-</table></div>
-<ul>
-<li><b>PSU Bank leads 1M (+13.77%) and led today (+1.36%);</b> IT is the strongest week (+7.98%). [Certain]</li>
+</table></div></div><div class="pb o7"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>Adv:Dec</th><th>Adv:Dec<br>(3D back)</th><th>%&gt;20DMA</th><th>%&gt;20DMA<br>(3D back)</th><th>%&gt;20DMA<br>(5D back)</th></tr>
+<tr><td>PSU Bank</td><td class="pos">10:2</td><td class="pos">12:0</td><td class="">75%</td><td class="">58%</td><td class="">83%</td></tr>
+<tr><td>Hospitals</td><td class="neg">6:7</td><td class="neg">1:12</td><td class="">77%</td><td class="rank-top1">85%</td><td class="">77%</td></tr>
+<tr><td>Healthcare</td><td class="pos">11:9</td><td class="neg">6:14</td><td class="rank-top1">90%</td><td class="">75%</td><td class="">80%</td></tr>
+<tr><td>Bank</td><td class="neg">6:8</td><td class="pos">13:1</td><td class="">79%</td><td class="">71%</td><td class="rank-top1">100%</td></tr>
+<tr><td>Pharma</td><td class="pos">12:8</td><td class="neg">8:12</td><td class="">85%</td><td class="">70%</td><td class="">80%</td></tr>
+<tr><td>Pvt Bank</td><td class="neg">4:6</td><td class="pos">8:2</td><td class="">70%</td><td class="">70%</td><td class="rank-top2">90%</td></tr>
+<tr><td>IT</td><td class="pos">9:0</td><td class="pos">8:2</td><td class="rank-top2">90%</td><td class="">70%</td><td class="">40%</td></tr>
+<tr><td>Fin Service</td><td class="neg">6:14</td><td class="neg">9:11</td><td class="rank-bot2">30%</td><td class="">45%</td><td class="">60%</td></tr>
+<tr><td>FMCG</td><td class="neg">1:13</td><td class="pos">10:5</td><td class="">53%</td><td class="">67%</td><td class="">60%</td></tr>
+<tr><td>Realty</td><td class="neg">0:10</td><td class="neg">3:7</td><td class="">60%</td><td class="rank-top2">80%</td><td class="">90%</td></tr>
+<tr><td>Capital Goods</td><td class="neg">24:26</td><td class="neg">8:42</td><td class="">50%</td><td class="">54%</td><td class="">56%</td></tr>
+<tr><td>Auto</td><td class="neg">6:9</td><td class="neg">2:13</td><td class="">53%</td><td class="">47%</td><td class="">60%</td></tr>
+<tr><td>Consumer Durables</td><td class="neg">2:10</td><td class="neg">3:10</td><td class="">46%</td><td class="">54%</td><td class="">54%</td></tr>
+<tr><td>Oil &amp; Gas</td><td class="pos">8:7</td><td class="pos">9:6</td><td class="">60%</td><td class="rank-bot2">27%</td><td class="">33%</td></tr>
+<tr><td>Media</td><td class="neg">4:6</td><td class="pos">6:4</td><td class="rank-bot1">10%</td><td class="">30%</td><td class="rank-bot2">20%</td></tr>
+<tr><td>Metal</td><td class="pos">8:7</td><td class="neg">3:12</td><td class="">33%</td><td class="rank-bot1">7%</td><td class="rank-bot1">7%</td></tr>
+</table></div></div><div class="pcard pa o4"><ul><li><b>PSU Bank leads 1M (+13.77%) and led today (+1.36%);</b> IT is the strongest week (+7.98%). [Certain]</li>
 <li><b>Today's losers are rate- and consumption-linked:</b> Consumer Durables −1.68%, Realty −1.25%, FMCG −0.83%. Consumer Durables is negative on 3M (<span class="neg">−2.48%</span>). [Certain]</li>
 <li><b>Metal is last on 1M (<span class="neg">−5.83%</span>) and 3M (<span class="neg">−10.35%</span>);</b> Capital Goods second-worst on 3M (<span class="neg">−7.46%</span>). [Certain]</li>
-</ul>
+</ul></div><div class="pcard pb o8"><ul><li>IT 9 : 0 and 90% (from 40% five sessions ago) is the strongest board; PSU Bank 10 : 2, 67% → 75%.</li><li>Broken boards: Realty 0 : 10, FMCG 1 : 13 (80% → 53% in a day), Consumer Durables 2 : 10, Media 4 : 6 at 10%.</li><li>Fin Service fell to 30% (from 45%), its weakest reading on the board this month; Bank held 79% on a 6 : 8 board.</li><li>Metal recovered from 7% (4-Dec) to 33% in three sessions; Oil &amp; Gas 27% → 60%. Both from very low bases.</li><li>Healthcare (90%) and Pharma (85%) slipped from 95% and 90% but remain the healthiest after IT.</li></ul></div></div>
 <h3>7c. Today's Session Shape</h3>
 <div class="tblwrap"><table class=""><tr><th>Index</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Range</th><th>Close in range</th><th>Last continuous</th></tr>
 <tr><td>Nifty 50</td><td>25,937.90</td><td>26,041.85</td><td>25,840.20</td><td>25,963.35</td><td>201.65</td><td><span class="amb">61% (35% before the print)</span></td><td>25,911.40 (print +51.95)</td></tr>
@@ -327,36 +360,7 @@
 <section id="s8">
   <div class="hdr"><span><span class="grp">C · The Structure</span>§8 · Breadth &amp; Participation</span></div>
   <div class="body">
-<h3>8A. Broader Index Board</h3><p class="note">The %&gt;20DMA columns track the change in the <i>share of stocks above their 20-day average</i> over three and five sessions — a technical-health signal that can lead or lag price — distinct from the same-day advance/decline count. 3D back = 4-Dec; 5D back = 2-Dec.</p>
-<div class="split"><div class="split-t"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>Adv:Dec</th><th>Adv:Dec<br>(3D back)</th><th>%&gt;20DMA</th><th>%&gt;20DMA<br>(3D back)</th><th>%&gt;20DMA<br>(5D back)</th></tr>
-<tr><td>Nifty 50</td><td class="neg">20:30</td><td class="neg">19:31</td><td class="rank-top1">60%</td><td class="">44%</td><td class="rank-bot1">48%</td></tr>
-<tr><td>Nifty 100</td><td class="neg">43:57</td><td class="neg">38:62</td><td class="rank-top2">58%</td><td class="">47%</td><td class="rank-bot2">49%</td></tr>
-<tr><td>Nifty 200</td><td class="neg">82:115</td><td class="neg">79:121</td><td class="">53%</td><td class="">46%</td><td class="">51%</td></tr>
-<tr><td>Nifty 500</td><td class="neg">229:267</td><td class="neg">185:314</td><td class="">50%</td><td class="">47%</td><td class="rank-top1">52%</td></tr>
-<tr><td>Nifty Next 50</td><td class="neg">23:27</td><td class="neg">19:31</td><td class="">56%</td><td class="rank-top2">50%</td><td class="">50%</td></tr>
-<tr><td>Nifty Midcap 100</td><td class="neg">39:58</td><td class="neg">41:59</td><td class="rank-bot2">48%</td><td class="rank-bot2">44%</td><td class="rank-top2">52%</td></tr>
-<tr><td>Nifty Midcap 150</td><td class="neg">67:79</td><td class="neg">55:95</td><td class="rank-bot1">48%</td><td class="rank-bot1">43%</td><td class="">51%</td></tr>
-<tr><td>Nifty Smallcap 100</td><td class="pos">51:49</td><td class="neg">37:63</td><td class="">55%</td><td class="rank-top1">57%</td><td class="">51%</td></tr>
-</table></div></div><div class="split-x"><ul><li>Nifty 50 rose on a 20 : 30 board: index weights (IT, banks) carried it, not breadth.</li><li>Mid caps gave back most of 8-Dec: Midcap 100 39 : 58, %&gt;20DMA 58% → 48%; Midcap 150 53% → 48%.</li><li>Smallcap 100 was the one positive broad board (51 : 49), with the index +0.75%.</li><li>Nifty 500 at 50% sits between 4-Dec (47%) and 2-Dec (52%): participation has gone nowhere in a week.</li></ul></div></div>
-<h3>8B. Sector Index Board</h3>
-<div class="split"><div class="split-t"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>Adv:Dec</th><th>Adv:Dec<br>(3D back)</th><th>%&gt;20DMA</th><th>%&gt;20DMA<br>(3D back)</th><th>%&gt;20DMA<br>(5D back)</th></tr>
-<tr><td>Auto</td><td class="neg">6:9</td><td class="neg">2:13</td><td class="">53%</td><td class="">47%</td><td class="">60%</td></tr>
-<tr><td>Bank</td><td class="neg">6:8</td><td class="pos">13:1</td><td class="">79%</td><td class="">71%</td><td class="rank-top1">100%</td></tr>
-<tr><td>Capital Goods</td><td class="neg">24:26</td><td class="neg">8:42</td><td class="">50%</td><td class="">54%</td><td class="">56%</td></tr>
-<tr><td>Consumer Durables</td><td class="neg">2:10</td><td class="neg">3:10</td><td class="">46%</td><td class="">54%</td><td class="">54%</td></tr>
-<tr><td>FMCG</td><td class="neg">1:13</td><td class="pos">10:5</td><td class="">53%</td><td class="">67%</td><td class="">60%</td></tr>
-<tr><td>Fin Service</td><td class="neg">6:14</td><td class="neg">9:11</td><td class="rank-bot2">30%</td><td class="">45%</td><td class="">60%</td></tr>
-<tr><td>Healthcare</td><td class="pos">11:9</td><td class="neg">6:14</td><td class="rank-top1">90%</td><td class="">75%</td><td class="">80%</td></tr>
-<tr><td>Hospitals</td><td class="neg">6:7</td><td class="neg">1:12</td><td class="">77%</td><td class="rank-top1">85%</td><td class="">77%</td></tr>
-<tr><td>IT</td><td class="pos">9:0</td><td class="pos">8:2</td><td class="rank-top2">90%</td><td class="">70%</td><td class="">40%</td></tr>
-<tr><td>Media</td><td class="neg">4:6</td><td class="pos">6:4</td><td class="rank-bot1">10%</td><td class="">30%</td><td class="rank-bot2">20%</td></tr>
-<tr><td>Metal</td><td class="pos">8:7</td><td class="neg">3:12</td><td class="">33%</td><td class="rank-bot1">7%</td><td class="rank-bot1">7%</td></tr>
-<tr><td>Oil &amp; Gas</td><td class="pos">8:7</td><td class="pos">9:6</td><td class="">60%</td><td class="rank-bot2">27%</td><td class="">33%</td></tr>
-<tr><td>PSU Bank</td><td class="pos">10:2</td><td class="pos">12:0</td><td class="">75%</td><td class="">58%</td><td class="">83%</td></tr>
-<tr><td>Pharma</td><td class="pos">12:8</td><td class="neg">8:12</td><td class="">85%</td><td class="">70%</td><td class="">80%</td></tr>
-<tr><td>Pvt Bank</td><td class="neg">4:6</td><td class="pos">8:2</td><td class="">70%</td><td class="">70%</td><td class="rank-top2">90%</td></tr>
-<tr><td>Realty</td><td class="neg">0:10</td><td class="neg">3:7</td><td class="">60%</td><td class="rank-top2">80%</td><td class="">90%</td></tr>
-</table></div></div><div class="split-x"><ul><li>IT 9 : 0 and 90% (from 40% five sessions ago) is the strongest board; PSU Bank 10 : 2, 67% → 75%.</li><li>Broken boards: Realty 0 : 10, FMCG 1 : 13 (80% → 53% in a day), Consumer Durables 2 : 10, Media 4 : 6 at 10%.</li><li>Fin Service fell to 30% (from 45%), its weakest reading on the board this month; Bank held 79% on a 6 : 8 board.</li><li>Metal recovered from 7% (4-Dec) to 33% in three sessions; Oil &amp; Gas 27% → 60%. Both from very low bases.</li><li>Healthcare (90%) and Pharma (85%) slipped from 95% and 90% but remain the healthiest after IT.</li></ul></div></div>
+<p class="note">8A (broad indices) and 8B (sectors) sit beside 7a and 7b in §7.</p>
 <h3>8c. SMA Participation Ladder — all 24 indices</h3>
 <div class="split"><div class="split-t"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>%&gt;20D</th><th>%&gt;50D</th><th>%&gt;100D</th><th>%&gt;200D</th></tr>
 <tr><td>Nifty 50</td><td class="">60%</td><td class="">82%</td><td class="">72%</td><td class="">66%</td></tr>
