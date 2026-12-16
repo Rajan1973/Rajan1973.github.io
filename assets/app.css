@@ -446,3 +446,43 @@ mark {
 .desk-notes .dn-sector { font-family: var(--mono); font-size: 11px; color: var(--ink-70); margin-right: 8px; }
 .lede.dim { color: var(--ink-42); }
 .snap-table .snap-row.none td { color: var(--ink-42); }
+
+/* ---------- minimise sidebar (desktop; the phone layout is unchanged) ---------- */
+.sb-top { display: flex; align-items: flex-start; gap: 8px; }
+.sb-top .brand-plate { flex: 1 1 auto; min-width: 0; }
+.mono-mark { display: none; }
+.sidebar-toggle {
+  flex: 0 0 auto; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(239, 233, 223, .07); border: 1px solid rgba(239, 233, 223, .18); border-radius: 3px;
+  color: rgba(239, 233, 223, .72); cursor: pointer;
+}
+.sidebar-toggle:hover { background: rgba(239, 233, 223, .14); color: var(--paper); }
+.sidebar-toggle svg { width: 16px; height: 16px; }
+.search-trigger .k svg { width: 14px; height: 14px; display: block; }
+.nav a .ico { display: none; }
+.nav a .ico svg { width: 18px; height: 18px; display: block; }
+.sidebar { transition: padding .2s ease; }
+
+@media (min-width: 861px) {
+  #app.collapsed { --sidebar-w: 68px; }
+  #app.collapsed .sidebar { padding: 22px 12px; align-items: center; }
+  #app.collapsed .sb-top { flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+  #app.collapsed .brand-plate { display: none; }
+  #app.collapsed .mono-mark {
+    display: block; font-family: var(--serif); font-weight: 600; font-size: 15px; line-height: 1;
+    color: var(--gold-bright); letter-spacing: .01em;
+  }
+  #app.collapsed .search-trigger { width: 44px; height: 40px; padding: 0; justify-content: center; gap: 0; }
+  #app.collapsed .search-trigger .lbl, #app.collapsed .search-trigger .kbd { display: none; }
+  #app.collapsed .nav { width: 100%; }
+  #app.collapsed .nav a { justify-content: center; padding: 11px 0; border-left: 0; border-radius: 3px; }
+  #app.collapsed .nav a.active { box-shadow: inset 2px 0 0 var(--gold-bright); }
+  #app.collapsed .nav a .num, #app.collapsed .nav a .lbl, #app.collapsed .nav a .cnt { display: none; }
+  #app.collapsed .nav a .ico { display: inline-flex; }
+  #app.collapsed .sidebar-foot { display: none; }
+}
+
+@media (max-width: 860px) {
+  .sb-top { display: contents; }
+  .sidebar-toggle { display: none; }
+}
