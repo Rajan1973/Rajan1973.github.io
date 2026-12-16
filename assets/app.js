@@ -20,6 +20,7 @@ const state = {
   search: { open: false, q: '', sel: 0 },
   archive: { q: '', kind: 'all', layout: 'cards' },
   ready: false,
+  sidebarCollapsed: false,
   error: null,
 };
 
@@ -67,6 +68,7 @@ window.addEventListener('hashchange', () => { state.route = parseHash(); render(
 /* ---------- data ---------- */
 async function boot() {
   state.route = parseHash();
+  try { state.sidebarCollapsed = localStorage.getItem('nb-sidebar') === 'collapsed'; } catch (_) { /* storage blocked */ }
   try {
     const [r, s] = await Promise.all([
       fetch('data/reports.json').then((x) => { if (!x.ok) throw new Error('reports.json ' + x.status); return x.json(); }),
@@ -90,28 +92,55 @@ async function boot() {
 }
 
 /* ---------- shell ---------- */
+// stroke icons for the minimised sidebar (24-unit grid, drawn in currentColor)
+const ICON = {
+  "home": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>",
+  "report": "<path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>",
+  "rotation": "<path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18 3v4h-4M6 21v-4h4\"/>",
+  "sectors": "<rect x=\"3\" y=\"3\" width=\"7.5\" height=\"7.5\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"7.5\"/><rect x=\"3\" y=\"13.5\" width=\"7.5\" height=\"7.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"7.5\" height=\"7.5\"/>",
+  "catalysts": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>",
+  "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"4\"/><path d=\"M5 8v12h14V8M10 12h4\"/>"
+};
+const svgIcon = (inner) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+
 const NAV = [
-  { id: 'home', href: '#/', num: '01', label: "Today's close", count: () => '' },
-  { id: 'report', href: '#/report', num: '02', label: 'Daily report', count: () => String(state.reports.length) },
-  { id: 'rotation', href: '#/rotation', num: '03', label: 'Rotation · RRG', count: () => 'weekly' },
-  { id: 'sectors', href: '#/sectors', num: '04', label: 'Sector research', count: () => String(state.sectors.length) },
-  { id: 'catalysts', href: '#/catalysts', num: '05', label: 'Stock catalysts', count: () => String(state.catalysts.length) },
-  { id: 'archive', href: '#/archive', num: '06', label: 'Archive', count: () => String(state.reports.length) },
+  { id: 'home', href: '#/', num: '01', label: "Today's close", count: () => '', icon: 'home' },
+  { id: 'report', href: '#/report', num: '02', label: 'Daily report', count: () => String(state.reports.length), icon: 'report' },
+  { id: 'rotation', href: '#/rotation', num: '03', label: 'Rotation · RRG', count: () => 'weekly', icon: 'rotation' },
+  { id: 'sectors', href: '#/sectors', num: '04', label: 'Sector research', count: () => String(state.sectors.length), icon: 'sectors' },
+  { id: 'catalysts', href: '#/catalysts', num: '05', label: 'Stock catalysts', count: () => String(state.catalysts.length), icon: 'catalysts' },
+  { id: 'archive', href: '#/archive', num: '06', label: 'Archive', count: () => String(state.reports.length), icon: 'archive' },
 ];
+
+function toggleSidebar() {
+  state.sidebarCollapsed = !state.sidebarCollapsed;
+  $('#app').classList.toggle('collapsed', state.sidebarCollapsed);
+  const btn = $('.sidebar-toggle');
+  const label = state.sidebarCollapsed ? 'Expand sidebar' : 'Minimise sidebar';
+  if (btn) { btn.setAttribute('aria-label', label); btn.title = label; }
+  try { localStorage.setItem('nb-sidebar', state.sidebarCollapsed ? 'collapsed' : 'expanded'); } catch (_) { /* storage blocked */ }
+}
 
 function sidebar() {
   const active = state.route.name;
+  const label = state.sidebarCollapsed ? 'Expand sidebar' : 'Minimise sidebar';
   return el('aside', { class: 'sidebar' }, [
-    el('div', { class: 'brand-plate' }, [
-      el('img', { src: 'assets/logo.webp', alt: 'Nifty & Beyond — what the index doesn’t tell you', width: '640', height: '463' }),
+    el('div', { class: 'sb-top' }, [
+      el('div', { class: 'brand-plate' }, [
+        el('img', { src: 'assets/logo.webp', alt: 'Nifty & Beyond — what the index doesn’t tell you', width: '640', height: '463' }),
+      ]),
+      el('div', { class: 'mono-mark', text: 'N&B', 'aria-hidden': 'true' }),
+      el('button', { class: 'sidebar-toggle', type: 'button', 'aria-label': label, title: label, onclick: toggleSidebar,
+        html: svgIcon(state.sidebarCollapsed ? '<path d="M9 6l6 6-6 6"/>' : '<path d="M15 6l-6 6 6 6"/>') }),
     ]),
-    el('button', { class: 'search-trigger', type: 'button', onclick: () => openSearch() }, [
-      el('span', { class: 'k', text: '⌕' }),
+    el('button', { class: 'search-trigger', type: 'button', title: 'Search everything', onclick: () => openSearch() }, [
+      el('span', { class: 'k', html: svgIcon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>') }),
       el('span', { class: 'lbl', text: 'Search everything' }),
       el('span', { class: 'kbd', text: navigator.platform.toLowerCase().includes('mac') ? '⌘K' : 'Ctrl K' }),
     ]),
     el('nav', { class: 'nav' }, NAV.map((n) =>
-      el('a', { href: n.href, class: n.id === active ? 'active' : '' }, [
+      el('a', { href: n.href, class: n.id === active ? 'active' : '', title: n.label }, [
+        el('span', { class: 'ico', html: svgIcon(ICON[n.icon] || '') }),
         el('span', { class: 'num', text: n.num }),
         el('span', { class: 'lbl', text: n.label }),
         el('span', { class: 'cnt' }, [n.count()]),
@@ -119,8 +148,6 @@ function sidebar() {
     )),
     el('div', { class: 'sidebar-foot' }, [
       el('div', { class: 'rule' }),
-      el('a', { class: 'ext', href: state.bloggerUrl, target: '_blank', rel: 'noopener', text: 'Blogger ↗' }),
-      el('a', { class: 'ext', href: 'https://github.com/Rajan1973/Rajan1973.github.io', target: '_blank', rel: 'noopener', text: 'GitHub ↗' }),
       el('div', { class: 'disc', text: 'Educational and research use only. Not investment advice.' }),
     ]),
   ]);
@@ -145,6 +172,7 @@ function pageHead(kicker, title, meta) {
 function render() {
   const root = $('#app');
   root.textContent = '';
+  root.classList.toggle('collapsed', state.sidebarCollapsed);
 
   if (state.error) {
     root.append(sidebar(), el('main', { class: 'main' }, [
