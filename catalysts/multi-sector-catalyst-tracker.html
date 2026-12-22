@@ -6,408 +6,426 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multi-Sector Corporate Catalyst Tracker | 01 Oct 2026 – 21 Dec 2026</title>
+<title>Multi-Sector Corporate Catalyst Tracker | 01 Oct 2026 – 22 Dec 2026</title>
 <style>
-  :root {
-    --bg: #efe9df;
-    --panel: #fffdf9;
-    --panel2: #f7f4ee;
-    --text: #082342;
-    --muted: rgba(8,35,66,.7);
-    --border: rgba(8,35,66,.14);
-    --accent: #a8781a;
-    --pos: #256045;
-    --neg: #a8352a;
-    --chip: #f7f4ee;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #061a33;
-      --panel: #0b2a4d;
-      --panel2: #0b2a4d;
-      --text: #efe9df;
-      --muted: rgba(239,233,223,.66);
-      --border: rgba(239,233,223,.16);
-      --accent: #d89b2b;
-      --pos: #7fc4a0;
-      --neg: #f0aca2;
-      --chip: #0b2a4d;
-    }
-  }
-  [data-theme="light"] {
-    --bg: #efe9df;
-    --panel: #fffdf9;
-    --panel2: #f7f4ee;
-    --text: #082342;
-    --muted: rgba(8,35,66,.7);
-    --border: rgba(8,35,66,.14);
-    --accent: #a8781a;
-    --pos: #256045;
-    --neg: #a8352a;
-    --chip: #f7f4ee;
-  }
-  [data-theme="dark"] {
-    --bg: #061a33;
-    --panel: #0b2a4d;
-    --panel2: #0b2a4d;
-    --text: #efe9df;
-    --muted: rgba(239,233,223,.66);
-    --border: rgba(239,233,223,.16);
-    --accent: #d89b2b;
-    --pos: #7fc4a0;
-    --neg: #f0aca2;
-    --chip: #0b2a4d;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Work Sans", system-ui, sans-serif;
-    font-weight: 400;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  h1, h2, h3, .stock-name, header h1 {
-    font-family: "Playfair Display", serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .eyebrow, .pill, label, .chip, .stat span, .filters h2, .picks h2, button, select, input, .date {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 400;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    font-size: 11px;
-    color: var(--accent);
-  }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 20px 80px; }
-  header h1 { margin: 0 0 6px; font-size: 28px; color: var(--text); }
-  header p { margin: 0; color: var(--muted); font-weight: 300; font-size: 14px; line-height: 1.4; }
-  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
-  .pill {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 7px 14px;
-    color: var(--muted);
-    letter-spacing: .12em;
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 14px;
-    margin-bottom: 26px;
-  }
-  .stat {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 12px;
-  }
-  .stat b { display: block; font-size: 20px; font-family: "IBM Plex Mono", monospace; color: var(--accent); font-weight: 500; }
-  .stat span { color: var(--muted); font-size: 11px; letter-spacing: .1em; }
-  .filters {
-    position: sticky; top: 0; z-index: 5;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 16px;
-    margin-bottom: 20px;
-  }
-  .filters h2 { margin: 0 0 12px; font-size: 12px; color: var(--accent); }
-  .grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-  .picks {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 18px 20px;
-    margin-bottom: 20px;
-  }
-  .picks h2 { margin: 0 0 8px; font-size: 13px; color: var(--pos); font-family: "Work Sans", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
-  .picks p { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-family: "Work Sans", sans-serif; }
-  .pick-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pick {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 8px 12px;
-    font-size: 12px;
-    cursor: pointer;
-    color: var(--text);
-    font-family: "Work Sans", sans-serif;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .pick b { color: var(--pos); font-weight: 600; }
-  .slate-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .slate-tab {
-    background: var(--panel2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 8px 16px;
-    font-family: "Work Sans", sans-serif;
-    font-weight: 500;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  .slate-tab.active {
-    background: var(--accent);
-    color: #fffdf9;
-    border-color: var(--accent);
-  }
-  .slate-panel { display: none; }
-  .slate-panel.active { display: block; }
-  .chip.high { color: var(--pos); background: transparent; border-color: var(--pos); font-weight: 500; }
-  .chip.med { color: var(--accent); border-color: var(--accent); }
-  .chip.none { color: var(--neg); border-color: var(--neg); }
-  .chip.pos { color: var(--pos); border-color: var(--pos); }
-  .chip.negc { color: var(--neg); border-color: var(--neg); }
-  .card.highc { border-color: var(--pos); box-shadow: inset 3px 0 0 var(--pos); }
-  .card.neg { border-color: var(--neg); box-shadow: inset 3px 0 0 var(--neg); }
-  label { display: block; margin-bottom: 6px; }
-  select, input[type="search"] {
-    width: 100%;
-    background: var(--panel2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-family: "Work Sans", sans-serif;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .filter-row { display: flex; gap: 12px; align-items: end; margin-top: 12px; flex-wrap: wrap; }
-  .toggle-wrap {
-    display: flex; align-items: center; gap: 12px;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 10px 14px;
-    min-height: 42px;
-  }
-  .toggle-wrap span { font-size: 11px; color: var(--muted); letter-spacing: .1em; }
-  .toggle-wrap strong { color: var(--text); font-weight: 500; }
-  .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
-  .switch input { opacity: 0; width: 0; height: 0; }
-  .slider {
-    position: absolute; inset: 0; cursor: pointer;
-    background: var(--border); border-radius: 3px; transition: .2s;
-  }
-  .slider:before {
-    content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px;
-    background: var(--text); border-radius: 2px; transition: .2s;
-  }
-  .switch input:checked + .slider { background: var(--accent); }
-  .switch input:checked + .slider:before { transform: translateX(20px); background: var(--bg); }
-  button {
-    background: var(--accent);
-    color: #fffdf9;
-    border: 0;
-    border-radius: 3px;
-    padding: 10px 16px;
-    font-weight: 500;
-    cursor: pointer;
-    letter-spacing: .15em;
-  }
-  .count { margin: 10px 2px 18px; color: var(--muted); font-size: 13px; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 18px 20px;
-    margin-bottom: 14px;
-  }
-  .card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
-  .card h3 { margin: 0 0 6px; font-size: 21px; color: var(--text); line-height: 1.3; }
-  .card .stock-name, .card .chip.stock strong { color: var(--pos); font-weight: 600; }
-  .card.neg .stock-name, .card.neg .chip.stock strong { color: var(--neg); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .chip {
-    background: var(--chip);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 4px 10px;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: .06em;
-  }
-  .ann { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-  details.analysis-block {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 10px 14px;
-    font-size: 13px;
-  }
-  details.analysis-block summary {
-    cursor: pointer;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 500;
-  }
-  .analysis ul { margin: 10px 0 8px; padding-left: 18px; color: var(--muted); }
-  .analysis li { margin-bottom: 4px; }
-  .analysis strong { color: var(--text); font-weight: 500; }
-  .action { color: var(--text); padding-top: 6px; border-top: 1px solid var(--border); }
-  .theme-toggle {
-    position: fixed; top: 16px; right: 16px; z-index: 10;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 8px 12px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: .15em;
-    color: var(--accent);
-    cursor: pointer;
-  }
-  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
-  @media print { .filters, .theme-toggle, button { display: none; } }
+ :root {
+ --bg: #efe9df;
+ --panel: #fffdf9;
+ --panel2: #f7f4ee;
+ --text: #082342;
+ --muted: rgba(8,35,66,.7);
+ --border: rgba(8,35,66,.14);
+ --accent: #a8781a;
+ --pos: #256045;
+ --neg: #a8352a;
+ --chip: #f7f4ee;
+ }
+ @media (prefers-color-scheme: dark) {
+ :root {
+ --bg: #061a33;
+ --panel: #0b2a4d;
+ --panel2: #0b2a4d;
+ --text: #efe9df;
+ --muted: rgba(239,233,223,.66);
+ --border: rgba(239,233,223,.16);
+ --accent: #d89b2b;
+ --pos: #7fc4a0;
+ --neg: #f0aca2;
+ --chip: #0b2a4d;
+ }
+ }
+ [data-theme="light"] {
+ --bg: #efe9df;
+ --panel: #fffdf9;
+ --panel2: #f7f4ee;
+ --text: #082342;
+ --muted: rgba(8,35,66,.7);
+ --border: rgba(8,35,66,.14);
+ --accent: #a8781a;
+ --pos: #256045;
+ --neg: #a8352a;
+ --chip: #f7f4ee;
+ }
+ [data-theme="dark"] {
+ --bg: #061a33;
+ --panel: #0b2a4d;
+ --panel2: #0b2a4d;
+ --text: #efe9df;
+ --muted: rgba(239,233,223,.66);
+ --border: rgba(239,233,223,.16);
+ --accent: #d89b2b;
+ --pos: #7fc4a0;
+ --neg: #f0aca2;
+ --chip: #0b2a4d;
+ }
+ * { box-sizing: border-box; }
+ body {
+ margin: 0;
+ font-family: "Work Sans", system-ui, sans-serif;
+ font-weight: 400;
+ background: var(--bg);
+ color: var(--text);
+ line-height: 1.5;
+ }
+ h1, h2, h3, .stock-name, header h1 {
+ font-family: "Playfair Display", serif;
+ font-weight: 600;
+ letter-spacing: -0.01em;
+ }
+ .eyebrow, .pill, label, .chip, .stat span, .filters h2, .picks h2, button, select, input, .date {
+ font-family: "IBM Plex Mono", monospace;
+ font-weight: 400;
+ letter-spacing: .16em;
+ text-transform: uppercase;
+ font-size: 11px;
+ color: var(--accent);
+ }
+ .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 20px 80px; }
+ header h1 { margin: 0 0 6px; font-size: 28px; color: var(--text); }
+ header p { margin: 0; color: var(--muted); font-weight: 300; font-size: 14px; line-height: 1.4; }
+ .meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+ .pill {
+ background: var(--panel);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 7px 14px;
+ color: var(--muted);
+ letter-spacing: .12em;
+ }
+ .stats {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+ gap: 14px;
+ margin-bottom: 26px;
+ }
+ .stat {
+ background: var(--panel);
+ border: 1px solid var(--border);
+ border-radius: 4px;
+ padding: 10px 12px;
+ }
+ .stat b { display: block; font-size: 20px; font-family: "IBM Plex Mono", monospace; color: var(--accent); font-weight: 500; }
+ .stat span { color: var(--muted); font-size: 11px; letter-spacing: .1em; }
+ .filters {
+ position: sticky; top: 0; z-index: 5;
+ background: var(--panel);
+ border: 1px solid var(--border);
+ border-radius: 4px;
+ padding: 16px;
+ margin-bottom: 20px;
+ }
+ .filters h2 { margin: 0 0 12px; font-size: 12px; color: var(--accent); }
+ .grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+ .picks {
+ background: var(--panel);
+ border: 1px solid var(--border);
+ border-radius: 4px;
+ padding: 18px 20px;
+ margin-bottom: 20px;
+ }
+ .picks h2 { margin: 0 0 8px; font-size: 13px; color: var(--pos); font-family: "Work Sans", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
+ .picks p { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-family: "Work Sans", sans-serif; }
+ .pick-row { display: flex; flex-wrap: wrap; gap: 10px; }
+ .pick {
+ background: var(--panel2);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 8px 12px;
+ font-size: 12px;
+ cursor: pointer;
+ color: var(--text);
+ font-family: "Work Sans", sans-serif;
+ letter-spacing: 0;
+ text-transform: none;
+ }
+ .pick b { color: var(--pos); font-weight: 600; }
+ .slate-tabs {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin-bottom: 16px;
+ }
+ .slate-tab {
+ background: var(--panel2);
+ color: var(--text);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 8px 16px;
+ font-family: "Work Sans", sans-serif;
+ font-weight: 500;
+ font-size: 12px;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ cursor: pointer;
+ }
+ .slate-tab.active {
+ background: var(--accent);
+ color: #fffdf9;
+ border-color: var(--accent);
+ }
+ .slate-panel { display: none; }
+ .slate-panel.active { display: block; }
+ .chip.high { color: var(--pos); background: transparent; border-color: var(--pos); font-weight: 500; }
+ .chip.med { color: var(--accent); border-color: var(--accent); }
+ .chip.none { color: var(--neg); border-color: var(--neg); }
+ .chip.pos { color: var(--pos); border-color: var(--pos); }
+ .chip.negc { color: var(--neg); border-color: var(--neg); }
+ .card.highc { border-color: var(--pos); box-shadow: inset 3px 0 0 var(--pos); }
+ .card.neg { border-color: var(--neg); box-shadow: inset 3px 0 0 var(--neg); }
+ label { display: block; margin-bottom: 6px; }
+ select, input[type="search"] {
+ width: 100%;
+ background: var(--panel2);
+ color: var(--text);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 10px 12px;
+ font-size: 13px;
+ font-family: "Work Sans", sans-serif;
+ letter-spacing: 0;
+ text-transform: none;
+ }
+ .filter-row { display: flex; gap: 12px; align-items: end; margin-top: 12px; flex-wrap: wrap; }
+ .toggle-wrap {
+ display: flex; align-items: center; gap: 12px;
+ background: var(--panel2);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 10px 14px;
+ min-height: 42px;
+ }
+ .toggle-wrap span { font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+ .toggle-wrap strong { color: var(--text); font-weight: 500; }
+ .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+ .switch input { opacity: 0; width: 0; height: 0; }
+ .slider {
+ position: absolute; inset: 0; cursor: pointer;
+ background: var(--border); border-radius: 3px; transition: .2s;
+ }
+ .slider:before {
+ content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px;
+ background: var(--text); border-radius: 2px; transition: .2s;
+ }
+ .switch input:checked + .slider { background: var(--accent); }
+ .switch input:checked + .slider:before { transform: translateX(20px); background: var(--bg); }
+ button {
+ background: var(--accent);
+ color: #fffdf9;
+ border: 0;
+ border-radius: 3px;
+ padding: 10px 16px;
+ font-weight: 500;
+ cursor: pointer;
+ letter-spacing: .15em;
+ }
+ .count { margin: 10px 2px 18px; color: var(--muted); font-size: 13px; }
+ .card {
+ background: var(--panel);
+ border: 1px solid var(--border);
+ border-radius: 4px;
+ padding: 18px 20px;
+ margin-bottom: 14px;
+ }
+ .card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+ .card h3 { margin: 0 0 6px; font-size: 21px; color: var(--text); line-height: 1.3; }
+ .card .stock-name, .card .chip.stock strong { color: var(--pos); font-weight: 600; }
+ .card.neg .stock-name, .card.neg .chip.stock strong { color: var(--neg); }
+ .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+ .chip {
+ background: var(--chip);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 4px 10px;
+ font-size: 11px;
+ color: var(--muted);
+ letter-spacing: .06em;
+ }
+ .ann { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+ details.analysis-block {
+ background: var(--panel2);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 10px 14px;
+ font-size: 13px;
+ }
+ details.analysis-block summary {
+ cursor: pointer;
+ font-family: "IBM Plex Mono", monospace;
+ font-size: 11px;
+ letter-spacing: .12em;
+ text-transform: uppercase;
+ color: var(--accent);
+ font-weight: 500;
+ }
+ .analysis ul { margin: 10px 0 8px; padding-left: 18px; color: var(--muted); }
+ .analysis li { margin-bottom: 4px; }
+ .analysis strong { color: var(--text); font-weight: 500; }
+ .action { color: var(--text); padding-top: 6px; border-top: 1px solid var(--border); }
+ .theme-toggle {
+ position: fixed; top: 16px; right: 16px; z-index: 10;
+ background: var(--panel);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 8px 12px;
+ font-family: "IBM Plex Mono", monospace;
+ font-size: 11px;
+ letter-spacing: .15em;
+ color: var(--accent);
+ cursor: pointer;
+ }
+ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+ @media print { .filters, .theme-toggle, button { display: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Multi-Sector Corporate Catalyst Tracker</h1>
-    <p>Living EOD book (Modules A–E: BFSI, Pharma/Bio, Consumer/Auto/Ports/Cement/FMCG, IT Services, Exports/Chemicals). Coverage from 01 Oct 2026 through 21 Dec 2026. Includes Cumulative & Repeat Order/Capex Cluster rule (multi-announcement programs clearing ≥1.5% Rev, ≥2.0% PAT, or ≥₹500 Cr capex in aggregate). Evaluated via Playbook Formulas 1–7 (≥1.5% annualized revenue or ≥2.0% peak PAT, or ≥₹500 Cr one-off capex/recovery). High conviction rescored dynamically where a single catalyst or cumulative cluster achieves Tier-1 impact (ΔRev ≥10% or ΔPAT ≥10%).</p>
-  </header>
+ <header>
+ <h1>Multi-Sector Corporate Catalyst Tracker</h1>
+ <p>Living EOD book (Modules A–E: BFSI, Pharma/Bio, Consumer/Auto/Ports/Cement/FMCG, IT Services, Exports/Chemicals). Coverage from 01 Oct 2026 through 22 Dec 2026. Includes Cumulative & Repeat Order/Capex Cluster rule (multi-announcement programs clearing ≥1.5% Rev, ≥2.0% PAT, or ≥₹500 Cr capex in aggregate). Evaluated via Playbook Formulas 1–7 (≥1.5% annualized revenue or ≥2.0% peak PAT, or ≥₹500 Cr one-off capex/recovery). High conviction rescored dynamically where a single catalyst or cumulative cluster achieves Tier-1 impact (ΔRev ≥10% or ΔPAT ≥10%).</p>
+ </header>
 
-  <div class="meta">
-    <span class="pill">Window: 01 Oct 2026 – 21 Dec 2026</span>
-    <span class="pill">Modules A–E (Playbook Formulas 1–7)</span>
-    <span class="pill">Hurdle: ≥1.5% Rev / ≥2.0% PAT</span>
-    <span class="pill">EOD Update: 6:00 PM IST</span>
-  </div>
+ <div class="meta">
+ <span class="pill">Window: 01 Oct 2026 – 22 Dec 2026</span>
+ <span class="pill">Modules A–E (Playbook Formulas 1–7)</span>
+ <span class="pill">Hurdle: ≥1.5% Rev / ≥2.0% PAT</span>
+ <span class="pill">EOD Update: 6:00 PM IST</span>
+ </div>
 
-  <div class="stats" id="stats-bar">
-    <div class="stat"><b id="stat-total">0</b><span>Events passing hurdle</span></div>
-    <div class="stat"><b id="stat-posneg">0 / 0</b><span>Positive / Negative</span></div>
-    <div class="stat"><b id="stat-high">0</b><span>Tier-1 High-conviction names</span></div>
-    <div class="stat"><b>1.5% / 2.0%</b><span>Revenue / PAT hurdle</span></div>
-  </div>
+ <div class="stats" id="stats-bar">
+ <div class="stat"><b id="stat-total">0</b><span>Events passing hurdle</span></div>
+ <div class="stat"><b id="stat-posneg">0 / 0</b><span>Positive / Negative</span></div>
+ <div class="stat"><b id="stat-high">0</b><span>Tier-1 High-conviction names</span></div>
+ <div class="stat"><b>1.5% / 2.0%</b><span>Revenue / PAT hurdle</span></div>
+ </div>
 
-  <section class="picks" id="picks">
-    <div class="slate-tabs" style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-      <button type="button" class="slate-tab active" data-tab="high">High conviction (Tier 1)</button>
-      <button type="button" class="slate-tab" data-tab="multi">Multi-entry stocks</button>
-      <button type="button" class="slate-tab" data-tab="indtheme">Top module / theme</button>
-      <label class="toggle-wrap" style="display:inline-flex; margin-left:auto; min-height:36px; padding:6px 12px;">
-        <span>Mode</span>
-        <strong id="indThemeLabel">Sector / Module</strong>
-        <span class="switch">
-          <input type="checkbox" id="indThemeToggle" aria-label="Toggle sector or theme">
-          <span class="slider"></span>
-        </span>
-      </label>
-    </div>
-    <div id="panel-high" class="slate-panel active">
-      <h2>Tier 1 High-Conviction Slate (ΔRev ≥ 10% or ΔPAT ≥ 10%)</h2>
-      <p>Playbook Tier-1 stocks where either a single transformative catalyst or a cumulative multi-month cluster generates ≥10.0% annualized Revenue or ≥10.0% peak-year PAT accretion.</p>
-      <div class="pick-row" id="high-picks"></div>
-    </div>
-    <div id="panel-multi" class="slate-panel">
-      <h2>Top multi-entry stocks</h2>
-      <p>Stocks with recurring monthly/quarterly telemetry prints compounding Revenue/PAT impact. Click to filter.</p>
-      <div class="pick-row" id="multi-picks"></div>
-    </div>
-    <div id="panel-indtheme" class="slate-panel">
-      <h2>Top sector / theme</h2>
-      <p>Most active non-order-book sector or catalyst theme since 01 Oct 2026. Toggle mode and click to filter.</p>
-      <div class="pick-row" id="indtheme-picks"></div>
-    </div>
-  </section>
+ <section class="picks" id="picks">
+ <div class="slate-tabs" style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+ <button type="button" class="slate-tab active" data-tab="high">High conviction (Tier 1)</button>
+ <button type="button" class="slate-tab" data-tab="multi">Multi-entry stocks</button>
+ <button type="button" class="slate-tab" data-tab="indtheme">Top module / theme</button>
+ <label class="toggle-wrap" style="display:inline-flex; margin-left:auto; min-height:36px; padding:6px 12px;">
+ <span>Mode</span>
+ <strong id="indThemeLabel">Sector / Module</strong>
+ <span class="switch">
+ <input type="checkbox" id="indThemeToggle" aria-label="Toggle sector or theme">
+ <span class="slider"></span>
+ </span>
+ </label>
+ </div>
+ <div id="panel-high" class="slate-panel active">
+ <h2>Tier 1 High-Conviction Slate (ΔRev ≥ 10% or ΔPAT ≥ 10%)</h2>
+ <p>Playbook Tier-1 stocks where either a single transformative catalyst or a cumulative multi-month cluster generates ≥10.0% annualized Revenue or ≥10.0% peak-year PAT accretion.</p>
+ <div class="pick-row" id="high-picks"></div>
+ </div>
+ <div id="panel-multi" class="slate-panel">
+ <h2>Top multi-entry stocks</h2>
+ <p>Stocks with recurring monthly/quarterly telemetry prints compounding Revenue/PAT impact. Click to filter.</p>
+ <div class="pick-row" id="multi-picks"></div>
+ </div>
+ <div id="panel-indtheme" class="slate-panel">
+ <h2>Top sector / theme</h2>
+ <p>Most active non-order-book sector or catalyst theme since 01 Oct 2026. Toggle mode and click to filter.</p>
+ <div class="pick-row" id="indtheme-picks"></div>
+ </div>
+ </section>
 
-  <section class="filters">
-    <h2>Filters</h2>
-    <div class="grid5">
-      <div>
-        <label for="industry">Sector / Module</label>
-        <select id="industry">
-          <option value="all">All sectors</option>
-        </select>
-      </div>
-      <div>
-        <label for="category">Catalyst Category</label>
-        <select id="category">
-          <option value="all">All categories</option>
-        </select>
-      </div>
-      <div>
-        <label for="theme">Theme</label>
-        <select id="theme">
-          <option value="all">All themes</option>
-        </select>
-      </div>
-      <div>
-        <label for="stock">Stock</label>
-        <select id="stock">
-          <option value="all">All stocks</option>
-        </select>
-      </div>
-      <div>
-        <label for="conviction">Playbook Tier</label>
-        <select id="conviction">
-          <option value="all">All tiers</option>
-          <option value="High">Tier 1: High Conviction</option>
-          <option value="Medium">Tier 2: Medium Impact</option>
-          <option value="None">Tier 4: High Negative</option>
-        </select>
-      </div>
-    </div>
-    <div class="filter-row">
-      <div style="flex:1;min-width:220px">
-        <label for="q">Search</label>
-        <input id="q" type="search" placeholder="Search stock, HS code, FDA, NIM, APE, TCV, Formula…">
-      </div>
-      <div>
-        <label>Detail view</label>
-        <label class="toggle-wrap" for="expandDetails">
-          <span>Formula / PAT / risk / action</span>
-          <strong id="expandLabel">Collapsed</strong>
-          <span class="switch">
-            <input type="checkbox" id="expandDetails" aria-label="Expand analysis details">
-            <span class="slider"></span>
-          </span>
-        </label>
-      </div>
-      <div class="sort-wrap">
-        <label>Sort</label>
-        <label class="toggle-wrap" for="sortToggle">
-          <span>Order</span>
-          <strong id="sortLabel">Latest first</strong>
-          <span class="switch">
-            <input type="checkbox" id="sortToggle" aria-label="Toggle sort order">
-            <span class="slider"></span>
-          </span>
-        </label>
-      </div>
-      <button type="button" onclick="resetFilters()">Reset</button>
-    </div>
-  </section>
+ <section class="filters">
+ <h2>Filters</h2>
+ <div class="grid5">
+ <div>
+ <label for="industry">Sector / Module</label>
+ <select id="industry">
+ <option value="all">All sectors</option>
+ </select>
+ </div>
+ <div>
+ <label for="category">Catalyst Category</label>
+ <select id="category">
+ <option value="all">All categories</option>
+ </select>
+ </div>
+ <div>
+ <label for="theme">Theme</label>
+ <select id="theme">
+ <option value="all">All themes</option>
+ </select>
+ </div>
+ <div>
+ <label for="stock">Stock</label>
+ <select id="stock">
+ <option value="all">All stocks</option>
+ </select>
+ </div>
+ <div>
+ <label for="conviction">Playbook Tier</label>
+ <select id="conviction">
+ <option value="all">All tiers</option>
+ <option value="High">Tier 1: High Conviction</option>
+ <option value="Medium">Tier 2: Medium Impact</option>
+ <option value="None">Tier 4: High Negative</option>
+ </select>
+ </div>
+ </div>
+ <div class="filter-row">
+ <div style="flex:1;min-width:220px">
+ <label for="q">Search</label>
+ <input id="q" type="search" placeholder="Search stock, HS code, FDA, NIM, APE, TCV, Formula…">
+ </div>
+ <div>
+ <label>Detail view</label>
+ <label class="toggle-wrap" for="expandDetails">
+ <span>Formula / PAT / risk / action</span>
+ <strong id="expandLabel">Collapsed</strong>
+ <span class="switch">
+ <input type="checkbox" id="expandDetails" aria-label="Expand analysis details">
+ <span class="slider"></span>
+ </span>
+ </label>
+ </div>
+ <div class="sort-wrap">
+ <label>Sort</label>
+ <label class="toggle-wrap" for="sortToggle">
+ <span>Order</span>
+ <strong id="sortLabel">Latest first</strong>
+ <span class="switch">
+ <input type="checkbox" id="sortToggle" aria-label="Toggle sort order">
+ <span class="slider"></span>
+ </span>
+ </label>
+ </div>
+ <button type="button" onclick="resetFilters()">Reset</button>
+ </div>
+ </section>
 
-  <div class="count" id="count"></div>
-  <div id="list"></div>
+ <div class="count" id="count"></div>
+ <div id="list"></div>
 
-  <footer>
-    Sources: NSE/BSE Reg 30 filings, RBI Form A & Sectoral Credit releases, US FDA Inspection/ANDA databases, IRDAI monthly NBP/APE tables, Ministry of Commerce & DGCI&S 8-digit HS export telemetry, AMFI/CDSL monthly prints, and company operational updates (01 Oct – 21 Dec 2026).
-    Methodology: Playbook Formulas 1–7 (PLAYBOOK-CATALYST-ANALYSIS-V1). Hurdle: ≥1.5% annualized Net Revenue impact OR ≥2.0% peak-year PAT impact (or ≥₹500 Cr one-off capex/bad-debt recovery). Tier 1 High Conviction requires ΔRev ≥10% or ΔPAT ≥10% (single event or cumulative stock cluster). Not investment advice.
-  </footer>
+ <footer>
+ Sources: NSE/BSE Reg 30 filings, RBI Form A & Sectoral Credit releases, US FDA Inspection/ANDA databases, IRDAI monthly NBP/APE tables, Ministry of Commerce & DGCI&S 8-digit HS export telemetry, AMFI/CDSL monthly prints, and company operational updates (01 Oct – 22 Dec 2026).
+ Methodology: Playbook Formulas 1–7 (PLAYBOOK-CATALYST-ANALYSIS-V1). Hurdle: ≥1.5% annualized Net Revenue impact OR ≥2.0% peak-year PAT impact (or ≥₹500 Cr one-off capex/bad-debt recovery). Tier 1 High Conviction requires ΔRev ≥10% or ΔPAT ≥10% (single event or cumulative stock cluster). Not investment advice.
+ </footer>
 </div>
 
 <script>
 const events = [
+  {
+    "date": "2026-12-22",
+    "stock": "Crystal Crop Protection",
+    "ticker": "CRYSTALCP",
+    "industry": "Module E: Exports & Chemicals",
+    "category": "Mega Acquisition Completion",
+    "theme": "Crop Protection & Phenoxy Herbicides",
+    "sentiment": "Positive",
+    "title": "Completes ₹2,268 Cr (75% debt-funded) 100% acquisition of FMC India's commercial agrochemical business",
+    "announcement": "21–22 Dec 2026 (Reg 30 filing disseminated Dec 21 at 20:16 IST, active market reaction Dec 22). Crystal Crop Protection (listed Nov 26, 2026) completed the 100% acquisition of FMC India Private Limited following CCI approval in Sep 2026. Total consideration is ₹2,268 Cr (₹1,447 Cr equity, ₹399 Cr net trade payables settled, and ₹422 Cr IP licence fee), 75% debt funded. Transfers FMC India's brands, formulation plant, R&D centre, and commercial distribution network.",
+    "revPct": 0.0,
+    "patPct": 0.0,
+    "impact": "One-Off Balance Sheet Acquisition Hurdle: ₹2,268 Cr total consideration clears the ≥₹500 Cr one-off acquisition threshold by >4.5x and expands Crystal's branded crop-protection platform and innovation share (0.0% immediate combined Rev/PAT logged conservatively pending post-close integration disclosures). Confidence HIGH.",
+    "pat": "0.0% immediate consolidated PAT accretion logged conservatively given 75% debt-funded structure and integration costs. Monitor consolidated Q3/Q4 FY27 earnings. Confidence MEDIUM.",
+    "risk": "Elevated debt load (75% debt funding on ₹2,268 Cr deal vs ~₹3,371 Cr market cap) and working-capital integration execution.",
+    "action": "Tier 2 Medium (Score 7). Clears ≥₹500 Cr M&A hurdle. Newly listed outside Nifty 500.",
+    "conv": 7
+  },
   {
     "date": "2026-12-21",
     "stock": "Aurobindo Pharma",
@@ -2213,36 +2231,36 @@ const events = [
 // Playbook Section 3 Tiering: Tier 1 High Conviction if single or cumulative stock ΔRev >= 10% OR ΔPAT >= 10%
 const stockTotals = {};
 events.forEach(e => {
-  if (!stockTotals[e.stock]) stockTotals[e.stock] = { rev: 0, pat: 0, count: 0, neg: false };
-  if (e.sentiment === "Negative") {
-    stockTotals[e.stock].neg = true;
-  } else {
-    stockTotals[e.stock].rev += e.revPct;
-    stockTotals[e.stock].pat += e.patPct;
-    stockTotals[e.stock].count += 1;
-  }
+ if (!stockTotals[e.stock]) stockTotals[e.stock] = { rev: 0, pat: 0, count: 0, neg: false };
+ if (e.sentiment === "Negative") {
+ stockTotals[e.stock].neg = true;
+ } else {
+ stockTotals[e.stock].rev += e.revPct;
+ stockTotals[e.stock].pat += e.patPct;
+ stockTotals[e.stock].count += 1;
+ }
 });
 
 events.forEach(e => {
-  const st = stockTotals[e.stock];
-  if (e.sentiment === "Negative") {
-    e.conviction = "None";
-  } else if (st.rev >= 10.0 || st.pat >= 10.0) {
-    e.conviction = "High";
-  } else {
-    e.conviction = "Medium";
-  }
+ const st = stockTotals[e.stock];
+ if (e.sentiment === "Negative") {
+ e.conviction = "None";
+ } else if (st.rev >= 10.0 || st.pat >= 10.0) {
+ e.conviction = "High";
+ } else {
+ e.conviction = "Medium";
+ }
 });
 
 function unique(key) {
-  return [...new Set(events.map(e => e[key]))].sort();
+ return [...new Set(events.map(e => e[key]))].sort();
 }
 function fillSelect(id, values) {
-  const sel = document.getElementById(id);
-  values.forEach(v => {
-    const o = document.createElement("option");
-    o.value = v; o.textContent = v; sel.appendChild(o);
-  });
+ const sel = document.getElementById(id);
+ values.forEach(v => {
+ const o = document.createElement("option");
+ o.value = v; o.textContent = v; sel.appendChild(o);
+ });
 }
 fillSelect("industry", unique("industry"));
 fillSelect("category", unique("category"));
@@ -2250,7 +2268,7 @@ fillSelect("theme", unique("theme"));
 fillSelect("stock", unique("stock"));
 
 function fmtDate(d) {
-  return new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+ return new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
 
 const posCount = events.filter(e => e.sentiment === "Positive").length;
@@ -2264,72 +2282,72 @@ let activeSlateTab = "high";
 let sortNewestFirst = true;
 
 function countBy(key) {
-  const m = {};
-  events.forEach(e => {
-    const k = e[key];
-    if (!k) return;
-    m[k] = (m[k] || 0) + 1;
-  });
-  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+ const m = {};
+ events.forEach(e => {
+ const k = e[key];
+ if (!k) return;
+ m[k] = (m[k] || 0) + 1;
+ });
+ return Object.entries(m).sort((a, b) => b[1] - a[1]);
 }
 
 function populateHighPicks() {
-  const ranked = highStocks.map(name => {
-    const st = stockTotals[name];
-    const sample = events.find(e => e.stock === name);
-    const tag = st.count > 1 ? `${st.count} catalysts: +${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT` : `+${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT`;
-    return { name, ticker: sample.ticker, tag, score: Math.max(st.rev, st.pat) };
-  }).sort((a, b) => b.score - a.score);
+ const ranked = highStocks.map(name => {
+ const st = stockTotals[name];
+ const sample = events.find(e => e.stock === name);
+ const tag = st.count > 1 ? `${st.count} catalysts: +${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT` : `+${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT`;
+ return { name, ticker: sample.ticker, tag, score: Math.max(st.rev, st.pat) };
+ }).sort((a, b) => b.score - a.score);
 
-  document.getElementById("high-picks").innerHTML = ranked.map((h, i) =>
-    `<button type="button" class="pick" onclick="jumpStock('${h.name.replace(/'/g, "\\'")}')"><b>${i+1}. ${h.ticker}</b> (${h.name}) — ${h.tag}</button>`
-  ).join("");
+ document.getElementById("high-picks").innerHTML = ranked.map((h, i) =>
+ `<button type="button" class="pick" onclick="jumpStock('${h.name.replace(/'/g, "\\'")}')"><b>${i+1}. ${h.ticker}</b> (${h.name}) — ${h.tag}</button>`
+ ).join("");
 }
 
 function populateMultiPicks() {
-  const top = countBy("stock").filter(x => x[1] > 1);
-  document.getElementById("multi-picks").innerHTML = top.map(([name, n], i) => {
-    const st = stockTotals[name];
-    return `<button type="button" class="pick" onclick="jumpStock('${name.replace(/'/g, "\\'")}')"><b>${i+1}. ${name}</b> — ${n} events (Cum. +${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT)</button>`;
-  }).join("");
+ const top = countBy("stock").filter(x => x[1] > 1);
+ document.getElementById("multi-picks").innerHTML = top.map(([name, n], i) => {
+ const st = stockTotals[name];
+ return `<button type="button" class="pick" onclick="jumpStock('${name.replace(/'/g, "\\'")}')"><b>${i+1}. ${name}</b> — ${n} events (Cum. +${st.rev.toFixed(1)}% Rev / +${st.pat.toFixed(1)}% PAT)</button>`;
+ }).join("");
 }
 
 function populateIndTheme() {
-  const mode = document.getElementById("indThemeToggle").checked ? "theme" : "industry";
-  document.getElementById("indThemeLabel").textContent = mode === "theme" ? "Theme" : "Sector / Module";
-  const top = countBy(mode).slice(0, 8);
-  document.getElementById("indtheme-picks").innerHTML = top.map(([name, n], i) =>
-    `<button type="button" class="pick" onclick="jumpFilter('${mode}', '${name.replace(/'/g, "\\'")}')"><b>${i+1}. ${name}</b> — ${n}</button>`
-  ).join("");
+ const mode = document.getElementById("indThemeToggle").checked ? "theme" : "industry";
+ document.getElementById("indThemeLabel").textContent = mode === "theme" ? "Theme" : "Sector / Module";
+ const top = countBy(mode).slice(0, 8);
+ document.getElementById("indtheme-picks").innerHTML = top.map(([name, n], i) =>
+ `<button type="button" class="pick" onclick="jumpFilter('${mode}', '${name.replace(/'/g, "\\'")}')"><b>${i+1}. ${name}</b> — ${n}</button>`
+ ).join("");
 }
 
 function setSlateTab(tab) {
-  activeSlateTab = tab;
-  document.querySelectorAll(".slate-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
-  document.querySelectorAll(".slate-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
-  if (tab === "multi") populateMultiPicks();
-  if (tab === "indtheme") populateIndTheme();
+ activeSlateTab = tab;
+ document.querySelectorAll(".slate-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+ document.querySelectorAll(".slate-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+ if (tab === "multi") populateMultiPicks();
+ if (tab === "indtheme") populateIndTheme();
 }
 
 function jumpFilter(key, value) {
-  document.getElementById("industry").value = "all";
-  document.getElementById("theme").value = "all";
-  document.getElementById("stock").value = "all";
-  document.getElementById("conviction").value = "all";
-  if (key === "industry") document.getElementById("industry").value = value;
-  if (key === "theme") document.getElementById("theme").value = value;
-  render();
-  document.getElementById("list").scrollIntoView({ behavior: "smooth", block: "start" });
+ document.getElementById("industry").value = "all";
+ document.getElementById("theme").value = "all";
+ document.getElementById("stock").value = "all";
+ document.getElementById("conviction").value = "all";
+ if (key === "industry") document.getElementById("industry").value = value;
+ if (key === "theme") document.getElementById("theme").value = value;
+ render();
+ document.getElementById("list").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 document.querySelectorAll(".slate-tab").forEach(t => {
-  t.addEventListener("click", () => setSlateTab(t.dataset.tab));
+ t.addEventListener("click", () => setSlateTab(t.dataset.tab));
 });
 document.getElementById("indThemeToggle").addEventListener("change", populateIndTheme);
 document.getElementById("sortToggle").addEventListener("change", () => {
-  sortNewestFirst = !document.getElementById("sortToggle").checked;
-  document.getElementById("sortLabel").textContent = sortNewestFirst ? "Latest first" : "Oldest first";
-  render();
+ sortNewestFirst = !document.getElementById("sortToggle").checked;
+ document.getElementById("sortLabel").textContent = sortNewestFirst ? "Latest first" : "Oldest first";
+ render();
 });
 
 populateHighPicks();
@@ -2337,95 +2355,95 @@ populateMultiPicks();
 populateIndTheme();
 
 function render() {
-  const ind = document.getElementById("industry").value;
-  const cat = document.getElementById("category").value;
-  const th = document.getElementById("theme").value;
-  const st = document.getElementById("stock").value;
-  const cv = document.getElementById("conviction").value;
-  const q = document.getElementById("q").value.trim().toLowerCase();
+ const ind = document.getElementById("industry").value;
+ const cat = document.getElementById("category").value;
+ const th = document.getElementById("theme").value;
+ const st = document.getElementById("stock").value;
+ const cv = document.getElementById("conviction").value;
+ const q = document.getElementById("q").value.trim().toLowerCase();
 
-  const filtered = events.filter(e => {
-    if (ind !== "all" && e.industry !== ind) return false;
-    if (cat !== "all" && e.category !== cat) return false;
-    if (th !== "all" && e.theme !== th) return false;
-    if (st !== "all" && e.stock !== st) return false;
-    if (cv !== "all" && e.conviction !== cv) return false;
-    if (q) {
-      const blob = [e.stock, e.ticker, e.title, e.announcement, e.impact, e.pat, e.industry, e.theme, e.category].join(" ").toLowerCase();
-      if (!blob.includes(q)) return false;
-    }
-    return true;
-  });
+ const filtered = events.filter(e => {
+ if (ind !== "all" && e.industry !== ind) return false;
+ if (cat !== "all" && e.category !== cat) return false;
+ if (th !== "all" && e.theme !== th) return false;
+ if (st !== "all" && e.stock !== st) return false;
+ if (cv !== "all" && e.conviction !== cv) return false;
+ if (q) {
+ const blob = [e.stock, e.ticker, e.title, e.announcement, e.impact, e.pat, e.industry, e.theme, e.category].join(" ").toLowerCase();
+ if (!blob.includes(q)) return false;
+ }
+ return true;
+ });
 
-  const sorted = [...filtered].sort((a, b) => {
-    return sortNewestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
-  });
-  document.getElementById("count").textContent =
-    `Showing ${sorted.length} of ${events.length} events (${sortNewestFirst ? "latest → oldest" : "oldest → newest"})`;
+ const sorted = [...filtered].sort((a, b) => {
+ return sortNewestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+ });
+ document.getElementById("count").textContent =
+ `Showing ${sorted.length} of ${events.length} events (${sortNewestFirst ? "latest → oldest" : "oldest → newest"})`;
 
-  const expanded = isExpanded();
-  const convLabel = { High: "Tier 1: High Conviction", Medium: "Tier 2: Medium Impact", None: "Tier 4: High Negative" };
-  const convChip = { High: "high", Medium: "med", None: "none" };
-  document.getElementById("list").innerHTML = sorted.map(e => `
-    <article class="card ${e.sentiment === "Negative" ? "neg" : ""} ${e.conviction === "High" ? "highc" : ""}">
-      <div class="top">
-        <div class="date">${fmtDate(e.date)}</div>
-        <div class="date">Score ${e.conv}/10 · Event: ${e.revPct >= 0 ? "+" : ""}${e.revPct.toFixed(1)}% Rev / ${e.patPct >= 0 ? "+" : ""}${e.patPct.toFixed(1)}% PAT · Stock Cum: ${stockTotals[e.stock].pat >= 0 ? "+" : ""}${stockTotals[e.stock].pat.toFixed(1)}% PAT</div>
-      </div>
-      <div class="chips">
-        <span class="chip ${convChip[e.conviction]}">${convLabel[e.conviction]}</span>
-        <span class="chip ${e.sentiment === "Negative" ? "negc" : "pos"}">${e.sentiment}</span>
-        <span class="chip stock"><strong>${e.stock} (${e.ticker})</strong></span>
-        <span class="chip">${e.industry}</span>
-        <span class="chip">${e.category}</span>
-        <span class="chip">${e.theme}</span>
-      </div>
-      <h3><strong class="stock-name">${e.stock}</strong> — ${e.title}</h3>
-      <div class="ann">${e.announcement}</div>
-      <details class="analysis-block"${expanded ? " open" : ""}>
-        <summary>Playbook Formula / Revenue / PAT / risk / action</summary>
-        <div class="analysis">
-          <ul>
-            <li><strong>Revenue impact:</strong> ${e.impact}</li>
-            <li><strong>PAT impact:</strong> ${e.pat}</li>
-            <li><strong>Risk:</strong> ${e.risk}</li>
-          </ul>
-          <div class="action"><strong>Action:</strong> ${e.action}</div>
-        </div>
-      </details>
-    </article>
-  `).join("") || `<p class="ann">No events match the current filters.</p>`;
+ const expanded = isExpanded();
+ const convLabel = { High: "Tier 1: High Conviction", Medium: "Tier 2: Medium Impact", None: "Tier 4: High Negative" };
+ const convChip = { High: "high", Medium: "med", None: "none" };
+ document.getElementById("list").innerHTML = sorted.map(e => `
+ <article class="card ${e.sentiment === "Negative" ? "neg" : ""} ${e.conviction === "High" ? "highc" : ""}">
+ <div class="top">
+ <div class="date">${fmtDate(e.date)}</div>
+ <div class="date">Score ${e.conv}/10 · Event: ${e.revPct >= 0 ? "+" : ""}${e.revPct.toFixed(1)}% Rev / ${e.patPct >= 0 ? "+" : ""}${e.patPct.toFixed(1)}% PAT · Stock Cum: ${stockTotals[e.stock].pat >= 0 ? "+" : ""}${stockTotals[e.stock].pat.toFixed(1)}% PAT</div>
+ </div>
+ <div class="chips">
+ <span class="chip ${convChip[e.conviction]}">${convLabel[e.conviction]}</span>
+ <span class="chip ${e.sentiment === "Negative" ? "negc" : "pos"}">${e.sentiment}</span>
+ <span class="chip stock"><strong>${e.stock} (${e.ticker})</strong></span>
+ <span class="chip">${e.industry}</span>
+ <span class="chip">${e.category}</span>
+ <span class="chip">${e.theme}</span>
+ </div>
+ <h3><strong class="stock-name">${e.stock}</strong> — ${e.title}</h3>
+ <div class="ann">${e.announcement}</div>
+ <details class="analysis-block"${expanded ? " open" : ""}>
+ <summary>Playbook Formula / Revenue / PAT / risk / action</summary>
+ <div class="analysis">
+ <ul>
+ <li><strong>Revenue impact:</strong> ${e.impact}</li>
+ <li><strong>PAT impact:</strong> ${e.pat}</li>
+ <li><strong>Risk:</strong> ${e.risk}</li>
+ </ul>
+ <div class="action"><strong>Action:</strong> ${e.action}</div>
+ </div>
+ </details>
+ </article>
+ `).join("") || `<p class="ann">No events match the current filters.</p>`;
 }
 
 function isExpanded() {
-  return document.getElementById("expandDetails").checked;
+ return document.getElementById("expandDetails").checked;
 }
 function syncExpandLabel() {
-  document.getElementById("expandLabel").textContent = isExpanded() ? "Expanded" : "Collapsed";
+ document.getElementById("expandLabel").textContent = isExpanded() ? "Expanded" : "Collapsed";
 }
 function applyExpandState() {
-  const open = isExpanded();
-  document.querySelectorAll("details.analysis-block").forEach(d => { d.open = open; });
-  syncExpandLabel();
+ const open = isExpanded();
+ document.querySelectorAll("details.analysis-block").forEach(d => { d.open = open; });
+ syncExpandLabel();
 }
 
 ["industry","category","theme","stock","conviction","q"].forEach(id => {
-  document.getElementById(id).addEventListener("input", render);
-  document.getElementById(id).addEventListener("change", render);
+ document.getElementById(id).addEventListener("input", render);
+ document.getElementById(id).addEventListener("change", render);
 });
 document.getElementById("expandDetails").addEventListener("change", applyExpandState);
 function resetFilters() {
-  ["industry","category","theme","stock","conviction"].forEach(id => document.getElementById(id).value = "all");
-  document.getElementById("q").value = "";
-  render();
+ ["industry","category","theme","stock","conviction"].forEach(id => document.getElementById(id).value = "all");
+ document.getElementById("q").value = "";
+ render();
 }
 function jumpStock(name) {
-  document.getElementById("stock").value = name;
-  document.getElementById("conviction").value = "all";
-  document.getElementById("expandDetails").checked = true;
-  render();
-  applyExpandState();
-  document.getElementById("list").scrollIntoView({ behavior: "smooth", block: "start" });
+ document.getElementById("stock").value = name;
+ document.getElementById("conviction").value = "all";
+ document.getElementById("expandDetails").checked = true;
+ render();
+ applyExpandState();
+ document.getElementById("list").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 syncExpandLabel();
 render();
@@ -2434,16 +2452,20 @@ render();
 <button class="theme-toggle" onclick="toggleTheme()">Theme</button>
 <script>
 function toggleTheme() {
-  const root = document.documentElement;
-  const current = root.getAttribute('data-theme');
-  if (current === 'dark') {
-    root.setAttribute('data-theme', 'light');
-  } else if (current === 'light') {
-    root.removeAttribute('data-theme');
-  } else {
-    root.setAttribute('data-theme', 'dark');
-  }
+ const root = document.documentElement;
+ const current = root.getAttribute('data-theme');
+ if (current === 'dark') {
+ root.setAttribute('data-theme', 'light');
+ } else if (current === 'light') {
+ root.removeAttribute('data-theme');
+ } else {
+ root.setAttribute('data-theme', 'dark');
+ }
 }
 </script>
 </body>
 </html>
+ok
+!1FUW4sGjjIcwxKir0bfyKQJPn9Sxs8szu "DEgwItsyq2QYQ6N6u3gIaITFGVVc0c0dqakljd3hLaXIwYmZ5S1FKUG45U3hzOHN6dSAB"4
+2".
+!1FUW4sGjjIcwxKir0bfyKQJPn9Sxs8szu	text/html0
