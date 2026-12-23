@@ -252,9 +252,13 @@ function jumpCard(title, desc, href, i) {
   ]);
 }
 
-/* Generic embedded-document frame with same-origin auto-height + cross-origin fallback. */
-function docFrame(src, titleText, sizedLabel) {
-  const frame = el('iframe', { class: 'report-frame', src, loading: 'eager', title: titleText });
+/* Generic embedded-document frame with same-origin auto-height + cross-origin fallback.
+   opts.innerScroll: the frame is one viewport tall and scrolls inside itself, so the
+   document's own sticky bars (the daily brief's section links) stay on screen, exactly as
+   on the standalone page. When the reader scrolls inside it, the page lines the frame up
+   with the top of the window so no part of the report is hidden. */
+function docFrame(src, titleText, sizedLabel, opts = {}) {
+  const frame = el('iframe', { class: 'report-frame' + (opts.innerScroll ? ' inner-scroll' : ''), src, loading: 'eager', title: titleText });
   const hint = el('div', { class: 'frame-hint', text: 'Opens below · scroll within the frame' });
   const fit = () => {
     try {
@@ -263,8 +267,37 @@ function docFrame(src, titleText, sizedLabel) {
     } catch (_) { /* cross-origin */ }
     return false;
   };
+  const pinOnScroll = () => {
+    try {
+      const win = frame.contentWindow;
+      // keep section headings clear of the report's sticky link bar when a link is clicked
+      const bar = frame.contentDocument.querySelector('.topbar');
+      if (bar) {
+        const pad = () => { frame.contentDocument.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 8) + 'px'; };
+        pad(); win.addEventListener('resize', debounce(pad, 200));
+        // the report highlights the current section with a fixed 120px allowance; the bar is
+        // taller than that, so re-mark the link from the bar's real height (runs after the
+        // report's own handler, so this one wins)
+        const doc = frame.contentDocument;
+        const links = [...bar.querySelectorAll('a[href^="#"]')];
+        const mark = () => {
+          let cur = null;
+          links.forEach((a) => { const t = doc.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top <= bar.offsetHeight + 24) cur = a; });
+          if (cur) links.forEach((a) => a.classList.toggle('active', a === cur));
+        };
+        win.addEventListener('scroll', mark, { passive: true });
+      }
+      win.addEventListener('scroll', () => {
+        const top = frame.getBoundingClientRect().top;
+        if (win.scrollY > 0 && Math.abs(top) > 1) window.scrollTo(0, window.scrollY + top);
+      }, { passive: true });
+      return true;
+    } catch (_) { return false; /* cross-origin */ }
+  };
   frame.addEventListener('load', () => {
-    if (fit()) {
+    if (opts.innerScroll) {
+      hint.textContent = pinOnScroll() ? sizedLabel + ' · section links stay on top' : 'Opens below · scroll within the frame · full page ↗';
+    } else if (fit()) {
       [300, 900, 2000].forEach((t) => setTimeout(fit, t));
       window.addEventListener('resize', debounce(fit, 200));
     } else {
@@ -277,14 +310,14 @@ function docFrame(src, titleText, sizedLabel) {
 function viewReport() {
   const id = state.route.param || (state.reports[0] && state.reports[0].id);
   const rep = state.reports.find((r) => r.id === id) || state.reports[0];
-  const main = el('main', { class: 'main' });
+  const main = el('main', { class: 'main main-frame' });
   if (!rep) { main.append(el('div', { class: 'state-msg', text: 'No reports in the manifest yet.' })); return main; }
 
   const select = el('select', { onchange: (e) => go('#/report/' + e.target.value) },
     state.reports.map((r) => el('option', { value: r.id, selected: r.id === rep.id ? 'selected' : null },
       r.date_short + '  ·  ' + r.kind)));
 
-  const { frame, hint } = docFrame(embedUrl(rep.path), 'NIFTY & BEYOND — ' + rep.date_long, 'Report · ' + rep.date_long);
+  const { frame, hint } = docFrame(embedUrl(rep.path), 'NIFTY & BEYOND — ' + rep.date_long, 'Report · ' + rep.date_long, { innerScroll: true });
 
   main.append(
     pageHead('Daily brief', rep.headline, [
