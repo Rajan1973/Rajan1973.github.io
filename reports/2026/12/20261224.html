@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nifty &amp; Beyond · Post-Market Report · 24 Dec 2026</title>
+<style>
+  :root{
+    --bg:#f8f9fa; --card:#f1f5f9; --text:#0f172a; --accent:#1d4ed8; --accent-dark:#1e3a8a;
+    --green:#15803d; --red:#dc2626; --amber:#b45309; --border:#cbd5e1; --rowalt:#eff6ff; --rowhover:#dbeafe;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;}
+  .topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:50;padding:10px 16px;}
+  .topbar .meta{font-size:12px;color:#475569;}
+  .expirywarn{background:#7f1d1d;color:#fff;font-size:13px;font-weight:800;padding:8px 12px;border-radius:6px;margin-top:8px;display:inline-block;letter-spacing:.02em;}
+  nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+  nav a{font-size:11.5px;padding:5px 9px;border-radius:6px;background:var(--card);color:var(--accent-dark);text-decoration:none;font-weight:600;border:1px solid var(--border);}
+  nav a.active{background:var(--accent);color:#fff;}
+  main{max-width:1080px;margin:0 auto;padding:16px;}
+  section{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden;}
+  section > .hdr{background:var(--card);padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+  section > .hdr .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;font-weight:700;margin-right:8px;}
+  section > .body{padding:14px 16px;}
+  section > .body.collapsed{display:none;}
+  h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#334155;margin:18px 0 8px;}
+  h3:first-child{margin-top:0;}
+  p{margin:6px 0;font-size:14px;}
+  ul{margin:6px 0;padding-left:20px;font-size:14px;}
+  li{margin:4px 0;}
+  .note{font-size:12px;color:#64748b;font-style:italic;}
+  table{border-collapse:collapse;width:100%;font-size:12px;}
+  .tblwrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:8px 0;overflow-x:auto;}
+  th{background:var(--accent-dark);color:#fff;font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.03em;padding:7px 6px;text-align:left;cursor:pointer;white-space:nowrap;}
+  th:hover{background:var(--accent);}
+  td{padding:5px 6px;border-bottom:1px solid #e2e8f0;white-space:nowrap;}
+  tr:nth-child(odd) td{background:#fff;}
+  tr:nth-child(even) td{background:var(--rowalt);}
+  tr:hover td{background:var(--rowhover) !important;}
+  .pos{color:var(--green);font-weight:700;}
+  .neg{color:var(--red);font-weight:700;}
+  .amb{color:var(--amber);font-weight:700;}
+  .scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px;}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;}
+  .kpi .lbl{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.03em;}
+  .kpi .val{font-size:15px;font-weight:700;margin-top:2px;}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+  .badge.bull{background:#dcfce7;color:var(--green);}
+  .badge.bear{background:#fee2e2;color:var(--red);}
+  .badge.neutral{background:#fef3c7;color:var(--amber);}
+  .datanote{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:12px;color:#92400e;margin:8px 0;}
+  .thesis{background:#eff6ff;border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;font-size:14.5px;margin:8px 0;}
+  table td.rank-top1{background:rgba(21,128,61,.32);}
+  table td.rank-top2{background:rgba(21,128,61,.14);}
+  table td.rank-top3{background:rgba(21,128,61,.07);}
+  table td.rank-bot1{background:rgba(220,38,38,.32);}
+  table td.rank-bot2{background:rgba(220,38,38,.14);}
+  table.wrap th{white-space:normal;word-break:break-word;font-size:9.5px;line-height:1.25;padding:6px 4px;}
+  table.wrap td{white-space:normal;word-break:break-word;}
+  table.wrap th:last-child,table.wrap td:last-child{min-width:110px;}
+
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px;margin:8px 0;}
+  .rcard{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .rcard .rc-h{background:var(--card);padding:8px 12px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px solid var(--border);}
+  .rcard .rc-h .mv{font-size:12.5px;white-space:nowrap;}
+  .g3{display:grid;grid-template-columns:minmax(76px,.8fr) 1.3fr 1.5fr;font-size:12px;}
+  .g3 > div{padding:5px 8px;border-bottom:1px solid #e2e8f0;word-break:break-word;}
+  .g3 > div:nth-child(3n+1){font-weight:700;color:#334155;background:var(--rowalt);}
+  .g3 > div.gh{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:var(--accent-dark);font-weight:700;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:8px 0;}
+  .card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;}
+  .card h4{margin:0 0 6px;font-size:14px;color:var(--accent-dark);}
+  .card ul{margin:4px 0;padding-left:18px;font-size:13px;}
+  .card p{font-size:13px;margin:4px 0;}
+  #notes > .hdr .hint{font-size:11px;color:#64748b;font-weight:600;}
+
+  .dash{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:16px;padding:14px 16px;}
+  .dash-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:10px;}
+  .dash-h h2{margin:0;font-size:18px;color:var(--text);}
+  .dash-h .sub{font-size:12px;color:#64748b;}
+  .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .dcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0;}
+  .dcard .dl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:6px;}
+  .dcard .big{font-size:22px;font-weight:800;line-height:1.2;}
+  .dcard .mid{font-size:17px;font-weight:600;line-height:1.3;}
+  .dcard .sm{font-size:12px;color:#475569;margin-top:4px;}
+  .drows{display:flex;flex-direction:column;}
+  .drow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid #e2e8f0;}
+  .drow:last-child{border-bottom:none;}
+  .drow span:last-child{text-align:right;white-space:nowrap;}
+  .heat{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .heat div{border-radius:6px;padding:6px 4px;text-align:center;font-size:12px;font-weight:600;}
+  .heat .up{background:rgba(21,128,61,.14);color:var(--green);}
+  .heat .dn{background:rgba(220,38,38,.12);color:var(--red);}
+  .dcard.tall{grid-row:span 2;}
+  .tblwrap.fit{display:inline-block;max-width:100%;}
+  table.compact{width:auto;}
+  table.compact.wrap th{white-space:nowrap;min-width:0;}
+  table.compact.wrap th:last-child,table.compact.wrap td:last-child{min-width:0;}
+  table.compact td{white-space:nowrap;text-align:right;}
+  table.compact td:first-child,table.compact th:first-child{text-align:left;}
+  .split{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;align-items:start;margin:8px 0;}
+  .split > .split-t .tblwrap{margin:0;}
+  .split-x{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 14px;}
+  .split-x > ul{margin:0;}
+  @media (max-width:860px){.split{grid-template-columns:1fr;}}
+  @media (max-width:980px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:520px){.dgrid{grid-template-columns:1fr;}.dcard.tall{grid-row:auto;}}
+.split2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start;margin:8px 0;}.split2 .tblwrap{margin:0;}@media (max-width:860px){.split2{grid-template-columns:minmax(0,1fr);}}.regt th,.regt td{white-space:normal;text-align:left;vertical-align:top;}.split2 svg{display:block;max-width:100%;height:auto;}
+</style>
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:6px;align-items:start;margin:10px 0 18px;}
+.pair > h3,.pair > h4{margin:6px 0 0;} .pair > p.note{margin:0;}
+.pair .tblwrap{margin:0;} .pair table{width:100%;}
+.pair th,.pair table.wrap th{height:34px;vertical-align:bottom;font-size:10px;line-height:1.2;padding:6px 6px;white-space:normal;min-width:0;}
+.pair td,.pair table.wrap td{height:28px;padding:4px 6px;white-space:nowrap;box-sizing:border-box;}
+.pair table.wrap th:last-child,.pair table.wrap td:last-child{min-width:0;}
+.ov9{max-width:860px;margin:8px auto;overflow-x:auto;}.ov9 svg{display:block;min-width:600px;}
+.sm9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0;}.sm9 svg{display:block;width:100%;height:auto;}@media (max-width:620px){.sm9{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 14px;} .pcard > ul{margin:0;}
+@media (max-width:1000px){.pair{grid-template-columns:minmax(0,1fr);}
+ .pair .o1{order:1}.pair .o2{order:2}.pair .o3{order:3}.pair .o4{order:4}.pair .o5{order:5}.pair .o6{order:6}.pair .o7{order:7}.pair .o8{order:8}
+ .pair .o5{margin-top:14px;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="meta">24 December 2026 (Thursday) · compiled 24-Dec, 21:30 IST · <b>Pipeline pack built for 24-Dec</b> (100% coverage; FII/DII table still stops at 18-Dec, so <b>21- to 24-Dec flows are NSE provisional figures; 22- to 24-Dec supplied by the owner</b>) · NSE bhavcopy (final authority for closes, India VIX, breadth, corporate actions) · Kite MCP (MCX live at 20:43; CDS last trade 16:59) · web search (macro, global, news) · 1D = 23-Dec → 24-Dec · Sensex weekly expiry · last session before the 25-Dec holiday</div>
+  <div class="expirywarn">⚠ <b>Every sector fell and the bounce is gone:</b> Nifty 25,280.40 (−0.96%), below the 23-Dec low, close near the day's low · <b>Nifty 500 128 : 372 (A/D 0.34)</b> after 1.42 · Nifty IT 0 : 10 (−2.38%), FMCG 1 : 14 (−2.09%) · only 25.4% of Nifty 500 stocks above the 20-day average, lowest in 15 sessions · India fell while the S&amp;P 500 rose 0.82% and Asia rose · FII −₹1,855 Cr, DII +₹2,211 Cr · India VIX 12.66, <i>down</i> 3.19% on a down day · regime 40.8, <b>Neutral</b>, from 61.5</div>
+  <nav id="navbar">
+<a href="#dash">Dashboard</a><a href="#s1">Scorecard</a><a href="#s2">Regime</a><a href="#s3">Tomorrow</a><a href="#s4">Unusual</a><a href="#s5">Macro</a><a href="#s6">Global</a><a href="#s7">Structure</a><a href="#s8">Breadth</a><a href="#s9">Rotation</a><a href="#s10">Scanners</a><a href="#s11">Momentum</a><a href="#s12">Flows</a><a href="#s13">Changed</a><a href="#notes" onclick="document.querySelector('#notes > .body').classList.remove('collapsed')">Notes</a>
+  </nav>
+</div>
+<main>
+<div class="dash" id="dash">
+  <div class="dash-h"><h2>Nifty Dashboard · 24 Dec 2026</h2><span class="sub">Closing view · Neutral 40.8 (from 61.5) · MCX read 20:43 IST · Full report follows</span></div>
+  <div class="dgrid">
+<div class="dcard "><div class="dl">Nifty 50</div><div class="big neg">25,280.40</div><div class="mid neg">−0.96% · −245.60</div><div class="sm">O 25,490.45 · H 25,496.25 · L 25,253.00 · closed in the bottom 11% of the range · Sensex 82,179.20 (−0.95%) · Bank Nifty −0.02% to 62,977.10</div></div>
+<div class="dcard "><div class="dl">Smallcap 100</div><div class="big neg">−0.45%</div><div class="sm">Midcap 100 −0.94% · Midcap 150 −0.92% · Nifty 500 −0.90% · Next 50 −0.88%. Small caps fell half as much as large caps</div></div>
+<div class="dcard "><div class="dl">Breadth · adv : dec (A/D)</div><div class="big neg">N500 128 : 372</div><div class="mid">Nifty 500 A/D 0.34 (17th percentile) · Nifty 50 8 : 42</div><div class="sm">All NSE 1,418 : 2,209 (A/D 0.64, bhavcopy). N500 %&gt;20DMA 30% → 25%, lowest in 15 sessions</div></div>
+<div class="dcard "><div class="dl">Regime</div><div class="big amb">40.8</div><div class="mid">Neutral (−20.7 vs 61.5)</div><div class="sm">Rebuilt with 24-Dec flows (pack 42.5). Breadth 24.0 · Trend 76.3 · Momentum 17.0 · Flow 41.7 · Volatility 48.2. Lowest score of the 15 sessions</div></div>
+<div class="dcard "><div class="dl">Flows (₹ Cr, provisional)</div><div class="drows"><div class="drow"><span>FII · 24-Dec</span><span class="neg">−1,855</span></div><div class="drow"><span>DII · 24-Dec</span><span class="pos">+2,211</span></div><div class="drow"><span>Net · 24-Dec</span><span class="pos">+356</span></div><div class="drow"><span>Dec MTD FII</span><span class="neg">−4,665</span></div><div class="drow"><span>Dec MTD DII</span><span class="pos">+38,163</span></div></div><div class="sm">NSE provisional, both sides from the owner</div></div>
+<div class="dcard "><div class="dl">SMA participation</div><div class="drows"><div class="drow"><span>N500 %&gt;20D</span><span class="neg">25%</span></div><div class="drow"><span>N500 %&gt;50D</span><span class="neg">40%</span></div><div class="drow"><span>N500 %&gt;200D</span><span class="neg">40%</span></div><div class="drow"><span>N50 %&gt;20D</span><span class="neg">24%</span></div><div class="drow"><span>N50 %&gt;50D</span><span class="amb">56%</span></div><div class="drow"><span>N50 %&gt;200D</span><span class="pos">62%</span></div></div></div>
+<div class="dcard tall"><div class="dl">Commodities &amp; currency</div><div class="drows"><div class="drow"><span>Crude · Jan</span><span class="pos">7,515 · −0.71%</span></div><div class="drow"><span>Gold · Feb</span><span class="pos">125,666 · +1.12%</span></div><div class="drow"><span>Silver · Mar</span><span class="pos">151,000 · +2.25%</span></div><div class="drow"><span>Aluminium · Dec</span><span class="neg">280.75 · −2.53%</span></div><div class="drow"><span>Copper · Dec</span><span class="pos">1,156.35 · +0.59%</span></div><div class="drow"><span>USD/INR · CDS</span><span class="neg">92.9900 · rupee −0.23%</span></div></div><div class="sm"><b>MCX values are live at 20:43 IST</b> (session ends 23:30) against Kite's 23-Dec close. CDS last trade 16:59. Spot rupee closed at 92.93, 8 paise weaker (HDFC Sky). Green = helps Indian equities (lower crude and metal costs; firmer gold and silver shown green as the day's direction)</div></div>
+<div class="dcard tall"><div class="dl">Sector heat</div><div class="heat"><div class="dn">Bank −0.02%</div><div class="dn">Pvt Bank −0.09%</div><div class="dn">Metal −0.20%</div><div class="dn">PSU Bank −0.22%</div><div class="dn">Oil &amp; Gas −0.37%</div><div class="dn">Fin Service −0.37%</div><div class="dn">Media −0.46%</div><div class="dn">Hospitals −0.47%</div><div class="dn">Pharma −0.55%</div><div class="dn">Healthcare −0.64%</div><div class="dn">Consumer Durables −1.17%</div><div class="dn">Capital Goods −1.19%</div><div class="dn">Auto −1.63%</div><div class="dn">Realty −1.94%</div><div class="dn">FMCG −2.09%</div><div class="dn">IT −2.38%</div></div><div class="sm">All 16 sectors fell, so all 16 are shown, best to worst (Capital Goods and Hospitals from NSE bhavcopy)</div></div>
+<div class="dcard "><div class="dl">Top movers (database universe)</div><div class="drows"><div class="drow"><span>JUBLINGREA</span><span class="pos">+14.89%</span></div><div class="drow"><span>GMDCLTD</span><span class="pos">+7.46%</span></div><div class="drow"><span>NETWORK18</span><span class="pos">+6.69%</span></div><div class="drow"><span>BOSCHLTD</span><span class="neg">−11.31%</span></div><div class="drow"><span>SJVN</span><span class="neg">−8.03%</span></div><div class="drow"><span>OLECTRA</span><span class="neg">−5.83%</span></div></div></div>
+<div class="dcard "><div class="dl">Events · 1D move</div><div class="drows"><div class="drow"><span>₹7,000 Cr supply deal · Jubilant Ingrevia</span><span class="pos">+14.89%</span></div><div class="drow"><span>ESG 1+ rating · GMDC</span><span class="pos">+7.46%</span></div><div class="drow"><span>RIL takes direct stake · Network18</span><span class="pos">+6.69%</span></div><div class="drow"><span>SMFG open to more · Yes Bank</span><span class="pos">+6.61%</span></div><div class="drow"><span>Day after split, bonus · Bosch</span><span class="neg">−11.31%</span></div><div class="drow"><span>After RCB sale · United Spirits</span><span class="neg">−3.95%</span></div></div><div class="sm">No company in the universe reported results. Details in §5a</div></div>
+  </div>
+</div>
+
+<!-- ================= A. THE READ ================= -->
+<section id="s1">
+  <div class="hdr"><span><span class="grp">A · The Read</span>§1 · Executive Scorecard</span></div>
+  <div class="body">
+<h3>Key Themes</h3>
+<ul>
+<li>⚠ <b>The uncomfortable read: the 23-Dec bounce failed in one session, and the damage is now wider than on 22-Dec.</b>
+  <ul>
+  <li>The Nifty fell −0.96% to 25,280.40, below 23-Dec's low of 25,312.40 and 5 points above 22-Dec's 25,248. It is the lowest close in the 15-session window. [Certain]</li>
+  <li>All 16 sectors fell. Nifty 500 128 : 372 (A/D 0.34), after 1.42. [Certain]</li>
+  <li>Only 25.4% of Nifty 500 stocks are above their 20-day average, from 30.2% on 23-Dec and 46.8% on 4-Dec. [Certain]</li>
+  </ul></li>
+<li>🧭 <b>India fell on its own.</b> The S&amp;P 500 rose 0.82% and the Nasdaq 1.14% overnight, and Nikkei, Hang Seng and Taiex rose today. The selling came from IT and FMCG, plus the risk of a US rate rise in January before a long weekend. [Certain] on the moves; [Likely] on the cause</li>
+<li>💻 <b>IT: none of the 10 stocks rose, and none is above its 20-day average.</b> Nifty IT −2.38%. Tech Mahindra −3.61%, Coforge −4.72%, Mphasis −3.84%, Persistent −3.13%, Infosys −2.03%. [Certain]</li>
+<li>🛒 <b>FMCG: 1 of 15 rose.</b> Nifty FMCG −2.09%, now the worst sector over one month (−5.12%). HUL −2.92%, ITC −2.44%, United Spirits −3.95%. [Certain]</li>
+<li>🏦 <b>Banks were the only defence:</b> Bank −0.02%, Pvt Bank −0.09%, SBI +0.02%. But only 3 of 14 Bank Nifty stocks rose. [Certain]</li>
+<li>📉 <b>Regime 40.8, Neutral</b> (from 61.5). The same two components that lifted it on 23-Dec took it back: Breadth and Momentum supplied −19.3 of a −20.8 change (§2). [Certain] — arithmetic</li>
+<li>💸 <b>FIIs sold again: −₹1,855 Cr</b>, after +₹14 Cr. DIIs bought +₹2,211 Cr. FII purchases of ₹7,177 Cr were the lowest of the 10 sessions in §12. [Certain] as reported, NSE provisional</li>
+<li>🧾 <b>Stock events:</b>
+  <ul>
+  <li><b>Jubilant Ingrevia</b> +14.89% on 38.1× volume — exclusive 15-year supply deal with a global personal-care company, revenue potential above ₹7,000 Cr (Business Standard, Kotak Neo)</li>
+  <li><b>GMDC</b> +7.46% on 23.1× volume — CareEdge ESG 1+ rating (Business Today); Business Upturn also cites possible wider Chinese rare-earth export curbs. Traded up to about 13% before fading</li>
+  <li><b>Network18</b> +6.69% on 6.5× volume — six promoter entities transferred 50.94% to Reliance by block deal at ₹22.65, an inter-se promoter transfer (DSIJ)</li>
+  <li><b>Yes Bank</b> +6.61% on 3.6× volume — SMFG said it is open to raising its 25% stake (Business Standard)</li>
+  <li><b>MMTC</b> +6.25% on 27.4× volume — no company news found after two query types; MCX gold and silver were higher (§6)</li>
+  <li><b>Bosch</b> −11.31% — the day after its split and bonus ex-date, on heavy turnover as bonus shares were allotted (Upstox, Business Standard). The two-day net move is +5.97%</li>
+  <li><b>SJVN</b> −8.03% on 2.1× volume — profit-taking after a two-day rise of about 27% (Equitypandit)</li>
+  <li><b>Tech Mahindra</b> −3.61% — top Nifty loser for a second day, with IT 0 : 10</li>
+  </ul></li>
+<li>🗓 <b>Next:</b> 25-Dec market holiday · 28-Dec next session · 29-Dec monthly expiry · 30-Dec IOC dividend record date · 1-Jan December auto sales and manufacturing PMI · 12-Jan TCS December-quarter results.</li>
+</ul>
+<p class="note">Corrections, source conflicts and data-integrity notes are in the collapsed <b>Data notes &amp; corrections</b> section at the end.</p>
+  </div>
+</section>
+<section id="s2">
+  <div class="hdr"><span><span class="grp">A · The Read</span>§2 · Market Regime</span></div>
+  <div class="body">
+<p><span class="badge">Neutral</span> &nbsp;Composite <b class="amb">40.8</b> / 100 · <span class="neg">−20.7</span> vs 61.5 Constructive on 23-Dec (both rebuilt) · ex-volatility 39.9 · band changed · pack score 42.5 used 18-Dec flows</p>
+<div class="split2"><div><div class="tblwrap"><table class="regt"><tr><th>Component</th><th>Weight</th><th>Reading</th><th>Score</th><th>Percentile / method</th></tr>
+<tr><td>Breadth</td><td>30%</td><td>40.2% &gt;50D · A/D 0.34</td><td class="neg">24.0</td><td>percentile over 250 sessions (rank 78) (23-Dec: 53.2)</td></tr>
+<tr><td>Trend</td><td>25%</td><td>5.26% vs 200D</td><td class="pos">76.3</td><td>direct formula 50 + 5 × % vs 200D (23-Dec: 81.5)</td></tr>
+<tr><td>Momentum</td><td>20%</td><td>A/D ratio 0.34</td><td class="neg">17.0</td><td>A/D percentile over 250 sessions (rank 43) (23-Dec: 69.8)</td></tr>
+<tr><td>Institutional Flow</td><td>15%</td><td>FII −1,855 Cr · DII +2,211 Cr (24-Dec)</td><td class="amb">41.7</td><td>mean of FII (rank 15) and DII (rank 36) percentiles over 60 sessions, recomputed (23-Dec: 42.5)</td></tr>
+<tr><td>Volatility</td><td>10%</td><td>ATR 1.19% of price</td><td class="amb">48.2</td><td>ATR% percentile 51.8 (calmer scores higher) (23-Dec: 48.6)</td></tr>
+</table></div></div><div class="split-x"><h4 style="margin:4px 0 6px;font-size:14px">Regime vs Nifty 50 · last 15 sessions</h4><svg viewBox="0 0 540 392" width="100%" role="img" aria-label="Market regime score (left axis) and Nifty 50 close (right axis), with Nifty 500 advance:decline ratio in a lower panel, 4 Dec to 24 Dec 2026"><style>.t{font:10.5px Inter,system-ui,sans-serif;fill:#64748b}.lb{font:600 10.5px Inter,system-ui,sans-serif;fill:#0f172a}.lg{font:11px Inter,system-ui,sans-serif;fill:#0f172a}.g{stroke:#e2e8f0;stroke-width:1}.bl{font:9px Inter,system-ui,sans-serif;fill:#334155}</style><line x1="40" x2="58" y1="12" y2="12" stroke="#1d4ed8" stroke-width="2.5"/><circle cx="49" cy="12" r="3.5" fill="#1d4ed8"/><text x="64" y="15.5" class="lg">Regime score (left axis)</text><line x1="230" x2="248" y1="12" y2="12" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/><text x="254" y="15.5" class="lg">Nifty 50 close (right axis)</text><line x1="40" x2="482" y1="260.0" y2="260.0" class="g"/><text x="34" y="263.5" class="t" text-anchor="end">0</text><text x="488" y="263.5" class="t">25,200</text><line x1="40" x2="482" y1="216.4" y2="216.4" class="g"/><text x="34" y="219.9" class="t" text-anchor="end">20</text><text x="488" y="219.9" class="t">25,400</text><line x1="40" x2="482" y1="172.8" y2="172.8" class="g"/><text x="34" y="176.3" class="t" text-anchor="end">40</text><text x="488" y="176.3" class="t">25,600</text><line x1="40" x2="482" y1="129.2" y2="129.2" class="g"/><text x="34" y="132.7" class="t" text-anchor="end">60</text><text x="488" y="132.7" class="t">25,800</text><line x1="40" x2="482" y1="85.6" y2="85.6" class="g"/><text x="34" y="89.1" class="t" text-anchor="end">80</text><text x="488" y="89.1" class="t">26,000</text><line x1="40" x2="482" y1="42.0" y2="42.0" class="g"/><text x="34" y="45.5" class="t" text-anchor="end">100</text><text x="488" y="45.5" class="t">26,200</text><line x1="40" x2="40" y1="42" y2="260" stroke="#1d4ed8"/><line x1="482" x2="482" y1="42" y2="260" stroke="#64748b"/><text x="34" y="34" class="t" text-anchor="end">Score</text><text x="488" y="34" class="t">Nifty</text><polyline points="52.0,151.2 81.9,102.8 111.7,99.7 141.6,93.6 171.4,146.8 201.3,102.6 231.1,100.5 261.0,107.3 290.9,158.3 320.7,159.7 350.6,144.8 380.4,181.0 410.3,202.2 440.1,188.9 470.0,242.5" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/><polyline points="52.0,151.2 81.9,112.8 111.7,114.6 141.6,127.9 171.4,146.4 201.3,128.8 231.1,133.1 261.0,141.8 290.9,156.9 320.7,129.0 350.6,117.2 380.4,162.8 410.3,168.0 440.1,125.9 470.0,171.1" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><circle cx="52.0" cy="151.2" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>4-Dec: regime 49.9 (Neutral, pipeline) · Nifty 25,698.90</title></circle><circle cx="81.9" cy="112.8" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>7-Dec: regime 67.5 (Constructive, pipeline) · Nifty 25,921.20</title></circle><circle cx="111.7" cy="114.6" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>8-Dec: regime 66.7 (Constructive, pipeline) · Nifty 25,935.35</title></circle><circle cx="141.6" cy="127.9" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>9-Dec: regime 60.6 (Constructive, pipeline) · Nifty 25,963.35</title></circle><circle cx="171.4" cy="146.4" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>10-Dec: regime 52.1 (Neutral, pipeline) · Nifty 25,719.45</title></circle><circle cx="201.3" cy="128.8" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>11-Dec: regime 60.2 (Constructive, pipeline) · Nifty 25,921.80</title></circle><circle cx="231.1" cy="133.1" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>14-Dec: regime 58.2 (Constructive, pipeline) · Nifty 25,931.50</title></circle><circle cx="261.0" cy="141.8" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>15-Dec: regime 54.2 (Neutral, pipeline) · Nifty 25,900.60</title></circle><circle cx="290.9" cy="156.9" r="3.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"><title>16-Dec: regime 47.3 (Neutral, rebuilt; pack 45.5) · Nifty 25,666.70</title></circle><circle cx="320.7" cy="129.0" r="3.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"><title>17-Dec: regime 60.1 (Constructive, rebuilt; pack 59.4) · Nifty 25,660.25</title></circle><circle cx="350.6" cy="117.2" r="3.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"><title>18-Dec: regime 65.5 (Constructive, pipeline) · Nifty 25,728.55</title></circle><circle cx="380.4" cy="162.8" r="3.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"><title>21-Dec: regime 44.6 (Neutral, rebuilt; pack 45) · Nifty 25,562.55</title></circle><circle cx="410.3" cy="168.0" r="3.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"><title>22-Dec: regime 42.2 (Neutral, rebuilt; pack 42.8) · Nifty 25,465.20</title></circle><circle cx="440.1" cy="125.9" r="3.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"><title>23-Dec: regime 61.5 (Constructive, rebuilt; pack 63.2) · Nifty 25,526.00</title></circle><circle cx="470.0" cy="171.1" r="3.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"><title>24-Dec: regime 40.8 (Neutral, rebuilt; pack 42.5) · Nifty 25,280.40</title></circle><text x="40" y="279" class="lb">Nifty 500 advance : decline ratio · log scale, 1 = even</text><rect x="40" y="284" width="442" height="64" fill="#f8fafc"/><line x1="40" x2="482" y1="348" y2="348" stroke="#e2e8f0"/><text x="34" y="351.5" class="t" text-anchor="end">0.25</text><line x1="40" x2="482" y1="332" y2="332" stroke="#e2e8f0"/><text x="34" y="335.5" class="t" text-anchor="end">0.5</text><line x1="40" x2="482" y1="316" y2="316" stroke="#94a3b8"/><text x="34" y="319.5" class="t" text-anchor="end">1</text><line x1="40" x2="482" y1="300" y2="300" stroke="#e2e8f0"/><text x="34" y="303.5" class="t" text-anchor="end">2</text><line x1="40" x2="482" y1="284" y2="284" stroke="#e2e8f0"/><text x="34" y="287.5" class="t" text-anchor="end">4</text><rect x="45.0" y="316.0" width="14" height="12.2" fill="#dc2626"><title>4-Dec: N500 185 : 314 = 0.59</title></rect><text x="52.0" y="313.0" class="bl" text-anchor="middle">0.59</text><text x="52.0" y="368" class="t" text-anchor="middle">04</text><rect x="74.9" y="311.6" width="14" height="4.4" fill="#16a34a"><title>7-Dec: N500 271 : 224 = 1.21</title></rect><text x="81.9" y="308.6" class="bl" text-anchor="middle">1.21</text><rect x="104.7" y="310.8" width="14" height="5.2" fill="#16a34a"><title>8-Dec: N500 275 : 220 = 1.25</title></rect><text x="111.7" y="307.8" class="bl" text-anchor="middle">1.25</text><text x="111.7" y="368" class="t" text-anchor="middle">08</text><rect x="134.6" y="316.0" width="14" height="3.6" fill="#dc2626"><title>9-Dec: N500 229 : 268 = 0.85</title></rect><text x="141.6" y="313.0" class="bl" text-anchor="middle">0.85</text><rect x="164.4" y="316.0" width="14" height="21.1" fill="#dc2626"><title>10-Dec: N500 143 : 356 = 0.40</title></rect><text x="171.4" y="313.0" class="bl" text-anchor="middle">0.40</text><text x="171.4" y="368" class="t" text-anchor="middle">10</text><rect x="194.3" y="316.0" width="14" height="1.3" fill="#dc2626"><title>11-Dec: N500 242 : 256 = 0.95</title></rect><text x="201.3" y="313.0" class="bl" text-anchor="middle">0.95</text><rect x="224.1" y="316.0" width="14" height="6.4" fill="#dc2626"><title>14-Dec: N500 215 : 284 = 0.76</title></rect><text x="231.1" y="313.0" class="bl" text-anchor="middle">0.76</text><text x="231.1" y="368" class="t" text-anchor="middle">14</text><rect x="254.0" y="316.0" width="14" height="7.0" fill="#dc2626"><title>15-Dec: N500 211 : 286 = 0.74</title></rect><text x="261.0" y="313.0" class="bl" text-anchor="middle">0.74</text><rect x="283.9" y="316.0" width="14" height="20.4" fill="#dc2626"><title>16-Dec: N500 146 : 353 = 0.41</title></rect><text x="290.9" y="313.0" class="bl" text-anchor="middle">0.41</text><text x="290.9" y="368" class="t" text-anchor="middle">16</text><rect x="313.7" y="316.0" width="14" height="0.5" fill="#dc2626"><title>17-Dec: N500 246 : 251 = 0.98</title></rect><text x="320.7" y="313.0" class="bl" text-anchor="middle">0.98</text><rect x="343.6" y="309.8" width="14" height="6.2" fill="#16a34a"><title>18-Dec: N500 283 : 216 = 1.31</title></rect><text x="350.6" y="306.8" class="bl" text-anchor="middle">1.31</text><text x="350.6" y="368" class="t" text-anchor="middle">18</text><rect x="373.4" y="316.0" width="14" height="26.1" fill="#dc2626"><title>21-Dec: N500 122 : 378 = 0.32</title></rect><text x="380.4" y="313.0" class="bl" text-anchor="middle">0.32</text><rect x="403.3" y="316.0" width="14" height="27.3" fill="#dc2626"><title>22-Dec: N500 117 : 381 = 0.31</title></rect><text x="410.3" y="313.0" class="bl" text-anchor="middle">0.31</text><text x="410.3" y="368" class="t" text-anchor="middle">22</text><rect x="433.1" y="307.9" width="14" height="8.1" fill="#16a34a"><title>23-Dec: N500 291 : 205 = 1.42</title></rect><text x="440.1" y="304.9" class="bl" text-anchor="middle">1.42</text><rect x="463.0" y="316.0" width="14" height="24.6" fill="#dc2626"><title>24-Dec: N500 128 : 372 = 0.34</title></rect><text x="470.0" y="313.0" class="bl" text-anchor="middle">0.34</text><text x="470.0" y="368" class="t" text-anchor="middle">24</text><text x="261" y="384" class="t" text-anchor="middle">4 Dec – 24 Dec 2026 (day of month; trading sessions only)</text><circle cx="141.6" cy="93.6" r="7" fill="none" stroke="#64748b" stroke-width="1.5"/><line x1="141.6" y1="86.6" x2="141.6" y2="60" stroke="#64748b"/><text x="147.6" y="58" class="lb">Nifty high 25,963.35 · 9-Dec</text><circle cx="81.9" cy="112.8" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.5"/><line x1="81.9" y1="105.8" x2="81.9" y2="78" stroke="#1d4ed8"/><text x="79.9" y="75" class="lb" text-anchor="middle">Regime high 67.5 · 7-Dec</text><circle cx="470.0" cy="242.5" r="7" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="458.0" y="262.5" class="lb" text-anchor="end">Nifty low 25,280.40 · 24-Dec</text><circle cx="470.0" cy="171.1" r="7" fill="none" stroke="#1d4ed8" stroke-width="1.5"/><line x1="470.0" y1="164.1" x2="470.0" y2="104" stroke="#1d4ed8"/><text x="466.0" y="100" class="lb" text-anchor="end">Regime low ≈40.8 · 24-Dec (latest)</text></svg><p class="note">Solid points are pipeline scores. Hollow points are rebuilt because the pack scored them on a stale flow day: 16-Dec (47.3; pack 45.5), 17-Dec (60.1; 59.4), 21-Dec (44.6; 45.0), 22-Dec (42.2; 42.8), 23-Dec (61.5; 63.2) and 24-Dec (40.8; 42.5). Only Flow was recomputed. Highs and lows are on a closing basis. Lower panel: Nifty 500 advances ÷ declines from <code>index_breadth</code>, on a log scale so 0.5 and 2 sit equally far from 1; green above 1, red below.</p><details><summary class="note">Table view</summary><div class="tblwrap"><table class=""><tr><th>Date</th><th>Score</th><th>Band</th><th>Nifty close</th><th>N500 A : D</th></tr>
+<tr><td>4-Dec</td><td>49.9</td><td>Neutral</td><td>25,698.90</td><td>185 : 314 (0.59)</td></tr>
+<tr><td>7-Dec</td><td>67.5</td><td>Constructive</td><td>25,921.20</td><td>271 : 224 (1.21)</td></tr>
+<tr><td>8-Dec</td><td>66.7</td><td>Constructive</td><td>25,935.35</td><td>275 : 220 (1.25)</td></tr>
+<tr><td>9-Dec</td><td>60.6</td><td>Constructive</td><td>25,963.35</td><td>229 : 268 (0.85)</td></tr>
+<tr><td>10-Dec</td><td>52.1</td><td>Neutral</td><td>25,719.45</td><td>143 : 356 (0.40)</td></tr>
+<tr><td>11-Dec</td><td>60.2</td><td>Constructive</td><td>25,921.80</td><td>242 : 256 (0.95)</td></tr>
+<tr><td>14-Dec</td><td>58.2</td><td>Constructive</td><td>25,931.50</td><td>215 : 284 (0.76)</td></tr>
+<tr><td>15-Dec</td><td>54.2</td><td>Neutral</td><td>25,900.60</td><td>211 : 286 (0.74)</td></tr>
+<tr><td>16-Dec</td><td>47.3</td><td>Neutral</td><td>25,666.70</td><td>146 : 353 (0.41)</td></tr>
+<tr><td>17-Dec</td><td>60.1</td><td>Constructive</td><td>25,660.25</td><td>246 : 251 (0.98)</td></tr>
+<tr><td>18-Dec</td><td>65.5</td><td>Constructive</td><td>25,728.55</td><td>283 : 216 (1.31)</td></tr>
+<tr><td>21-Dec</td><td>44.6</td><td>Neutral</td><td>25,562.55</td><td>122 : 378 (0.32)</td></tr>
+<tr><td>22-Dec</td><td>42.2</td><td>Neutral</td><td>25,465.20</td><td>117 : 381 (0.31)</td></tr>
+<tr><td>23-Dec</td><td>61.5</td><td>Constructive</td><td>25,526.00</td><td>291 : 205 (1.42)</td></tr>
+<tr><td>24-Dec</td><td>40.8</td><td>Neutral</td><td>25,280.40</td><td>128 : 372 (0.34)</td></tr>
+</table></div></details></div></div>
+<div class="thesis"><b>The 23-Dec band change was fragile, and it reversed in one day.</b>
+<ul>
+<li><b>Where the points went</b> (weight × change vs 23-Dec): Breadth −8.76. Trend −1.30. Momentum −10.56. Institutional Flow −0.12. Volatility −0.04. Total −20.78. [Certain] — arithmetic</li>
+<li><b>Same mechanism as on the way up.</b> The A/D ratio is an input to Breadth and all of Momentum. It went 1.42 → 0.34, and those two components moved 19.3 points. [Certain]</li>
+<li><b>Second whipsaw in four sessions:</b> 65.5 (18-Dec) → 44.6, then 61.5 (23-Dec) → 40.8. One day's breadth decides the band. [Certain]</li>
+<li><b>Trend is the only strong input left</b> (76.3), and it is falling: 6.29% above the 200-day average on 23-Dec, 5.26% today. [Certain]</li>
+<li><b>Index and breadth agree today:</b> the Nifty fell with A/D below 1. In this window it rose on A/D below 1 four times (4-, 9-, 11- and 14-Dec) and never fell on A/D above 1. [Certain]</li>
+<li><b>What would change the read:</b> [Guessing] two sessions in a row with A/D above 1. Single good days have not held.</li>
+</ul></div>
+<p class="note"><b>Check:</b> 0.30×24.0 + 0.25×76.3 + 0.20×17.0 + 0.15×41.7 + 0.10×48.2 = 40.75, shown as 40.8. Flow: FII net −1,855 ranks 15 and DII +2,211 ranks 36 (ascending) among the 60 sessions ending 24-Dec; percentiles (rank − 0.5)/60 = 24.2 and 59.2; mean 41.7. The same method reproduces the 23-Dec ranks (25 and 27). Band label carried from the pack (42.5 = Neutral). 40.8 is the lowest score in the window, and the pack gives no lower band threshold.</p>
+  </div>
+</section>
+<section id="s3">
+  <div class="hdr"><span><span class="grp">A · The Read</span>§3 · Tomorrow's Action Plan</span></div>
+  <div class="body">
+<div class="cards"><div class="card"><h4>Levels: 25,250 is the line</h4><ul>
+<li>Today's low 25,253.00 sits 5 points above the 22-Dec low of 25,248.25. Two tests of the same zone in three sessions. [Certain]</li>
+<li>Resistance: 25,496.25 (today's high, set in the first minutes), then 25,526 (23-Dec close). Support quoted by HDFC Sky: 25,200, then 25,000. [Certain] on the readings</li>
+<li>[Guessing] A close below 25,248 would be the first close below the 22-Dec low and would open 25,000. A close above 25,500 would put the range back to 25,250–25,560.</li>
+</ul></div><div class="card"><h4>Breadth: the bounce test failed</h4><ul>
+<li>The 23-Dec plan said: if A/D falls back below 0.7, treat 23-Dec as a bounce inside a decline. A/D was 0.34. [Certain]</li>
+<li>Nifty 500 %&gt;20DMA 25.4%, the lowest in 15 sessions. Nifty 50: 24% above the 20-day, still 62% above the 200-day. [Certain]</li>
+<li>[Guessing] Wait for two sessions with A/D above 1 before treating any bounce as a turn.</li>
+</ul></div><div class="card"><h4>US and the Fed: India is not following</h4><ul>
+<li>US stocks rose on 23-Dec (S&amp;P 500 +0.82%, Nasdaq +1.14%) and Asia rose today. India fell 0.96%. [Certain] as reported</li>
+<li>Core PCE 3.4% kept a January Fed hike in play; DSIJ cites about an 83% probability priced before the release. US 10-year near 5.02%. [Certain] as reported</li>
+<li>[Guessing] Strong US sessions have not helped India this week. Do not count on the US to lift the 28-Dec open.</li>
+</ul></div><div class="card"><h4>Crude and rupee</h4><ul>
+<li>Brent quoted at $88.45 (DSIJ, morning) and "around $90" (HDFC Sky), against $93.90 on 22-Dec. MCX crude −0.71% at 20:43. [Certain] as reported / live</li>
+<li>Rupee 92.93, 8 paise weaker (HDFC Sky). The December future traded at 92.9900 at 16:59. [Certain] as reported</li>
+<li>[Guessing] A weaker rupee with lower crude points to dollar strength and FII selling, not oil. That favours exporters on currency, but IT is not responding.</li>
+</ul></div><div class="card"><h4>IT and FMCG: no reason to catch them yet</h4><ul>
+<li>IT: 0 of 10 rose, 0 of 10 above the 20-day average. FMCG: 1 of 15 rose; FMCG is the worst sector over one month (−5.12%). [Certain]</li>
+<li>Next hard input for IT: TCS results and a third interim dividend on 12-Jan (DSIJ). [Certain] on the date</li>
+<li>[Guessing] Washed-out breadth often precedes a bounce, but there is no trigger before 12-Jan. A first close with IT A/D above 1 is the earliest signal.</li>
+</ul></div><div class="card"><h4>Event stocks: what is real</h4><ul>
+<li>Jubilant Ingrevia: a signed 15-year contract, revenue potential above ₹7,000 Cr; Business Standard puts it near ₹470 Cr a year. It closed at ₹662.40 after an intraday ₹691.85. [Certain] as reported</li>
+<li>GMDC: a rating upgrade, not earnings. Yes Bank: SMFG said it is "open" to a higher stake; nothing agreed. Network18: a promoter-to-promoter transfer, public holding unchanged. [Certain] as reported</li>
+<li>[Guessing] Only Jubilant has a cash-flow change. Bosch shows how fast event moves reverse: +19.48% then −11.31%.</li>
+</ul></div><div class="card"><h4>Banks: the one sector holding</h4><ul>
+<li>Bank −0.02%, Pvt Bank −0.09%, PSU Bank −0.22%. Bank Nifty closed mid-range (55% of the range). [Certain]</li>
+<li>Breadth inside banks is weak: Bank 3 : 11, Fin Service 6 : 14. The index held on ICICI Bank (−0.13%) and SBI (+0.02%). [Certain]</li>
+<li>[Guessing] If Bank Nifty loses 62,666 (today's low), the last support for the index goes with it.</li>
+</ul></div><div class="card"><h4>Holiday gap and expiry</h4><ul>
+<li>Three days without trading (25-Dec holiday and the weekend), then 29-Dec monthly expiry. [Certain]</li>
+<li>December Nifty future 25,277, 3 points below spot. Open interest 1.04 crore, from 1.23 crore on 23-Dec, as positions roll ahead of expiry (provisional). [Certain] on the readings; [Likely] on the roll</li>
+<li>India VIX fell to 12.66 on a −0.96% day. [Guessing] Protection over a long weekend is cheap at this level.</li>
+</ul></div></div>
+  </div>
+</section>
+<section id="s4">
+  <div class="hdr"><span><span class="grp">A · The Read</span>§4 · What's Unusual Today</span></div>
+  <div class="body">
+<div class="tblwrap"><table class=""><tr><th>Kind</th><th>Subject</th><th>Reading</th><th>Unusualness</th><th>Why it stands out · catalyst status</th></tr>
+<tr><td>Stock</td><td>JUBLINGREA</td><td>+14.89% on 38.06× volume</td><td>100</td><td>RSI 69.7; 12.8% above 20-DMA (Chemicals). Exclusive 15-year supply deal, revenue potential above ₹7,000 Cr (Business Standard, Kotak Neo, Trendlyne). Hit the 20% band intraday</td></tr>
+<tr><td>Stock</td><td>GMDCLTD</td><td>+7.46% on 23.08× volume</td><td>100</td><td>RSI 57.6; 4.1% above 20-DMA (Metals & Mining). CareEdge ESG 1+ rating, score 80.1 from 77.7 (Business Today); possible wider Chinese rare-earth curbs (Business Upturn)</td></tr>
+<tr><td>Stock</td><td>MMTC</td><td>+6.25% on 27.42× volume</td><td>100</td><td>RSI 50.7; 0.8% above 20-DMA (Services). No catalyst found after two query types. HDFC Sky's noon volume list shows 120× the one-week average. MCX gold and silver higher</td></tr>
+<tr><td>Stock</td><td>BOSCHLTD</td><td>−11.31% on 17.87× volume</td><td>100</td><td>Pack readings (17.87×, RSI 11.7, −92.1% from 20-DMA) mix pre- and post-split prices and are not usable. About 8× split-adjusted volume. Profit-taking the day after the split and bonus ex-date; bonus shares allotted (Upstox)</td></tr>
+<tr><td>Stock</td><td>CLEAN</td><td>+2.99% on 16.47× volume</td><td>84</td><td>RSI 37.4; 4.1% below 20-DMA (Chemicals). Not researched beyond one query. No ex-date found</td></tr>
+<tr><td>Stock</td><td>HOMEFIRST</td><td>+6.36% on 8.17× volume</td><td>71</td><td>RSI 51; 2.9% above 20-DMA (Financial Services). No catalyst found after two query types</td></tr>
+<tr><td>Breadth</td><td>Nifty 500 A/D</td><td>0.34</td><td>66</td><td>rank 43 of 250 (17th percentile). Weak, not extreme</td></tr>
+<tr><td>Flow</td><td>FII net vs DII net</td><td>−1,855 · +2,211 Cr (24-Dec)</td><td>—</td><td>pack row used 18-Dec flows; recomputed ranks FII 15, DII 36 of 60</td></tr>
+<tr><td>Sector</td><td>Metal breadth swing</td><td>+6 pts over 5 sessions</td><td>12</td><td>rank 1 of 24, the only sizeable gain. Realty had the largest loss (−40 pts)</td></tr>
+<tr><td>Volatility</td><td>Nifty 50 ATR</td><td>1.19% of price</td><td>3.6</td><td>rank 130 of 250</td></tr>
+</table></div><ul>
+<li><b>The four 100-scores are three gainers and Bosch.</b> Two gainers have a retrieved cause (Jubilant's contract, GMDC's rating); MMTC has none. [Certain]</li>
+<li><b>The biggest volume came with no news.</b> MMTC traded 27.4× its 63-day average, more than Network18's block-deal day. That is the row to treat with caution. [Certain] on volume</li>
+<li><b>Market-wide readings were weak but ordinary:</b> A/D in the 17th percentile, ATR mid-range, flows mid-range. The damage shows in sector breadth (IT 0 : 10), not in any single market reading. [Certain]</li>
+</ul><p class="note">The pack quotes the larger of the 14-day and 63-day volume multiples; §10 shows the 63-day one. Bosch is recomputed by hand: 61.7 lakh shares against the split-adjusted 63-day average of about 7.6 lakh used on 23-Dec.</p>
+  </div>
+</section>
+<!-- ================= B. THE CONTEXT ================= -->
+<section id="s5">
+  <div class="hdr"><span><span class="grp">B · The Context</span>§5 · Macro &amp; Policy Dashboard</span></div>
+  <div class="body">
+<h3>5a. Events that moved stocks (press coverage; exchange filings not read)</h3>
+<div class="rgrid"><div class="rcard"><div class="rc-h"><span>Jubilant Ingrevia · 15-year supply deal</span><span class="mv"><span class="pos">+14.89%</span></span></div><div class="g3"><div class="gh">Item</div><div class="gh">Reported</div><div class="gh">Change / note</div><div>Event</div><div>Exclusive manufacturing and supply agreement for a high-value personal-care molecule with a global manufacturer</div><div>Business Standard, Kotak Neo, Trendlyne (10:27)</div><div>Size</div><div>Revenue potential above ₹7,000 Cr over 15 years after production starts</div><div>Business Standard: about ₹470 Cr a year; Kotak also flags an amended agrochemical contract</div><div>Stock</div><div>₹662.40; high ₹691.85 (20% band); 3.48 crore shares</div><div>38.1× volume; gave back about 4% from the high</div><div>Sources differ</div><div>Intraday gains quoted at 15.3%, 15.7%, 18% and 20%</div><div>The NSE close-to-close move +14.89% is used</div><div>Read</div><div>[Certain] A signed contract, not a rating or a plan</div><div>[Guessing] The gap to ₹691 shows sellers into strength</div></div></div><div class="rcard"><div class="rc-h"><span>GMDC · rating and rare earths</span><span class="mv"><span class="pos">+7.46%</span></span></div><div class="g3"><div class="gh">Item</div><div class="gh">Reported</div><div class="gh">Change / note</div><div>Event 1</div><div>CareEdge-ESG 1+, the top symbol on its scale; score 80.1 from 77.7</div><div>Business Today (exchange filing cited)</div><div>Event 2</div><div>Reports that China weighs wider rare-earth export curbs</div><div>Business Upturn; not linked to GMDC by the company</div><div>Stock</div><div>₹461.85; high about ₹487.95 (+13.5%)</div><div>23.1× volume; closed well below the high</div><div>Context</div><div>Still about 39% below the April high of ₹771.50</div><div>Business Today</div><div>Read</div><div>[Certain] A rating changes no earnings</div><div>[Guessing] The rare-earth theme drove the volume</div></div></div><div class="rcard"><div class="rc-h"><span>Yes Bank and Network18 · ownership news</span><span class="mv"><span class="pos">+6.61%</span> · <span class="pos">+6.69%</span></span></div><div class="g3"><div class="gh">Item</div><div class="gh">Reported</div><div class="gh">Change / note</div><div>Yes Bank</div><div>SMFG indicated it is open to raising its 25% stake</div><div>Business Standard (20:13); earlier Bloomberg comment by the SMFG CEO</div><div>Yes Bank stock</div><div>₹19.69; 3.6× volume</div><div>No agreement or filing on a higher stake</div><div>Network18</div><div>Six promoter entities sold 50.94% (78.56 crore shares) to Reliance at ₹22.65 by block deal, ₹1,779 Cr</div><div>DSIJ; announced 16–17 Dec as an inter-se transfer</div><div>Network18 stock</div><div>₹24.40; 6.5× volume</div><div>Promoter and public holdings unchanged</div><div>Read</div><div>[Certain] Neither changes earnings today</div><div>[Guessing] Both moves rest on future possibilities</div></div></div><div class="rcard"><div class="rc-h"><span>Reversals · Bosch, SJVN, Olectra</span><span class="mv"><span class="neg">−11.31%</span> · <span class="neg">−8.03%</span> · <span class="neg">−5.83%</span></span></div><div class="g3"><div class="gh">Item</div><div class="gh">Reported</div><div class="gh">Change / note</div><div>Bosch</div><div>₹2,900, from ₹3,270; 44.24 crore bonus shares allotted on 24-Dec</div><div>Upstox, Business Upturn. Not a mechanical adjustment: 23-Dec was already post-split</div><div>Bosch two-day</div><div>+19.48% on 23-Dec, −11.31% on 24-Dec</div><div>Net +5.97%</div><div>SJVN</div><div>₹62.20 after a two-day rise of about 27% on the Lower Arun project</div><div>Equitypandit: profit-taking</div><div>Olectra</div><div>₹969.35, giving back part of 23-Dec's +14.80% on the Delhi e-bus plan</div><div>JBM Auto −2.44%. No order announced by either</div><div>Read</div><div>[Certain] All three moved on 23-Dec without earnings</div><div>[Certain] The 23-Dec "do not chase" call held</div></div></div><div class="rcard"><div class="rc-h"><span>United Spirits · RCB sale follow-through</span><span class="mv"><span class="neg">−3.95%</span></span></div><div class="g3"><div class="gh">Item</div><div class="gh">Reported</div><div class="gh">Change / note</div><div>Event</div><div>Completed the sale of Royal Challengers Sports (RCB) on 17-Dec for ₹16,660 Cr</div><div>Business Standard</div><div>Stock</div><div>₹1,335.80; intraday low about ₹1,263 (−9%)</div><div>Fourth fall in a row; 3.7× volume</div><div>Open question</div><div>How much of the proceeds reach shareholders; no payout announced</div><div>Equitypandit</div><div>Business</div><div>Popular range sales fell 22.7% (Equitypandit)</div><div>Period not stated in the snippet</div><div>Read</div><div>[Likely] Selling on uncertainty over the use of cash</div><div>[Guessing] A payout announcement would be the trigger</div></div></div><div class="rcard"><div class="rc-h"><span>Other company news (press)</span><span class="mv">filings not read</span></div><div class="g3"><div class="gh">Item</div><div class="gh">Reported</div><div class="gh">Change / note</div><div>Bharat Electronics</div><div>Additional orders of ₹1,035 Cr since 10-Dec</div><div>Stock −2.72% (DSIJ)</div><div>TCS</div><div>Board on 12-Jan to approve December-quarter results and consider a third interim dividend; record date 16-Jan</div><div>Stock −1.00% (DSIJ)</div><div>Hyundai Motor India</div><div>CFO Wangdo Hur resigns from 31-Dec; Ilsun Yoon takes over 1-Jan</div><div>DSIJ</div><div>Eicher Motors</div><div>Up to ₹43 Cr for up to 4.8% of WickedRide (Bounce)</div><div>Stock −0.82% (DSIJ)</div><div>Sudarshan Chemical</div><div>₹210 Cr buyback approved</div><div>Business Today; not in the database</div><div>Bharti Airtel</div><div>Largest Nifty drag (−33 points)</div><div>Stock −2.51%; no reason given (DSIJ)</div></div></div><div class="rcard"><div class="rc-h"><span>Movers without a retrieved catalyst</span><span class="mv">status after checks</span></div><div class="g3"><div class="gh">Stock</div><div class="gh">Move</div><div class="gh">Status</div><div>MMTC</div><div><span class="pos">+6.25%</span> (27.4×)</div><div>No catalyst after two query types. Biggest volume of the day relative to normal</div><div>HOMEFIRST</div><div><span class="pos">+6.36%</span> (8.2×)</div><div>No catalyst after two query types</div><div>LICHSGFIN</div><div><span class="pos">+5.83%</span> (1.8×)</div><div>No catalyst after two query types; closed near the day's high (IndMoney)</div><div>CLEAN</div><div><span class="pos">+2.99%</span> (16.5×)</div><div>Not researched beyond one query</div><div>COFORGE · MPHASIS · OFSS · SAGILITY</div><div><span class="neg">−4.72%</span> · <span class="neg">−3.84%</span> · <span class="neg">−3.67%</span> · <span class="neg">−4.66%</span></div><div>Sector-wide IT selling; no company news found</div><div>LODHA · VOLTAS · PAYTM · CARTRADE</div><div><span class="neg">−4.89%</span> · <span class="neg">−4.40%</span> · <span class="neg">−3.91%</span> · <span class="neg">−4.66%</span></div><div>Not researched; no ex-dates</div><div>ASTRAMICRO · PFOCUS · INOXWIND</div><div><span class="pos">+4.99%</span> · <span class="pos">+5.04%</span> · <span class="pos">+3.87%</span></div><div>Not researched</div></div></div></div>
+<p class="datanote">Figures in these cards are as reported in press coverage; exchange filings were not read. Every stock move is the NSE close-to-close figure, checked against <code>daily_prices</code> and NSE bhavcopy. Volume multiples are the pack's 63-day figures.</p><h3>5b. Primary market</h3>
+<div class="rgrid"><div class="rcard"><div class="rc-h"><span>IPOs and listings</span><span class="mv">press coverage</span></div><div class="g3"><div class="gh">Item</div><div class="gh">Reported</div><div class="gh">Change / note</div><div>Listing</div><div>Carlsberg India: ₹3,672.8 Cr offer for sale, price band ₹404–425, subscribed 64.75 times</div><div>Listed 24-Dec (DSIJ); listing price not retrieved</div><div>Other listings</div><div>Appl Containers, Hotel Polo Towers, Ujin Pharma</div><div>DSIJ</div><div>Final day</div><div>Supreet Chemicals, Krishna Buildspace, Sagar Defence Engineering, Maharaja Polyfab</div><div>DSIJ; subscription figures not retrieved</div><div>24-Dec results</div><div>No company in the database reported</div><div>Results calendar not fetched for 24-Dec (see Notes)</div></div></div></div>
+<h3>5c. Macro deep-dive</h3>
+<p class="note">No deep-dive release landed on 23- or 24-Dec. Next: December auto sales and the manufacturing PMI, expected from 1-Jan (dates to be checked).</p>
+<h3>Regulation &amp; policy</h3>
+<ul>
+<li><b>SEBI:</b> clearing corporations may invest in eligible open-ended gilt funds (up to 10% of own funds), state government securities and AAA PSU bonds, within limits; effective within 90 days (DSIJ). [Certain] as reported</li>
+<li><b>US–China:</b> the trade truce was extended for six months, to 10-Jul-2027; China confirmed it on 24-Dec (AP, Company Chronicle). The chip-export dispute is not settled. [Certain] as reported</li>
+</ul>
+<h3>Macro</h3>
+<ul>
+<li><b>US inflation:</b> November PCE 3.8% (3.7% expected); core 3.4%, the highest in about three years. Q3 GDP held at 4.3%. New home sales 562,000, the lowest since September 2022. [Certain] as reported (STL.News, ndaq.com, Dave Weisberger)</li>
+<li><b>Fed:</b> markets priced about an 82.7% chance of a 25 bp hike at the 26–27 Jan meeting before the PCE release (DSIJ). [Certain] as reported</li>
+<li><b>Dollar and yields:</b> dollar index 106.34, US 10-year 5.02% (DSIJ, morning). The dollar is heading for its biggest annual gain in four years (Business Recorder). [Certain] as reported</li>
+<li><b>Crude:</b> WTI fell 3.61% to $81.29 on 23-Dec on a surprise crude build (Strategitz). Brent quoted at $88.45 (DSIJ, morning) and around $90 (HDFC Sky). [Certain] as reported; sources differ on Brent</li>
+<li><b>Rupee:</b> 92.93, 8 paise weaker (HDFC Sky); DSIJ's morning reading was 92.84, unchanged. The December future was at 92.9900 by 16:59. [Certain] as reported</li>
+</ul>
+<h3>Calendar — the next ten days</h3>
+<ul>
+<li>25-Dec: market holiday · 28-Dec: next session · 29-Dec: monthly expiry · 30-Dec: IOC record date for the ₹3 dividend · 31-Dec: year-end · 1-Jan: December auto sales and manufacturing PMI (dates to be checked) · 12-Jan: TCS results · 26–27 Jan: FOMC.</li>
+</ul>
+  </div>
+</section>
+<section id="s6">
+  <div class="hdr"><span><span class="grp">B · The Context</span>§6 · Global Cues, Currency &amp; Commodities</span></div>
+  <div class="body">
+<div class="tblwrap"><table class=""><tr><th>Market</th><th>Level</th><th>Change</th><th>Note</th></tr>
+<tr><td>US equities (23-Dec close)</td><td>S&amp;P 500 7,378.44</td><td><span class="pos">+0.82%</span> · Nasdaq <span class="pos">+1.14%</span> · Dow <span class="pos">+0.65%</span></td><td>Dow back above 50,000; all 11 S&amp;P sectors up (STL.News, ndaq.com)</td></tr>
+<tr><td>US equities (24-Dec)</td><td>—</td><td>futures +0.2% to +0.3%</td><td>Half-day session, closed 25-Dec (AP). No close captured</td></tr>
+<tr><td>US 10-year</td><td>5.02%</td><td>—</td><td>DSIJ, morning</td></tr>
+<tr><td>Japan · Taiwan (24-Dec)</td><td>Nikkei 60,615.39</td><td>Nikkei <span class="pos">+0.7%</span> · Taiex <span class="pos">+2.1%</span></td><td>AP, Company Chronicle</td></tr>
+<tr><td>Hong Kong · Shanghai · Korea</td><td>Hang Seng 22,697.41</td><td>Hang Seng <span class="pos">+0.5%</span> · Shanghai <span class="pos">+0.1%</span> · KOSPI <span class="pos">+0.4%</span></td><td>AP (half day). SquawkNews gives Hang Seng +2.17% and Shanghai −1.12%</td></tr>
+<tr><td>GIFT Nifty (pre-open)</td><td>25,482</td><td>−0.17%</td><td>DSIJ, 07:01. No evening level captured</td></tr>
+<tr><td>Brent (morning)</td><td>$88.45</td><td>+0.23%</td><td>DSIJ; HDFC Sky says "around $90". WTI −3.61% to $81.29 on 23-Dec</td></tr>
+<tr><td>India VIX</td><td>12.66</td><td><span class="neg">−3.19%</span></td><td>O 13.07 · H 13.49 · L 12.47 (bhavcopy, matches the owner's reading). 52-week range 8.72–28.91 (owner)</td></tr>
+<tr><td>USD/INR (spot)</td><td>92.93</td><td>rupee <span class="neg">−0.09%</span></td><td>from 92.845 (HDFC Sky: "fell 8 paise")</td></tr>
+<tr><td>MCX crude (Jan, live)</td><td>7,515</td><td><span class="neg">−0.71%</span></td><td>live 20:43 vs 23-Dec close 7,569</td></tr>
+<tr><td>MCX gold (Feb, live)</td><td>125,666</td><td><span class="pos">+1.12%</span></td><td>live 20:43 vs 23-Dec close 124,272</td></tr>
+<tr><td>MCX silver (Mar, live)</td><td>151,000</td><td><span class="pos">+2.25%</span></td><td>live 20:43 vs 23-Dec close 147,671</td></tr>
+<tr><td>MCX aluminium (Dec, live)</td><td>280.75</td><td><span class="neg">−2.53%</span></td><td>live 20:43 vs 23-Dec close 288.05</td></tr>
+<tr><td>MCX copper (Dec, live)</td><td>1,156.35</td><td><span class="pos">+0.59%</span></td><td>live 20:43 vs 23-Dec close 1,149.60</td></tr>
+</table></div><p class="note">MCX values are live, not closes (session ends 23:30 IST). CDS USD/INR December future 92.9900 (last trade 16:59), against 92.7775.</p><ul>
+<li><b>India was the odd one out.</b> The US rose, Asia rose, crude fell, and India fell 0.96%. The cause was local: IT and FMCG selling and FII sales before a long weekend. [Certain] on the moves; [Likely] on the cause</li>
+<li><b>VIX fell on a down day.</b> 13.07 → 12.66 while the Nifty lost 0.96%. Option sellers expect calm over the break. It is in the lowest fifth of its 52-week range. [Certain] on the reading; [Guessing] on the interpretation</li>
+<li><b>Gold and silver rose sharply</b> on MCX (+1.12%, +2.25% live). [Guessing] It may explain some of the MMTC volume, as on earlier bullion days, but no source made the link today.</li>
+<li><b>Aluminium fell −2.53%</b> (live), its second weak day. Metal held up anyway (−0.20%). [Certain] live</li>
+</ul>
+  </div>
+</section>
+<!-- ================= C. THE STRUCTURE ================= -->
+<section id="s7">
+  <div class="hdr"><span><span class="grp">C · The Structure</span>§7 · Index Market Structure</span></div>
+  <div class="body">
+<p class="note">7a and 7b sit beside the matching breadth boards 8A and 8B, so each index's price move can be read against its participation on the same row. §8 keeps the SMA ladder (8c).</p>
+<div class="pair"><h3 class="pa o1">7a. Index Board — Broad Benchmarks (price)</h3><h3 class="pb o5">8A. Broader Index Board (breadth)</h3><p class="note pa o2">1D = vs 23-Dec. 1W = 5 sessions (17-Dec), 1M = 21 sessions (25-Nov), 3M = 63 sessions (22-Sep); session-based from <code>daily_prices</code>. Closes checked against NSE bhavcopy.</p><p class="note pb o6">The %&gt;20DMA columns track the change in the <i>share of stocks above their 20-day average</i> over three and five sessions — a technical-health signal that can lead or lag price — distinct from the same-day advance/decline count. 3D back = 21-Dec; 5D back = 17-Dec.</p><div class="pa o3"><div class="tblwrap"><table class=""><tr><th>Index</th><th>Close</th><th>1D%</th><th>1W%</th><th>1M%</th><th>3M%</th></tr>
+<tr><td>Nifty 50</td><td>25,280.40</td><td class="rank-bot1"><span class="neg">−0.96%</span></td><td class="rank-top2"><span class="neg">−1.48%</span></td><td class="rank-bot1"><span class="neg">−2.09%</span></td><td class="rank-top1"><span class="pos">+8.36%</span></td></tr>
+<tr><td>Nifty 100</td><td>26,117.85</td><td class="rank-bot2"><span class="neg">−0.95%</span></td><td class=""><span class="neg">−1.50%</span></td><td class="rank-bot2"><span class="neg">−2.00%</span></td><td class="rank-top2"><span class="pos">+6.74%</span></td></tr>
+<tr><td>Nifty 200</td><td>14,294.30</td><td class="rank-bot2"><span class="neg">−0.95%</span></td><td class=""><span class="neg">−1.60%</span></td><td class=""><span class="neg">−1.84%</span></td><td class=""><span class="pos">+5.00%</span></td></tr>
+<tr><td>Nifty 500</td><td>23,664.05</td><td class=""><span class="neg">−0.90%</span></td><td class=""><span class="neg">−1.52%</span></td><td class=""><span class="neg">−1.50%</span></td><td class=""><span class="pos">+3.82%</span></td></tr>
+<tr><td>Nifty Next 50</td><td>71,616.10</td><td class="rank-top2"><span class="neg">−0.88%</span></td><td class=""><span class="neg">−1.62%</span></td><td class=""><span class="neg">−1.61%</span></td><td class=""><span class="neg">−0.26%</span></td></tr>
+<tr><td>Nifty Midcap 100</td><td>60,868.70</td><td class=""><span class="neg">−0.94%</span></td><td class="rank-bot1"><span class="neg">−1.99%</span></td><td class="rank-top2"><span class="neg">−1.16%</span></td><td class="rank-bot2"><span class="neg">−1.77%</span></td></tr>
+<tr><td>Nifty Midcap 150</td><td>22,295.55</td><td class=""><span class="neg">−0.92%</span></td><td class="rank-bot2"><span class="neg">−1.89%</span></td><td class=""><span class="neg">−1.31%</span></td><td class="rank-bot1"><span class="neg">−2.16%</span></td></tr>
+<tr><td>Nifty Smallcap 100</td><td>19,742.80</td><td class="rank-top1"><span class="neg">−0.45%</span></td><td class="rank-top1"><span class="neg">−0.49%</span></td><td class="rank-top1"><span class="pos">+2.67%</span></td><td class=""><span class="neg">−0.37%</span></td></tr>
+</table></div></div><div class="pb o7"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>Adv:Dec</th><th>Adv:Dec<br>(3D back)</th><th>%&gt;20DMA</th><th>%&gt;20DMA<br>(3D back)</th><th>%&gt;20DMA<br>(5D back)</th></tr>
+<tr><td>Nifty 50</td><td class="neg">8:42</td><td class="neg">13:37</td><td class="">24%</td><td class="">36%</td><td class="rank-top2">40%</td></tr>
+<tr><td>Nifty 100</td><td class="neg">18:82</td><td class="neg">24:76</td><td class="rank-bot2">20%</td><td class="rank-bot2">34%</td><td class="rank-bot2">37%</td></tr>
+<tr><td>Nifty 200</td><td class="neg">37:163</td><td class="neg">41:159</td><td class="">23%</td><td class="">36%</td><td class="">38%</td></tr>
+<tr><td>Nifty 500</td><td class="neg">128:372</td><td class="neg">122:378</td><td class="">25%</td><td class="">36%</td><td class="">39%</td></tr>
+<tr><td>Nifty Next 50</td><td class="neg">10:40</td><td class="neg">11:39</td><td class="rank-bot1">16%</td><td class="rank-bot1">32%</td><td class="rank-bot1">34%</td></tr>
+<tr><td>Nifty Midcap 100</td><td class="neg">19:81</td><td class="neg">17:83</td><td class="rank-top2">26%</td><td class="rank-top2">37%</td><td class="">39%</td></tr>
+<tr><td>Nifty Midcap 150</td><td class="neg">26:124</td><td class="neg">27:123</td><td class="">24%</td><td class="rank-top2">37%</td><td class="rank-top2">40%</td></tr>
+<tr><td>Nifty Smallcap 100</td><td class="neg">35:65</td><td class="neg">31:69</td><td class="rank-top1">34%</td><td class="rank-top1">42%</td><td class="rank-top1">47%</td></tr>
+</table></div></div><div class="pcard pa o4"><ul>
+<li><b>Small caps fell least:</b> Smallcap 100 −0.45%, half the Nifty's −0.96%. It is still the only broad index up over one month (+2.67%). [Certain]</li>
+<li><b>Large caps are now negative over one month:</b> Nifty 50 −2.09%, Nifty 100 −2.00%. [Certain]</li>
+<li><b>3M still splits by size:</b> Nifty 50 +8.36% against Midcap 150 −2.16%. [Certain]</li>
+</ul></div><div class="pcard pb o8"><ul>
+<li><b>Every broad board had more fallers than risers.</b> Nifty 50 8 : 42 is the weakest; Smallcap 100 35 : 65 the least weak.</li>
+<li><b>The 20-day share fell everywhere:</b> Nifty 50 24%, from 36% three sessions ago and 40% five sessions ago. Next 50 is at 16%.</li>
+<li><b>Price and breadth agree on Smallcap 100:</b> the smallest fall and the highest 20-day share (34%), but that share was 47% five sessions ago.</li>
+</ul></div></div><div class="pair"><h3 class="pa o1">7b. Sector Performance (ranked by 1M)</h3><h3 class="pb o5">8B. Sector Index Board (breadth, same order as 7b)</h3><p class="note pa o2">Ranked by 1-month return, with 1D/1W/1M/3M side by side so one day can be read against the trend. Capital Goods and Hospitals closes from NSE bhavcopy.</p><p class="note pb o6">The %&gt;20DMA columns track the change in the <i>share of stocks above their 20-day average</i> over three and five sessions — a technical-health signal that can lead or lag price — distinct from the same-day advance/decline count. 3D back = 21-Dec; 5D back = 17-Dec.</p><div class="pa o3"><div class="tblwrap"><table class=""><tr><th>Rank</th><th>Sector</th><th>Close</th><th>1D%</th><th>1W%</th><th>1M%</th><th>3M%</th></tr>
+<tr><td>1</td><td>Pharma</td><td>31,476.70</td><td class=""><span class="neg">−0.55%</span></td><td class="rank-top1"><span class="pos">+0.79%</span></td><td class="rank-top1"><span class="pos">+8.68%</span></td><td class="rank-top1"><span class="pos">+16.97%</span></td></tr>
+<tr><td>2</td><td>Healthcare</td><td>19,085.25</td><td class=""><span class="neg">−0.64%</span></td><td class="rank-top2"><span class="pos">+0.32%</span></td><td class="rank-top2"><span class="pos">+7.20%</span></td><td class=""><span class="pos">+14.15%</span></td></tr>
+<tr><td>3</td><td>Hospitals</td><td>4,667.85</td><td class=""><span class="neg">−0.47%</span></td><td class=""><span class="neg">−0.54%</span></td><td class=""><span class="pos">+3.52%</span></td><td class=""><span class="pos">+3.47%</span></td></tr>
+<tr><td>4</td><td>Capital Goods</td><td>15,599.01</td><td class=""><span class="neg">−1.19%</span></td><td class=""><span class="neg">−2.30%</span></td><td class=""><span class="pos">+1.47%</span></td><td class="rank-bot2"><span class="neg">−7.82%</span></td></tr>
+<tr><td>5</td><td>Pvt Bank</td><td>31,260.45</td><td class="rank-top2"><span class="neg">−0.09%</span></td><td class=""><span class="neg">−1.54%</span></td><td class=""><span class="neg">−0.25%</span></td><td class="rank-top2"><span class="pos">+14.57%</span></td></tr>
+<tr><td>6</td><td>Bank</td><td>62,977.10</td><td class="rank-top1"><span class="neg">−0.02%</span></td><td class=""><span class="neg">−0.95%</span></td><td class=""><span class="neg">−1.14%</span></td><td class=""><span class="pos">+12.03%</span></td></tr>
+<tr><td>7</td><td>Metal</td><td>11,410.95</td><td class=""><span class="neg">−0.20%</span></td><td class=""><span class="neg">−1.55%</span></td><td class=""><span class="neg">−1.45%</span></td><td class="rank-bot1"><span class="neg">−12.16%</span></td></tr>
+<tr><td>8</td><td>Fin Service</td><td>28,273.35</td><td class=""><span class="neg">−0.37%</span></td><td class=""><span class="neg">−0.98%</span></td><td class=""><span class="neg">−1.71%</span></td><td class=""><span class="pos">+11.23%</span></td></tr>
+<tr><td>9</td><td>IT</td><td>31,582.50</td><td class="rank-bot1"><span class="neg">−2.38%</span></td><td class=""><span class="neg">−2.09%</span></td><td class=""><span class="neg">−1.94%</span></td><td class=""><span class="pos">+10.50%</span></td></tr>
+<tr><td>10</td><td>Realty</td><td>915.75</td><td class=""><span class="neg">−1.94%</span></td><td class="rank-bot1"><span class="neg">−3.30%</span></td><td class=""><span class="neg">−2.79%</span></td><td class=""><span class="pos">+6.30%</span></td></tr>
+<tr><td>11</td><td>Auto</td><td>27,921.15</td><td class=""><span class="neg">−1.63%</span></td><td class=""><span class="neg">−1.81%</span></td><td class=""><span class="neg">−3.12%</span></td><td class=""><span class="pos">+3.08%</span></td></tr>
+<tr><td>12</td><td>Consumer Durables</td><td>37,282.80</td><td class=""><span class="neg">−1.17%</span></td><td class=""><span class="neg">−1.91%</span></td><td class=""><span class="neg">−3.57%</span></td><td class=""><span class="neg">−1.79%</span></td></tr>
+<tr><td>13</td><td>PSU Bank</td><td>9,227.85</td><td class=""><span class="neg">−0.22%</span></td><td class=""><span class="neg">−0.61%</span></td><td class=""><span class="neg">−3.83%</span></td><td class=""><span class="pos">+11.56%</span></td></tr>
+<tr><td>14</td><td>Oil &amp; Gas</td><td>10,952.85</td><td class=""><span class="neg">−0.37%</span></td><td class=""><span class="pos">+0.13%</span></td><td class=""><span class="neg">−4.08%</span></td><td class=""><span class="neg">−0.06%</span></td></tr>
+<tr><td>15</td><td>Media</td><td>1,588.50</td><td class=""><span class="neg">−0.46%</span></td><td class="rank-bot2"><span class="neg">−2.93%</span></td><td class="rank-bot2"><span class="neg">−4.97%</span></td><td class=""><span class="pos">+0.88%</span></td></tr>
+<tr><td>16</td><td>FMCG</td><td>47,574.65</td><td class="rank-bot2"><span class="neg">−2.09%</span></td><td class=""><span class="neg">−2.68%</span></td><td class="rank-bot1"><span class="neg">−5.12%</span></td><td class=""><span class="pos">+4.20%</span></td></tr>
+</table></div></div><div class="pb o7"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>Adv:Dec</th><th>Adv:Dec<br>(3D back)</th><th>%&gt;20DMA</th><th>%&gt;20DMA<br>(3D back)</th><th>%&gt;20DMA<br>(5D back)</th></tr>
+<tr><td>Pharma</td><td class="neg">6:14</td><td class="neg">3:17</td><td class="rank-top2">65%</td><td class="rank-top2">80%</td><td class="rank-top2">85%</td></tr>
+<tr><td>Healthcare</td><td class="neg">5:15</td><td class="neg">2:18</td><td class="rank-top1">80%</td><td class="rank-top1">85%</td><td class="rank-top1">90%</td></tr>
+<tr><td>Hospitals</td><td class="neg">6:7</td><td class="neg">5:8</td><td class="">54%</td><td class="">62%</td><td class="">62%</td></tr>
+<tr><td>Capital Goods</td><td class="neg">10:40</td><td class="pos">26:24</td><td class="">24%</td><td class="">46%</td><td class="">48%</td></tr>
+<tr><td>Pvt Bank</td><td class="neg">4:6</td><td class="neg">1:9</td><td class="">30%</td><td class="">50%</td><td class="">60%</td></tr>
+<tr><td>Bank</td><td class="neg">3:11</td><td class="neg">1:13</td><td class="">21%</td><td class="">36%</td><td class="">43%</td></tr>
+<tr><td>Metal</td><td class="neg">4:11</td><td class="neg">2:13</td><td class="">13%</td><td class="">33%</td><td class="rank-bot1">7%</td></tr>
+<tr><td>Fin Service</td><td class="neg">6:14</td><td class="neg">2:18</td><td class="">10%</td><td class="">20%</td><td class="">30%</td></tr>
+<tr><td>IT</td><td class="neg">0:10</td><td class="pos">6:4</td><td class="rank-bot1">0%</td><td class="">30%</td><td class="">10%</td></tr>
+<tr><td>Realty</td><td class="neg">0:10</td><td class="neg">3:7</td><td class="">10%</td><td class="">30%</td><td class="">50%</td></tr>
+<tr><td>Auto</td><td class="neg">2:13</td><td class="neg">4:11</td><td class="">27%</td><td class="">33%</td><td class="">47%</td></tr>
+<tr><td>Consumer Durables</td><td class="neg">3:10</td><td class="neg">3:10</td><td class="">23%</td><td class="rank-bot2">15%</td><td class="">31%</td></tr>
+<tr><td>PSU Bank</td><td class="neg">4:8</td><td class="neg">0:12</td><td class="">8%</td><td class="rank-bot1">8%</td><td class="rank-bot2">8%</td></tr>
+<tr><td>Oil &amp; Gas</td><td class="neg">5:10</td><td class="neg">3:12</td><td class="">40%</td><td class="">33%</td><td class="">40%</td></tr>
+<tr><td>Media</td><td class="amb">5:5</td><td class="neg">1:9</td><td class="">20%</td><td class="">20%</td><td class="">20%</td></tr>
+<tr><td>FMCG</td><td class="neg">1:14</td><td class="neg">1:14</td><td class="rank-bot2">7%</td><td class="">27%</td><td class="">40%</td></tr>
+</table></div></div><div class="pcard pa o4"><ul>
+<li><b>Healthcare still owns the month:</b> Pharma +8.68%, Healthcare +7.20%, Hospitals +3.52%. [Certain]</li>
+<li><b>FMCG is now the 1M laggard</b> (−5.12%), past Media (−4.97%). Metal is still the 3M laggard (−12.16%). [Certain]</li>
+<li><b>IT gave back its month:</b> −2.38% today, −1.94% over 1M, though still +10.50% over 3M. [Certain]</li>
+<li><b>Banks fell least:</b> Bank −0.02%, Pvt Bank −0.09%. [Certain]</li>
+</ul></div><div class="pcard pb o8"><ul>
+<li><b>Two sectors had no risers:</b> IT 0 : 10 and Realty 0 : 10. FMCG 1 : 14, Capital Goods 10 : 40.</li>
+<li><b>IT and FMCG are washed out:</b> 0% and 7% above the 20-day average. IT was 30% three sessions ago.</li>
+<li><b>Healthcare is the only strong board:</b> 80% above the 20-day, even on 5 : 15.</li>
+<li><b>Price and breadth disagree on banks:</b> the index barely moved, but Bank breadth was 3 : 11 and only 21% of its stocks are above the 20-day average.</li>
+</ul></div></div>
+<h3>7c. Today's Session Shape</h3>
+<div class="tblwrap"><table class=""><tr><th>Index</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Range</th><th>Close in range</th></tr>
+<tr><td>Nifty 50</td><td>25,490.45</td><td>25,496.25</td><td>25,253.00</td><td>25,280.40</td><td>243.25</td><td><span class="neg">11%</span></td></tr>
+<tr><td>Bank Nifty</td><td>62,907.85</td><td>63,235.45</td><td>62,666.00</td><td>62,977.10</td><td>569.45</td><td><span class="amb">55%</span></td></tr>
+</table></div>
+<ul>
+<li><b>A one-way day.</b> The Nifty opened 35.55 points lower at 25,490.45 and the high (25,496.25) came in the first minutes. It fell to 25,285 by 11:15, recovered to 25,364, and broke lower after 13:15. The low (25,253.00) came in the last hour. [Certain] (Kite 30-minute bars)</li>
+<li><b>The closing auction added 16.75 points</b> (last bar 25,263.65, official close 25,280.40). On 23-Dec it added 66. [Certain] — arithmetic</li>
+<li><b>Bank Nifty closed mid-range</b> (55%) and almost flat. It was the only major index not near its low. [Certain]</li>
+<li><b>Futures:</b> the December future last traded at 25,277, 3 points below spot. Open interest fell to 1.04 crore from 1.23 crore (provisional), consistent with the roll before the 29-Dec expiry. [Certain] on the readings; [Likely] on the roll</li>
+</ul>
+  </div>
+</section>
+<section id="s8">
+  <div class="hdr"><span><span class="grp">C · The Structure</span>§8 · Breadth &amp; Participation</span></div>
+  <div class="body">
+<p class="note">8A (broad indices) and 8B (sectors) sit beside 7a and 7b in §7.</p>
+<h3>8c. SMA Participation Ladder</h3>
+<div class="pair"><h4 class="pa o1">8c-1. SMA ladder · Broader Index Board</h4><h4 class="pb o5">8c-2. SMA ladder · Sector Index Board</h4><p class="note pa o2">Share of each index’s stocks above its 20-, 50-, 100- and 200-day averages, rounded to whole numbers. Same order as 7a; shading ranks within this board.</p><p class="note pb o6">Same order as 7b (1M ranking); shading ranks within this board.</p><div class="pa o3"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>%&gt;20D</th><th>%&gt;50D</th><th>%&gt;100D</th><th>%&gt;200D</th></tr>
+<tr><td>Nifty 50</td><td class="">24</td><td class="rank-top1">56</td><td class="rank-top1">58</td><td class="rank-top1">62</td></tr>
+<tr><td>Nifty 100</td><td class="rank-bot2">20</td><td class="rank-top2">48</td><td class="rank-top2">47</td><td class="rank-top2">54</td></tr>
+<tr><td>Nifty 200</td><td class="">23</td><td class="">44</td><td class="">41</td><td class="">46</td></tr>
+<tr><td>Nifty 500</td><td class="">25</td><td class="rank-bot2">40</td><td class="">36</td><td class="">40</td></tr>
+<tr><td>Nifty Next 50</td><td class="rank-bot1">16</td><td class="rank-bot2">40</td><td class="">36</td><td class="">46</td></tr>
+<tr><td>Nifty Midcap 100</td><td class="rank-top2">26</td><td class="rank-bot2">40</td><td class="rank-bot2">35</td><td class="rank-bot2">38</td></tr>
+<tr><td>Nifty Midcap 150</td><td class="">24</td><td class="rank-bot1">37</td><td class="rank-bot1">33</td><td class="rank-bot1">37</td></tr>
+<tr><td>Nifty Smallcap 100</td><td class="rank-top1">34</td><td class="">46</td><td class="">36</td><td class="">40</td></tr>
+</table></div></div><div class="pb o7"><div class="tblwrap fit"><table class="wrap compact"><tr><th>Index</th><th>%&gt;20D</th><th>%&gt;50D</th><th>%&gt;100D</th><th>%&gt;200D</th></tr>
+<tr><td>Pharma</td><td class="rank-top2">65</td><td class="">85</td><td class="rank-top2">90</td><td class="rank-top1">90</td></tr>
+<tr><td>Healthcare</td><td class="rank-top1">80</td><td class="rank-top2">90</td><td class="rank-top1">95</td><td class="rank-top1">90</td></tr>
+<tr><td>Hospitals</td><td class="">54</td><td class="rank-top1">92</td><td class="">69</td><td class="">77</td></tr>
+<tr><td>Capital Goods</td><td class="">24</td><td class="">32</td><td class="">22</td><td class="">26</td></tr>
+<tr><td>Pvt Bank</td><td class="">30</td><td class="">70</td><td class="">60</td><td class="rank-top2">80</td></tr>
+<tr><td>Bank</td><td class="">21</td><td class="">64</td><td class="">64</td><td class="">79</td></tr>
+<tr><td>Metal</td><td class="">13</td><td class="rank-bot2">13</td><td class="rank-bot1">7</td><td class="rank-bot1">13</td></tr>
+<tr><td>Fin Service</td><td class="">10</td><td class="">60</td><td class="">50</td><td class="">50</td></tr>
+<tr><td>IT</td><td class="rank-bot1">0</td><td class="rank-bot1">10</td><td class="">40</td><td class="">40</td></tr>
+<tr><td>Realty</td><td class="">10</td><td class="">60</td><td class="">50</td><td class="">50</td></tr>
+<tr><td>Auto</td><td class="">27</td><td class="">53</td><td class="">47</td><td class="">60</td></tr>
+<tr><td>Consumer Durables</td><td class="">23</td><td class="">23</td><td class="rank-bot2">15</td><td class="rank-bot2">23</td></tr>
+<tr><td>PSU Bank</td><td class="">8</td><td class="">33</td><td class="">58</td><td class="">58</td></tr>
+<tr><td>Oil &amp; Gas</td><td class="">40</td><td class="">47</td><td class="">47</td><td class="">53</td></tr>
+<tr><td>Media</td><td class="">20</td><td class="">20</td><td class="">30</td><td class="">40</td></tr>
+<tr><td>FMCG</td><td class="rank-bot2">7</td><td class="">33</td><td class="">33</td><td class="">33</td></tr>
+</table></div></div><div class="pcard pa o4"><ul>
+<li><b>Nifty 50 is still the strongest structure:</b> 24 / 56 / 58 / 62.</li>
+<li><b>Nifty 500: 25 / 40 / 36 / 40.</b> Six in ten stocks are below their 200-day average.</li>
+<li><b>Next 50 has the weakest short-term reading</b> (16 above the 20-day); Midcap 150 the weakest longer trend (33 above the 100-day, 37 above the 200-day).</li>
+<li><b>No broad index has more than 34% of its stocks above the 20-day.</b></li>
+</ul></div><div class="pcard pb o8"><ul>
+<li><b>Strongest:</b> Healthcare (80 / 90 / 95 / 90) and Pharma (65 / 85 / 90 / 90).</li>
+<li><b>Weakest:</b> Metal (13 / 13 / 7 / 13) and Consumer Durables (23 / 23 / 15 / 23), weak on every horizon.</li>
+<li><b>IT 0 / 10 / 40 / 40:</b> the short-term trend is broken in every stock, the long-term trend in six of ten.</li>
+<li><b>Bank 21 / 64 / 64 / 79 and Pvt Bank 30 / 70 / 60 / 80:</b> short term broken, long term intact. PSU Bank: 1 of 12 above the 20-day.</li>
+</ul></div></div>
+  </div>
+</section>
+<section id="s9">
+  <div class="hdr"><span><span class="grp">C · The Structure</span>§9 · Sector Rotation</span></div>
+  <div class="body">
+<p class="note">Price momentum against breadth momentum for the 16 sectors. Across: the sector’s 5-session return minus the Nifty 500’s (−1.52%). Up: the 5-session change in the share of its stocks above the 20-day average, minus the Nifty 500’s change (−13.6 points). Dot colour: 1M price position vs Nifty 500 (Leading = ahead on 1M and 5 sessions; Weakening = ahead on 1M, behind on 5 sessions; Lagging = behind on 1M; Improving = behind on 1M, ahead on 5 sessions).</p>
+<div class="ov9"><svg viewBox="0 0 680 492" width="100%" role="img" aria-label="Sectors placed by 5-session return minus Nifty 500 and 5-session change in share of stocks above the 20-day average minus Nifty 500, 24 Dec 2026"><style>.q{font:600 11px Inter,system-ui,sans-serif;fill:#0f172a}.t9{font:10.5px Inter,system-ui,sans-serif;fill:#334155}.a9{font:10.5px Inter,system-ui,sans-serif;fill:#64748b}</style><rect x="70" y="48" width="580" height="360" fill="#f8fafc" stroke="#e2e8f0"/><line x1="70" x2="650" y1="228.0" y2="228.0" stroke="#94a3b8"/><line x1="360.0" x2="360.0" y1="48" y2="408" stroke="#94a3b8"/><rect x="311.7" y="198.0" width="96.7" height="60.0" fill="none" stroke="#64748b" stroke-dasharray="3 3"/><text class="a9" x="414.3" y="211.0">no clear signal</text><text class="q" x="70" y="40">↖ Breadth up, price not yet</text><text class="q" x="650" y="40" text-anchor="end">Price and breadth both up ↗</text><text class="q" x="70" y="440">↙ Both down</text><text class="q" x="650" y="440" text-anchor="end">Price up, breadth down ↘</text><text class="a9" x="70.0" y="422" text-anchor="middle">−3</text><text class="a9" x="166.7" y="422" text-anchor="middle">−2</text><text class="a9" x="263.3" y="422" text-anchor="middle">−1</text><text class="a9" x="360.0" y="422" text-anchor="middle">0</text><text class="a9" x="456.7" y="422" text-anchor="middle">+1</text><text class="a9" x="553.3" y="422" text-anchor="middle">+2</text><text class="a9" x="650.0" y="422" text-anchor="middle">+3</text><text class="a9" x="64" y="411.5" text-anchor="end">−30</text><text class="a9" x="64" y="321.5" text-anchor="end">−15</text><text class="a9" x="64" y="231.5" text-anchor="end">0</text><text class="a9" x="64" y="141.5" text-anchor="end">+15</text><text class="a9" x="64" y="51.5" text-anchor="end">+30</text><text class="a9" x="360.0" y="456" text-anchor="middle">5-session return minus Nifty 500 (pp) →</text><text class="a9" x="18" y="228.0" text-anchor="middle" transform="rotate(-90 18 228.0)">Session change in %&gt;20DMA vs Nifty 500 (pts) →</text><circle cx="357.1" cy="106.2" r="6.5" fill="#d97706" stroke="#fff" stroke-width="1.5"><title>Metal: price −0.03 pp, breadth +20.3 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Weakening</title></circle><text class="t9" x="366.1" y="110.2" text-anchor="start">Metal</text><circle cx="519.5" cy="146.4" r="6.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"><title>Oil & Gas: price +1.65 pp, breadth +13.6 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Improving</title></circle><text class="t9" x="528.5" y="150.4" text-anchor="start">Oil & Gas</text><circle cx="448.0" cy="146.4" r="6.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"><title>PSU Bank: price +0.91 pp, breadth +13.6 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Improving</title></circle><text class="t9" x="457.0" y="150.4" text-anchor="start">PSU Bank</text><circle cx="223.7" cy="146.4" r="6.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>Media: price −1.41 pp, breadth +13.6 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Lagging</title></circle><text class="t9" x="232.7" y="150.4" text-anchor="start">Media</text><circle cx="454.7" cy="192.6" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"><title>Hospitals: price +0.98 pp, breadth +5.9 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Leading</title></circle><text class="t9" x="463.7" y="196.6" text-anchor="start">Hospitals</text><circle cx="322.3" cy="192.6" r="6.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>Consumer Durables: price −0.39 pp, breadth +5.9 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Lagging</title></circle><text class="t9" x="314.3" y="183.6" text-anchor="end">Consumer Durables</text><circle cx="537.9" cy="206.4" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"><title>Healthcare: price +1.84 pp, breadth +3.6 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Leading</title></circle><text class="t9" x="546.9" y="210.4" text-anchor="start">Healthcare</text><circle cx="304.9" cy="206.4" r="6.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>IT: price −0.57 pp, breadth +3.6 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Lagging</title></circle><text class="t9" x="295.9" y="210.4" text-anchor="end">IT</text><circle cx="583.3" cy="266.4" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"><title>Pharma: price +2.31 pp, breadth −6.4 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Leading</title></circle><text class="t9" x="592.3" y="270.4" text-anchor="start">Pharma</text><circle cx="412.2" cy="266.4" r="6.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"><title>Fin Service: price +0.54 pp, breadth −6.4 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Improving</title></circle><text class="t9" x="420.2" y="257.4" text-anchor="start">Fin Service</text><circle cx="332.0" cy="266.4" r="6.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>Auto: price −0.29 pp, breadth −6.4 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Lagging</title></circle><text class="t9" x="341.0" y="270.4" text-anchor="start">Auto</text><circle cx="415.1" cy="274.8" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"><title>Bank: price +0.57 pp, breadth −7.8 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Leading</title></circle><text class="t9" x="424.1" y="278.8" text-anchor="start">Bank</text><circle cx="284.6" cy="290.4" r="6.5" fill="#d97706" stroke="#fff" stroke-width="1.5"><title>Capital Goods: price −0.78 pp, breadth −10.4 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Weakening</title></circle><text class="t9" x="293.6" y="294.4" text-anchor="start">Capital Goods</text><circle cx="359.0" cy="326.4" r="6.5" fill="#d97706" stroke="#fff" stroke-width="1.5"><title>Pvt Bank: price −0.01 pp, breadth −16.4 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Weakening</title></circle><text class="t9" x="368.0" y="330.4" text-anchor="start">Pvt Bank</text><circle cx="247.9" cy="346.2" r="6.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>FMCG: price −1.16 pp, breadth −19.7 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Lagging</title></circle><text class="t9" x="256.9" y="350.2" text-anchor="start">FMCG</text><circle cx="187.9" cy="386.4" r="6.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>Realty: price −1.78 pp, breadth −26.4 pts vs Nifty 500 (5 sessions to 24-Dec); 1M price Lagging</title></circle><text class="t9" x="196.9" y="390.4" text-anchor="start">Realty</text><circle cx="76" cy="478" r="5" fill="#16a34a"/><text class="a9" x="85" y="482">Leading (1M)</text><circle cx="196" cy="478" r="5" fill="#d97706"/><text class="a9" x="205" y="482">Weakening (1M)</text><circle cx="316" cy="478" r="5" fill="#2563eb"/><text class="a9" x="325" y="482">Improving (1M)</text><circle cx="436" cy="478" r="5" fill="#dc2626"/><text class="a9" x="445" y="482">Lagging (1M)</text></svg></div>
+<div class="pcard"><ul>
+<li><b>Price and breadth both up (4):</b> Healthcare (+1.84 pp, +4 pts), Oil &amp; Gas (+1.65 pp, +14 pts), Hospitals (+0.98 pp, +6 pts), PSU Bank (+0.91 pp, +14 pts). Oil &amp; Gas and PSU Bank lead on breadth, from a low base: PSU Bank still has 1 of 12 stocks above the average. [Certain]</li>
+<li><b>Breadth up, price not yet (4):</b> Metal (−0.03 pp, +20 pts), Consumer Durables (−0.39 pp, +6 pts), IT (−0.57 pp, +4 pts), Media (−1.41 pp, +14 pts). Read IT with care: it "gains" because its share fell from 10% to 0% while the Nifty 500's fell 14 points. It had nothing left to lose. [Certain]</li>
+<li><b>Price up, breadth down (3):</b> Pharma (+2.31 pp, −6 pts), Bank (+0.57 pp, −8 pts), Fin Service (+0.54 pp, −6 pts). Pharma is new here: price still ahead, but its breadth lagged the Nifty 500's by 6 points. [Certain]</li>
+<li><b>Both down (5):</b> Pvt Bank (−0.01 pp, −16 pts), Auto (−0.29 pp, −6 pts), Capital Goods (−0.78 pp, −10 pts), FMCG (−1.16 pp, −20 pts), Realty (−1.78 pp, −26 pts). FMCG and Realty are the clearest cases. [Certain]</li>
+<li><b>No clear signal (0).</b></li>
+<li><b>What the tails add:</b> PSU Bank and IT both came from deep in the bottom-left (−4.82 pp, −69 pts and −6.14 pp, −64 pts for the window to 17-Dec) and have closed most of the gap. Capital Goods and FMCG went the other way: Capital Goods from +2.29 pp, +19 pts (window to 21-Dec) to −0.78 pp, −10 pts. [Certain] on the positions</li>
+</ul></div>
+<p class="note">Neutral box ±0.5 pp and ±5 points — a first-cut threshold, not yet calibrated. Overview axes ±3 pp and ±30 points.</p>
+<h3>Tails · 5-session windows ending 17-Dec, 21-Dec and today</h3>
+<p class="note">Same axes in every panel (−7 to +5 pp across, −70 to +40 points up), changed from the 23-Dec edition to fit IT and PSU Bank. Hollow points: windows ending 17-Dec and 21-Dec; filled: today. Panel title colour gives today's quadrant.</p>
+<div class="sm9"><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Healthcare tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Healthcare</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#16a34a">Both up</text><polyline points="136.8,55.2 130.6,57.6 114.1,57.8" fill="none" stroke="#16a34a" stroke-width="1.5"/><circle cx="136.8" cy="55.2" r="2.6" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>Healthcare · 5 sessions to 17-Dec: price +3.73 pp, breadth +6.4 pts vs Nifty 500</title></circle><circle cx="130.6" cy="57.6" r="3.3" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>Healthcare · 5 sessions to 21-Dec: price +3.22 pp, breadth +3.8 pts vs Nifty 500</title></circle><circle cx="114.1" cy="57.8" r="5" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"><title>Healthcare · 5 sessions to 24-Dec: price +1.84 pp, breadth +3.6 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today +1.84 pp · +4 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Oil & Gas tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Oil &amp; Gas</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#16a34a">Both up</text><polyline points="68.0,61.4 79.3,71.5 111.8,48.5" fill="none" stroke="#16a34a" stroke-width="1.5"/><circle cx="68.0" cy="61.4" r="2.6" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>Oil &amp; Gas · 5 sessions to 17-Dec: price −2.00 pp, breadth −0.3 pts vs Nifty 500</title></circle><circle cx="79.3" cy="71.5" r="3.3" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>Oil &amp; Gas · 5 sessions to 21-Dec: price −1.06 pp, breadth −11.2 pts vs Nifty 500</title></circle><circle cx="111.8" cy="48.5" r="5" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"><title>Oil &amp; Gas · 5 sessions to 24-Dec: price +1.65 pp, breadth +13.6 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today +1.65 pp · +14 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Hospitals tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Hospitals</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#16a34a">Both up</text><polyline points="136.8,55.2 122.0,52.9 103.8,55.6" fill="none" stroke="#16a34a" stroke-width="1.5"/><circle cx="136.8" cy="55.2" r="2.6" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>Hospitals · 5 sessions to 17-Dec: price +3.73 pp, breadth +6.4 pts vs Nifty 500</title></circle><circle cx="122.0" cy="52.9" r="3.3" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>Hospitals · 5 sessions to 21-Dec: price +2.50 pp, breadth +8.8 pts vs Nifty 500</title></circle><circle cx="103.8" cy="55.6" r="5" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"><title>Hospitals · 5 sessions to 24-Dec: price +0.98 pp, breadth +5.9 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today +0.98 pp · +6 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="PSU Bank tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">PSU Bank</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#16a34a">Both up</text><polyline points="34.2,124.7 53.4,76.1 102.9,48.5" fill="none" stroke="#16a34a" stroke-width="1.5"/><circle cx="34.2" cy="124.7" r="2.6" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>PSU Bank · 5 sessions to 17-Dec: price −4.82 pp, breadth −68.6 pts vs Nifty 500</title></circle><circle cx="53.4" cy="76.1" r="3.3" fill="#fff" stroke="#16a34a" stroke-width="1.5"><title>PSU Bank · 5 sessions to 21-Dec: price −3.22 pp, breadth −16.2 pts vs Nifty 500</title></circle><circle cx="102.9" cy="48.5" r="5" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"><title>PSU Bank · 5 sessions to 24-Dec: price +0.91 pp, breadth +13.6 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today +0.91 pp · +14 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Metal tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Metal</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#2563eb">Breadth ahead</text><polyline points="80.4,61.4 84.0,28.2 91.6,42.3" fill="none" stroke="#2563eb" stroke-width="1.5"/><circle cx="80.4" cy="61.4" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>Metal · 5 sessions to 17-Dec: price −0.97 pp, breadth −0.3 pts vs Nifty 500</title></circle><circle cx="84.0" cy="28.2" r="3.3" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>Metal · 5 sessions to 21-Dec: price −0.67 pp, breadth +35.5 pts vs Nifty 500</title></circle><circle cx="91.6" cy="42.3" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"><title>Metal · 5 sessions to 24-Dec: price −0.03 pp, breadth +20.3 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −0.03 pp · +20 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Consumer Durables tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Cons. Durables</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#2563eb">Breadth ahead</text><polyline points="88.6,69.4 93.2,95.8 87.3,55.6" fill="none" stroke="#2563eb" stroke-width="1.5"/><circle cx="88.6" cy="69.4" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>Consumer Durables · 5 sessions to 17-Dec: price −0.28 pp, breadth −9.0 pts vs Nifty 500</title></circle><circle cx="93.2" cy="95.8" r="3.3" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>Consumer Durables · 5 sessions to 21-Dec: price +0.10 pp, breadth −37.4 pts vs Nifty 500</title></circle><circle cx="87.3" cy="55.6" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"><title>Consumer Durables · 5 sessions to 24-Dec: price −0.39 pp, breadth +5.9 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −0.39 pp · +6 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="IT tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">IT</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#2563eb">Breadth ahead</text><polyline points="18.3,120.1 64.9,90.0 85.2,57.8" fill="none" stroke="#2563eb" stroke-width="1.5"/><circle cx="18.3" cy="120.1" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>IT · 5 sessions to 17-Dec: price −6.14 pp, breadth −63.6 pts vs Nifty 500</title></circle><circle cx="64.9" cy="90.0" r="3.3" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>IT · 5 sessions to 21-Dec: price −2.26 pp, breadth −31.2 pts vs Nifty 500</title></circle><circle cx="85.2" cy="57.8" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"><title>IT · 5 sessions to 24-Dec: price −0.57 pp, breadth +3.6 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −0.57 pp · +4 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Media tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Media</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#2563eb">Breadth ahead</text><polyline points="88.6,45.9 84.6,43.7 75.1,48.5" fill="none" stroke="#2563eb" stroke-width="1.5"/><circle cx="88.6" cy="45.9" r="2.6" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>Media · 5 sessions to 17-Dec: price −0.28 pp, breadth +16.4 pts vs Nifty 500</title></circle><circle cx="84.6" cy="43.7" r="3.3" fill="#fff" stroke="#2563eb" stroke-width="1.5"><title>Media · 5 sessions to 21-Dec: price −0.62 pp, breadth +18.8 pts vs Nifty 500</title></circle><circle cx="75.1" cy="48.5" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"><title>Media · 5 sessions to 24-Dec: price −1.41 pp, breadth +13.6 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −1.41 pp · +14 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Pharma tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Pharma</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#d97706">Price only</text><polyline points="134.7,50.5 130.9,57.6 119.7,67.0" fill="none" stroke="#d97706" stroke-width="1.5"/><circle cx="134.7" cy="50.5" r="2.6" fill="#fff" stroke="#d97706" stroke-width="1.5"><title>Pharma · 5 sessions to 17-Dec: price +3.56 pp, breadth +11.4 pts vs Nifty 500</title></circle><circle cx="130.9" cy="57.6" r="3.3" fill="#fff" stroke="#d97706" stroke-width="1.5"><title>Pharma · 5 sessions to 21-Dec: price +3.24 pp, breadth +3.8 pts vs Nifty 500</title></circle><circle cx="119.7" cy="67.0" r="5" fill="#d97706" stroke="#d97706" stroke-width="1.5"><title>Pharma · 5 sessions to 24-Dec: price +2.31 pp, breadth −6.4 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today +2.31 pp · −6 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Bank tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Bank</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#d97706">Price only</text><polyline points="90.7,88.3 79.5,66.2 98.8,68.3" fill="none" stroke="#d97706" stroke-width="1.5"/><circle cx="90.7" cy="88.3" r="2.6" fill="#fff" stroke="#d97706" stroke-width="1.5"><title>Bank · 5 sessions to 17-Dec: price −0.11 pp, breadth −29.3 pts vs Nifty 500</title></circle><circle cx="79.5" cy="66.2" r="3.3" fill="#fff" stroke="#d97706" stroke-width="1.5"><title>Bank · 5 sessions to 21-Dec: price −1.04 pp, breadth −5.5 pts vs Nifty 500</title></circle><circle cx="98.8" cy="68.3" r="5" fill="#d97706" stroke="#d97706" stroke-width="1.5"><title>Bank · 5 sessions to 24-Dec: price +0.57 pp, breadth −7.8 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today +0.57 pp · −8 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Fin Service tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Fin Service</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#d97706">Price only</text><polyline points="97.3,55.2 84.9,76.1 98.5,67.0" fill="none" stroke="#d97706" stroke-width="1.5"/><circle cx="97.3" cy="55.2" r="2.6" fill="#fff" stroke="#d97706" stroke-width="1.5"><title>Fin Service · 5 sessions to 17-Dec: price +0.44 pp, breadth +6.4 pts vs Nifty 500</title></circle><circle cx="84.9" cy="76.1" r="3.3" fill="#fff" stroke="#d97706" stroke-width="1.5"><title>Fin Service · 5 sessions to 21-Dec: price −0.59 pp, breadth −16.2 pts vs Nifty 500</title></circle><circle cx="98.5" cy="67.0" r="5" fill="#d97706" stroke="#d97706" stroke-width="1.5"><title>Fin Service · 5 sessions to 24-Dec: price +0.54 pp, breadth −6.4 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today +0.54 pp · −6 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Pvt Bank tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Pvt Bank</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#dc2626">Both down</text><polyline points="107.0,64.4 81.9,71.5 91.9,76.3" fill="none" stroke="#dc2626" stroke-width="1.5"/><circle cx="107.0" cy="64.4" r="2.6" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Pvt Bank · 5 sessions to 17-Dec: price +1.25 pp, breadth −3.6 pts vs Nifty 500</title></circle><circle cx="81.9" cy="71.5" r="3.3" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Pvt Bank · 5 sessions to 21-Dec: price −0.84 pp, breadth −11.2 pts vs Nifty 500</title></circle><circle cx="91.9" cy="76.3" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"><title>Pvt Bank · 5 sessions to 24-Dec: price −0.01 pp, breadth −16.4 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −0.01 pp · −16 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Auto tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Auto</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#dc2626">Both down</text><polyline points="104.6,55.2 89.0,90.0 88.5,67.0" fill="none" stroke="#dc2626" stroke-width="1.5"/><circle cx="104.6" cy="55.2" r="2.6" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Auto · 5 sessions to 17-Dec: price +1.05 pp, breadth +6.4 pts vs Nifty 500</title></circle><circle cx="89.0" cy="90.0" r="3.3" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Auto · 5 sessions to 21-Dec: price −0.25 pp, breadth −31.2 pts vs Nifty 500</title></circle><circle cx="88.5" cy="67.0" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"><title>Auto · 5 sessions to 24-Dec: price −0.29 pp, breadth −6.4 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −0.29 pp · −6 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Capital Goods tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Capital Goods</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#dc2626">Both down</text><polyline points="99.4,55.2 119.5,43.7 82.6,70.7" fill="none" stroke="#dc2626" stroke-width="1.5"/><circle cx="99.4" cy="55.2" r="2.6" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Capital Goods · 5 sessions to 17-Dec: price +0.62 pp, breadth +6.4 pts vs Nifty 500</title></circle><circle cx="119.5" cy="43.7" r="3.3" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Capital Goods · 5 sessions to 21-Dec: price +2.29 pp, breadth +18.8 pts vs Nifty 500</title></circle><circle cx="82.6" cy="70.7" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"><title>Capital Goods · 5 sessions to 24-Dec: price −0.78 pp, breadth −10.4 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −0.78 pp · −10 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="FMCG tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">FMCG</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#dc2626">Both down</text><polyline points="92.4,61.4 101.2,52.9 78.1,79.4" fill="none" stroke="#dc2626" stroke-width="1.5"/><circle cx="92.4" cy="61.4" r="2.6" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>FMCG · 5 sessions to 17-Dec: price +0.03 pp, breadth −0.3 pts vs Nifty 500</title></circle><circle cx="101.2" cy="52.9" r="3.3" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>FMCG · 5 sessions to 21-Dec: price +0.77 pp, breadth +8.8 pts vs Nifty 500</title></circle><circle cx="78.1" cy="79.4" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"><title>FMCG · 5 sessions to 24-Dec: price −1.16 pp, breadth −19.7 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −1.16 pp · −20 pts</text></svg></div><div><svg viewBox="0 0 160 146" width="100%" role="img" aria-label="Realty tail"><rect x="0.5" y="0.5" width="159" height="145" rx="6" fill="#fff" stroke="#e2e8f0"/><line x1="8" x2="152" y1="61.1" y2="61.1" stroke="#cbd5e1"/><line x1="92.0" x2="92.0" y1="24" y2="126" stroke="#cbd5e1"/><rect x="86.0" y="56.5" width="12.0" height="9.3" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/><text x="8" y="16" style="font:600 11px Inter,system-ui,sans-serif;fill:#0f172a">Realty</text><text x="152" y="16" text-anchor="end" style="font:600 10.5px Inter,system-ui,sans-serif;fill:#dc2626">Both down</text><polyline points="110.2,45.9 68.1,80.7 70.6,85.6" fill="none" stroke="#dc2626" stroke-width="1.5"/><circle cx="110.2" cy="45.9" r="2.6" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Realty · 5 sessions to 17-Dec: price +1.52 pp, breadth +16.4 pts vs Nifty 500</title></circle><circle cx="68.1" cy="80.7" r="3.3" fill="#fff" stroke="#dc2626" stroke-width="1.5"><title>Realty · 5 sessions to 21-Dec: price −1.99 pp, breadth −21.2 pts vs Nifty 500</title></circle><circle cx="70.6" cy="85.6" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"><title>Realty · 5 sessions to 24-Dec: price −1.78 pp, breadth −26.4 pts vs Nifty 500</title></circle><text x="8" y="141" style="font:10.5px Inter,system-ui,sans-serif;fill:#475569">today −1.78 pp · −26 pts</text></svg></div></div>
+<p class="note">Sources: closes from <code>daily_prices</code> for 24-Dec and the sessions 3, 5, 8 and 10 back (21-Dec, 17-Dec, 14-Dec, 10-Dec); Capital Goods and Hospitals closes from NSE bhavcopy <code>get_index_history</code>. %&gt;20DMA from <code>index_breadth</code>. Sectors with 10–15 stocks move 7–10 breadth points per stock, so their tails swing wider. Auto carries the Bosch split distortion described in Notes.</p>
+  </div>
+</section>
+<section id="s10">
+  <div class="hdr"><span><span class="grp">C · The Structure</span>§10 · Stock Scanners</span></div>
+  <div class="body">
+<h3>Bottom 15 — Top Losers</h3><div class="tblwrap"><table class=""><tr><th>Symbol</th><th>LTP</th><th>1D%</th><th>Vol×63D</th><th>RSI-14</th><th>ADX-14</th><th>Industry</th></tr>
+<tr><td>BOSCHLTD</td><td>2,900.00</td><td><span class="neg">−11.31%</span></td><td>about 8× †</td><td>n/m †</td><td>n/m †</td><td>Automobile and Auto Components</td></tr>
+<tr><td>SJVN</td><td>62.20</td><td><span class="neg">−8.03%</span></td><td>2.14×</td><td>61.5</td><td>23.5</td><td>Power</td></tr>
+<tr><td>OLECTRA</td><td>969.35</td><td><span class="neg">−5.83%</span></td><td>3.05×</td><td>47.1</td><td>15.7</td><td>Automobile and Auto Components</td></tr>
+<tr><td>LODHA</td><td>1,187.00</td><td><span class="neg">−4.89%</span></td><td>0.67×</td><td>44.8</td><td>15.9</td><td>Realty</td></tr>
+<tr><td>COFORGE</td><td>2,180.00</td><td><span class="neg">−4.72%</span></td><td>0.60×</td><td>49</td><td>14.2</td><td>Information Technology</td></tr>
+<tr><td>SAGILITY</td><td>40.68</td><td><span class="neg">−4.66%</span></td><td>1.96×</td><td>30.8</td><td>16.2</td><td>Information Technology</td></tr>
+<tr><td>CARTRADE</td><td>2,338.30</td><td><span class="neg">−4.66%</span></td><td>0.57×</td><td>34.5</td><td>15.6</td><td>Consumer Services</td></tr>
+<tr><td>VOLTAS</td><td>1,125.50</td><td><span class="neg">−4.40%</span></td><td>0.54×</td><td>38.1</td><td>20</td><td>Consumer Durables</td></tr>
+<tr><td>CGCL</td><td>216.10</td><td><span class="neg">−4.28%</span></td><td>4.82×</td><td>42.8</td><td>25.6</td><td>Financial Services</td></tr>
+<tr><td>OLAELEC</td><td>28.56</td><td><span class="neg">−4.16%</span></td><td>0.89×</td><td>37.2</td><td>11.7</td><td>Automobile and Auto Components</td></tr>
+<tr><td>DOMS</td><td>2,237.30</td><td><span class="neg">−4.02%</span></td><td>1.24×</td><td>46.9</td><td>37.9</td><td>Fast Moving Consumer Goods</td></tr>
+<tr><td>ZENTEC</td><td>1,895.80</td><td><span class="neg">−4.01%</span></td><td>0.50×</td><td>52.9</td><td>26.9</td><td>Capital Goods</td></tr>
+<tr><td>UNITDSPR</td><td>1,335.80</td><td><span class="neg">−3.95%</span></td><td>3.71×</td><td>31.8</td><td>19.9</td><td>Fast Moving Consumer Goods</td></tr>
+<tr><td>PAYTM</td><td>1,611.00</td><td><span class="neg">−3.91%</span></td><td>1.75×</td><td>38.7</td><td>22.1</td><td>Financial Services</td></tr>
+<tr><td>MPHASIS</td><td>2,267.00</td><td><span class="neg">−3.84%</span></td><td>0.73×</td><td>37.3</td><td>13.5</td><td>Information Technology</td></tr>
+</table></div><h3>Top 15 Gainers</h3><div class="tblwrap"><table class=""><tr><th>Symbol</th><th>LTP</th><th>1D%</th><th>Vol×63D</th><th>RSI-14</th><th>ADX-14</th><th>Industry</th></tr>
+<tr><td>JUBLINGREA</td><td>662.40</td><td><span class="pos">+14.89%</span></td><td>38.06×</td><td>69.7</td><td>14.9</td><td>Chemicals</td></tr>
+<tr><td>GMDCLTD</td><td>461.85</td><td><span class="pos">+7.46%</span></td><td>23.08×</td><td>57.6</td><td>19</td><td>Metals &amp; Mining</td></tr>
+<tr><td>NETWORK18</td><td>24.40</td><td><span class="pos">+6.69%</span></td><td>6.53×</td><td>51.8</td><td>35.2</td><td>Media Entertainment &amp; Publication</td></tr>
+<tr><td>YESBANK</td><td>19.69</td><td><span class="pos">+6.61%</span></td><td>3.62×</td><td>70.5</td><td>22.5</td><td>Financial Services</td></tr>
+<tr><td>HOMEFIRST</td><td>963.00</td><td><span class="pos">+6.36%</span></td><td>8.17×</td><td>51</td><td>36.4</td><td>Financial Services</td></tr>
+<tr><td>MMTC</td><td>51.33</td><td><span class="pos">+6.25%</span></td><td>27.42×</td><td>50.7</td><td>20.7</td><td>Services</td></tr>
+<tr><td>LICHSGFIN</td><td>572.00</td><td><span class="pos">+5.83%</span></td><td>1.83×</td><td>50.9</td><td>21.6</td><td>Financial Services</td></tr>
+<tr><td>PFOCUS</td><td>255.02</td><td><span class="pos">+5.04%</span></td><td>1.61×</td><td>52.9</td><td>16.6</td><td>Media Entertainment &amp; Publication</td></tr>
+<tr><td>ASTRAMICRO</td><td>1,892.50</td><td><span class="pos">+4.99%</span></td><td>3.93×</td><td>65.4</td><td>21.5</td><td>Capital Goods</td></tr>
+<tr><td>INOXWIND</td><td>52.83</td><td><span class="pos">+3.87%</span></td><td>3.31×</td><td>49.5</td><td>43.2</td><td>Capital Goods</td></tr>
+<tr><td>J&amp;KBANK</td><td>137.68</td><td><span class="pos">+3.83%</span></td><td>1.98×</td><td>45.3</td><td>19.6</td><td>Financial Services</td></tr>
+<tr><td>JAINREC</td><td>291.00</td><td><span class="pos">+3.76%</span></td><td>1.37×</td><td>57.9</td><td>14.6</td><td>Metals &amp; Mining</td></tr>
+<tr><td>BELRISE</td><td>294.64</td><td><span class="pos">+3.47%</span></td><td>2.62×</td><td>83.1</td><td>33.8</td><td>Automobile and Auto Components</td></tr>
+<tr><td>APTUS</td><td>165.10</td><td><span class="pos">+3.39%</span></td><td>1.80×</td><td>38.9</td><td>37.9</td><td>Financial Services</td></tr>
+<tr><td>TRAVELFOOD</td><td>1,092.10</td><td><span class="pos">+3.36%</span></td><td>1.94×</td><td>41.7</td><td>17.2</td><td>Consumer Services</td></tr>
+</table></div><p class="note">† Bosch (3:1 bonus and 1:5 split, 23-Dec ex-date) has indicators built on mixed pre- and post-event prices. Its volume multiple is recomputed on adjusted shares; RSI and ADX are marked n/m (not meaningful).</p><ul>
+<li><b>Losers cluster in IT and in 23-Dec's winners.</b> 3 of 15 are IT (Coforge, Sagility, Mphasis, OFSS). Bosch, SJVN, Olectra and Capri Global all gave back 23-Dec gains. [Certain]</li>
+<li><b>Most losers were quiet:</b> 8 of 15 traded below 1.5× normal volume. The heavy-volume losers were 23-Dec's winners (Capri Global 4.8×, Olectra 3.1×, Bosch) and United Spirits (3.7×). [Certain]</li>
+<li><b>Gainers came on news and heavy volume:</b> Jubilant Ingrevia (38.1×), MMTC (27.4×), GMDC (23.1×), Clean Science (16.5×), Home First (8.2×). 5 of 15 are financials (Yes Bank, Home First, LIC Housing, J&amp;K Bank, Aptus). [Certain]</li>
+<li><b>Catalyst status:</b> four gainers have a retrieved cause (Jubilant Ingrevia, GMDC, Network18, Yes Bank). MMTC, Home First and LIC Housing: none after two query types. See §5a. [Certain]</li>
+</ul>
+  </div>
+</section>
+<section id="s11">
+  <div class="hdr"><span><span class="grp">C · The Structure</span>§11 · Momentum Composite</span></div>
+  <div class="body">
+<p class="note">Table 1 catches single-day price/volume shocks, which may not be a real trend. Table 2 filters for sustained multi-week strength and is the more reliable list.</p>
+<h3>Table 1 — Fresh Entry (Stage 1+2 composite) — all 20</h3>
+<div class="tblwrap"><table class=""><tr><th>Rank</th><th>Symbol</th><th>LTP</th><th>1D%</th><th>5D%</th><th>Vol×63D</th><th>3W Trend</th><th>Score</th></tr>
+<tr><td>1</td><td>JUBLINGREA</td><td>662.40</td><td><span class="pos">+14.89%</span></td><td><span class="pos">+15.59%</span></td><td>38.06×</td><td>✓</td><td>98.2</td></tr>
+<tr><td>2</td><td>GMDCLTD</td><td>461.85</td><td><span class="pos">+7.46%</span></td><td><span class="pos">+6.49%</span></td><td>23.08×</td><td>✓</td><td>87.1</td></tr>
+<tr><td>3</td><td>SJVN</td><td>62.20</td><td><span class="neg">−8.03%</span></td><td><span class="pos">+16.33%</span></td><td>2.14×</td><td>✓</td><td>84</td></tr>
+<tr><td>4</td><td>YESBANK</td><td>19.69</td><td><span class="pos">+6.61%</span></td><td><span class="pos">+11.05%</span></td><td>3.62×</td><td>✓</td><td>79.1</td></tr>
+<tr><td>5</td><td>CGCL</td><td>216.10</td><td><span class="neg">−4.28%</span></td><td><span class="neg">−11.83%</span></td><td>4.82×</td><td>✓</td><td>78.2</td></tr>
+<tr><td>6</td><td>HOMEFIRST</td><td>963.00</td><td><span class="pos">+6.36%</span></td><td><span class="pos">+6.98%</span></td><td>8.17×</td><td>✗</td><td>72.1</td></tr>
+<tr><td>7</td><td>BOSCHLTD</td><td>2,900.00</td><td><span class="neg">−11.31%</span></td><td><span class="pos">+0.09%</span></td><td>about 8× †</td><td>✗</td><td>71.8</td></tr>
+<tr><td>8</td><td>BELRISE</td><td>294.64</td><td><span class="pos">+3.47%</span></td><td><span class="pos">+22.54%</span></td><td>2.62×</td><td>✓</td><td>70.6</td></tr>
+<tr><td>9</td><td>MMTC</td><td>51.33</td><td><span class="pos">+6.25%</span></td><td><span class="pos">+2.78%</span></td><td>27.42×</td><td>✗</td><td>69.9</td></tr>
+<tr><td>10</td><td>JBMA</td><td>480.45</td><td><span class="neg">−2.44%</span></td><td><span class="pos">+12.18%</span></td><td>15.13×</td><td>✓</td><td>69.9</td></tr>
+<tr><td>11</td><td>INOXWIND</td><td>52.83</td><td><span class="pos">+3.87%</span></td><td><span class="pos">+6.96%</span></td><td>3.31×</td><td>✓</td><td>66.8</td></tr>
+<tr><td>12</td><td>ENGINERSIN</td><td>333.65</td><td><span class="pos">+2.76%</span></td><td><span class="pos">+11.64%</span></td><td>3.15×</td><td>✓</td><td>60.9</td></tr>
+<tr><td>13</td><td>ABREL</td><td>1,264.10</td><td><span class="neg">−1.47%</span></td><td><span class="pos">+0.10%</span></td><td>1.33×</td><td>✗</td><td>6.2</td></tr>
+<tr><td>14</td><td>OLECTRA</td><td>969.35</td><td><span class="neg">−5.83%</span></td><td><span class="pos">+1.18%</span></td><td>3.05×</td><td>✗</td><td>59</td></tr>
+<tr><td>15</td><td>UNITDSPR</td><td>1,335.80</td><td><span class="neg">−3.95%</span></td><td><span class="neg">−4.93%</span></td><td>3.71×</td><td>✗</td><td>57.2</td></tr>
+<tr><td>16</td><td>PFOCUS</td><td>255.02</td><td><span class="pos">+5.04%</span></td><td><span class="pos">+5.18%</span></td><td>1.61×</td><td>✓</td><td>56</td></tr>
+<tr><td>17</td><td>CLEAN</td><td>626.00</td><td><span class="pos">+2.99%</span></td><td><span class="neg">−3.04%</span></td><td>16.47×</td><td>✗</td><td>52.6</td></tr>
+<tr><td>18</td><td>SAGILITY</td><td>40.68</td><td><span class="neg">−4.66%</span></td><td><span class="neg">−6.59%</span></td><td>1.96×</td><td>✗</td><td>47.5</td></tr>
+<tr><td>19</td><td>ASTRAL</td><td>1,132.00</td><td><span class="neg">−3.06%</span></td><td><span class="neg">−8.19%</span></td><td>2.36×</td><td>✗</td><td>46.3</td></tr>
+<tr><td>20</td><td>LICHSGFIN</td><td>572.00</td><td><span class="pos">+5.83%</span></td><td><span class="pos">+2.65%</span></td><td>1.83×</td><td>✗</td><td>43.1</td></tr>
+</table></div><h3>Table 2 — Continued Momentum (weekly persistence)</h3>
+<div class="tblwrap"><table class=""><tr><th>Symbol</th><th>LTP</th><th>1D%</th><th>1W%</th><th>Weekly RSI</th><th>ADX-14</th><th>% from SMA20</th><th>% from SMA50</th><th>Sector · §9 quadrant</th></tr>
+<tr><td>GLENMARK</td><td>3,292.80</td><td><span class="neg">−1.10%</span></td><td><span class="pos">+0.05%</span></td><td>81.6</td><td>66.8</td><td><span class="pos">+7.3%</span></td><td><span class="pos">+22.1%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>FORCEMOT</td><td>26,525.00</td><td><span class="neg">−0.73%</span></td><td><span class="pos">+5.30%</span></td><td>78.2</td><td>65.8</td><td><span class="pos">+9.5%</span></td><td><span class="pos">+27.9%</span></td><td>Auto · <b style="color:#dc2626">Both down</b></td></tr>
+<tr><td>SAILIFE</td><td>2,250.60</td><td><span class="pos">+1.47%</span></td><td><span class="pos">+4.34%</span></td><td>80.8</td><td>55</td><td><span class="pos">+11.7%</span></td><td><span class="pos">+26.4%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>CIPLA</td><td>1,536.60</td><td><span class="neg">−1.78%</span></td><td><span class="pos">+1.06%</span></td><td>63</td><td>49</td><td><span class="pos">+2.5%</span></td><td><span class="pos">+7.7%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>SUNPHARMA</td><td>2,130.50</td><td><span class="neg">−1.09%</span></td><td><span class="pos">+2.67%</span></td><td>70.4</td><td>48.4</td><td><span class="pos">+6.5%</span></td><td><span class="pos">+12.7%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>CYIENT</td><td>1,474.20</td><td><span class="neg">−3.21%</span></td><td><span class="pos">+2.01%</span></td><td>78.5</td><td>47.2</td><td><span class="pos">+6.0%</span></td><td><span class="pos">+18.7%</span></td><td>IT · <b style="color:#2563eb">Breadth ahead</b></td></tr>
+<tr><td>ASTERDM</td><td>875.05</td><td><span class="pos">+1.77%</span></td><td><span class="pos">+1.70%</span></td><td>65.4</td><td>46.4</td><td><span class="pos">+8.0%</span></td><td><span class="pos">+17.1%</span></td><td>Hospitals · <b style="color:#16a34a">Both up</b></td></tr>
+<tr><td>BSE</td><td>4,251.00</td><td><span class="neg">−1.42%</span></td><td><span class="pos">+7.54%</span></td><td>65.8</td><td>44.7</td><td><span class="pos">+3.4%</span></td><td><span class="pos">+11.5%</span></td><td style="color:#64748b">no §9 index (capital markets)</td></tr>
+<tr><td>FACT</td><td>803.45</td><td><span class="neg">−1.10%</span></td><td><span class="pos">+2.41%</span></td><td>52.1</td><td>43.4</td><td><span class="pos">+1.4%</span></td><td><span class="pos">+5.7%</span></td><td style="color:#64748b">no §9 index (chemicals)</td></tr>
+<tr><td>BIOCON</td><td>418.90</td><td><span class="neg">−2.01%</span></td><td><span class="neg">−2.58%</span></td><td>59.6</td><td>43.1</td><td><span class="pos">+4.4%</span></td><td><span class="pos">+12.5%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>JUBLPHARMA</td><td>1,173.35</td><td><span class="neg">−0.79%</span></td><td><span class="pos">+1.58%</span></td><td>68.8</td><td>42.4</td><td><span class="pos">+10.2%</span></td><td><span class="pos">+18.2%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>MINDACORP</td><td>815.90</td><td><span class="pos">+0.18%</span></td><td><span class="pos">+1.82%</span></td><td>67.3</td><td>42.2</td><td><span class="pos">+7.8%</span></td><td><span class="pos">+15.3%</span></td><td>Auto · <b style="color:#dc2626">Both down</b></td></tr>
+<tr><td>DATAPATTNS</td><td>5,225.60</td><td><span class="pos">+0.15%</span></td><td><span class="pos">+3.11%</span></td><td>68.5</td><td>41.8</td><td><span class="pos">+10.3%</span></td><td><span class="pos">+20.9%</span></td><td>Capital Goods · <b style="color:#dc2626">Both down</b></td></tr>
+<tr><td>ATHERENERG</td><td>2,160.60</td><td><span class="pos">+0.03%</span></td><td><span class="neg">−0.66%</span></td><td>75.1</td><td>40.2</td><td><span class="pos">+5.5%</span></td><td><span class="pos">+16.3%</span></td><td>Auto · <b style="color:#dc2626">Both down</b></td></tr>
+<tr><td>NATCOPHARM</td><td>863.25</td><td><span class="pos">+0.25%</span></td><td><span class="pos">+3.35%</span></td><td>51.6</td><td>38.7</td><td><span class="pos">+4.4%</span></td><td><span class="pos">+6.6%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>FORTIS</td><td>907.60</td><td><span class="pos">+0.18%</span></td><td><span class="pos">+1.44%</span></td><td>58.2</td><td>38.5</td><td><span class="pos">+3.9%</span></td><td><span class="pos">+11.7%</span></td><td>Hospitals · <b style="color:#16a34a">Both up</b></td></tr>
+<tr><td>PPLPHARMA</td><td>271.21</td><td><span class="pos">+0.04%</span></td><td><span class="pos">+1.96%</span></td><td>73.2</td><td>38.3</td><td><span class="pos">+4.6%</span></td><td><span class="pos">+13.8%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>HAL</td><td>5,678.00</td><td><span class="neg">−0.86%</span></td><td><span class="pos">+4.64%</span></td><td>70.9</td><td>37.6</td><td><span class="pos">+3.4%</span></td><td><span class="pos">+10.9%</span></td><td>Capital Goods · <b style="color:#dc2626">Both down</b></td></tr>
+<tr><td>NEULANDLAB</td><td>23,675.00</td><td><span class="neg">−0.80%</span></td><td><span class="pos">+3.16%</span></td><td>67.2</td><td>37.6</td><td><span class="pos">+6.1%</span></td><td><span class="pos">+12.8%</span></td><td>Pharma · <b style="color:#d97706">Price only</b></td></tr>
+<tr><td>URBANCO</td><td>200.67</td><td><span class="neg">−2.96%</span></td><td><span class="pos">+4.87%</span></td><td>65.6</td><td>35.9</td><td><span class="pos">+4.1%</span></td><td><span class="pos">+17.1%</span></td><td style="color:#64748b">no §9 index (consumer services)</td></tr>
+</table></div><ul>
+<li><b>Fresh Entry: 11 of 20 rose.</b> Jubilant Ingrevia tops it (98.2). 10 fail the three-week trend test (HOMEFIRST, BOSCHLTD, MMTC, ABREL, OLECTRA, UNITDSPR, CLEAN, SAGILITY, ASTRAL, LICHSGFIN). ABREL ranks 13th with a score of 6.2: the pack sorts scores as text, so ignore its position. † Bosch's score and trend flag rest on split-distorted data. [Certain] on the list; [Likely] on the reason</li>
+<li><b>Overlap:</b> none — no stock is in both lists. [Certain]</li>
+<li><b>Momentum vs §9 sector quadrants:</b> 9 of 20 are in price-only sectors (all Pharma), 2 in both-up sectors (Aster DM, Fortis), 5 in both-down sectors (FORCEMOT, MINDACORP, ATHERENERG, DATAPATTNS, HAL), 1 breadth-ahead (CYIENT), 3 with no §9 index. Against the universe: price-only is 45% of the list vs 30.0% of 516 stocks (about 1.5×); both-down 25% vs 28.1% (about 0.9×). [Certain] on the counts; [Likely] on the universe base. One day and 20 names show consistency, not correlation</li>
+<li><b>Trend leaders held up:</b> 8 of 20 rose (40%), against 137 of 516 stocks (27%). All 20 are still above their 20-DMA. [Certain]</li>
+</ul>
+  </div>
+</section>
+<section id="s12">
+  <div class="hdr"><span><span class="grp">C · The Structure</span>§12 · FII / DII Flows</span></div>
+  <div class="body">
+<h3>12a. Daily Flows (₹ Cr)</h3><div class="tblwrap"><table class=""><tr><th>Date</th><th>FII Buy</th><th>FII Sell</th><th>FII Net</th><th>DII Buy</th><th>DII Sell</th><th>DII Net</th></tr>
+<tr><td>24-Dec *</td><td>7,177</td><td>9,032</td><td><span class="neg">−1,855</span></td><td>14,493</td><td>12,282</td><td><span class="pos">+2,211</span></td></tr>
+<tr><td>23-Dec *</td><td>10,368</td><td>10,354</td><td><span class="pos">+14</span></td><td>12,905</td><td>12,745</td><td><span class="pos">+161</span></td></tr>
+<tr><td>22-Dec *</td><td>11,543</td><td>14,077</td><td><span class="neg">−2,534</span></td><td>15,437</td><td>12,105</td><td><span class="pos">+3,331</span></td></tr>
+<tr><td>21-Dec *</td><td>13,769.35</td><td>23,199.02</td><td><span class="neg">−9,430</span></td><td>21,493.93</td><td>13,839.29</td><td><span class="pos">+7,655</span></td></tr>
+<tr><td>18-Dec</td><td>34,773.36</td><td>30,647.19</td><td><span class="pos">+4,126</span></td><td>22,763.41</td><td>22,914.20</td><td><span class="neg">−151</span></td></tr>
+<tr><td>17-Dec</td><td>14,220.80</td><td>12,748.14</td><td><span class="pos">+1,473</span></td><td>15,790.01</td><td>14,439.52</td><td><span class="pos">+1,350</span></td></tr>
+<tr><td>16-Dec</td><td>15,165.96</td><td>13,181.55</td><td><span class="pos">+1,984</span></td><td>16,890.94</td><td>17,317.30</td><td><span class="neg">−426</span></td></tr>
+<tr><td>15-Dec</td><td>16,772.64</td><td>15,704.44</td><td><span class="pos">+1,068</span></td><td>11,557.60</td><td>14,033.55</td><td><span class="neg">−2,476</span></td></tr>
+<tr><td>14-Dec</td><td>15,806.22</td><td>14,064.23</td><td><span class="pos">+1,742</span></td><td>14,303.37</td><td>13,491.04</td><td><span class="pos">+812</span></td></tr>
+<tr><td>11-Dec</td><td>13,120.61</td><td>13,565.06</td><td><span class="neg">−444</span></td><td>15,314.10</td><td>14,041.78</td><td><span class="pos">+1,272</span></td></tr>
+</table></div><h3>12b. Trend Comparison (₹ Cr)</h3><div class="tblwrap"><table class=""><tr><th>Window</th><th>FII net</th><th>DII net</th><th>Basis</th></tr>
+<tr><td>Latest (24-Dec)</td><td><span class="neg">−1,855</span></td><td><span class="pos">+2,211</span></td><td>1 session</td></tr>
+<tr><td>This week (21–24 Dec)</td><td><span class="neg">−13,805</span></td><td><span class="pos">+13,357</span></td><td>4 sessions</td></tr>
+<tr><td>Last week (14–18 Dec)</td><td><span class="pos">+10,393</span></td><td><span class="neg">−890</span></td><td>5 sessions</td></tr>
+<tr><td>Dec MTD</td><td><span class="neg">−4,665</span></td><td><span class="pos">+38,163</span></td><td>pack MTD to 18-Dec plus 21–24 Dec</td></tr>
+</table></div><p class="datanote">* NSE provisional figures. 22-, 23- and 24-Dec as supplied by the owner (whole rupees crore); 23-Dec matches the Kotak Neo and Trendlyne figures used in the 23-Dec edition. 21-Dec as printed in the 22-Dec edition; the owner's message was cut off at that row and agrees as far as it goes. The pipeline table still ends at 18-Dec.</p><ul>
+<li><b>FII selling returned:</b> −₹1,855 Cr after +₹14 Cr. Four-session total −₹13,805 Cr. [Certain] — arithmetic</li>
+<li><b>DIIs absorbed almost all of it:</b> +₹13,357 Cr over the same four sessions, 97% of the FII sale. [Certain] — arithmetic</li>
+<li><b>Turnover thinned further:</b> FII purchases of ₹7,177 Cr are the lowest in the table, below 23-Dec's ₹10,368 Cr. [Certain]</li>
+<li><b>Net flow was positive (+₹356 Cr) and the market still fell 0.96%.</b> Selling came from sources the cash-market tally does not capture well, such as derivatives hedges before the holiday. [Guessing]</li>
+<li><b>December is now a net FII sale</b> (−₹4,665 Cr) against DII +₹38,163 Cr. Last week the FII side was +₹10,393 Cr. [Certain] — arithmetic</li>
+</ul>
+  </div>
+</section>
+<!-- ================= D. THE FORWARD VIEW ================= -->
+<section id="s13">
+  <div class="hdr"><span><span class="grp">D · The Forward View</span>§13 · What Changed Today</span></div>
+  <div class="body">
+<ul>
+<li><b>Regime:</b> Constructive 61.5 → Neutral 40.8 (−20.7), band changed. Breadth 53.2 → 24.0; Momentum 69.8 → 17.0; Trend 81.5 → 76.3; Flow 42.5 → 41.7; Volatility 48.6 → 48.2.</li>
+<li><b>Breadth:</b> Nifty 500 A/D 1.42 → 0.34 (291 : 205 → 128 : 372); %&gt;20DMA 30.2% → 25.4%. Nifty 50 26 : 22 → 8 : 42; %&gt;20DMA 30% → 24%.</li>
+<li><b>Flows:</b> FII +₹14 Cr → −₹1,855 Cr; DII +₹161 Cr → +₹2,211 Cr.</li>
+<li><b>Volatility:</b> India VIX 13.07 → 12.66 (−3.19%). ATR 1.18% → 1.19% of price.</li>
+<li><b>Sectors:</b> best 1M Pharma (<span class="pos">+8.68%</span>); worst 1M FMCG (<span class="neg">−5.12%</span>; the pack names Media on its calendar basis). Biggest 5-session breadth gain Metal (+6); biggest loss Realty (−40).</li>
+</ul><div class="tblwrap"><table class=""><tr><th>Index</th><th>1D on 23-Dec</th><th>1D on 24-Dec</th><th>Since 18-Dec</th></tr>
+<tr><td>Nifty 50</td><td><span class="pos">+0.24%</span></td><td><span class="neg">−0.96%</span></td><td><span class="neg">−1.74%</span></td></tr>
+<tr><td>Bank</td><td><span class="pos">+0.40%</span></td><td><span class="neg">−0.02%</span></td><td><span class="neg">−1.46%</span></td></tr>
+<tr><td>Nifty 500</td><td><span class="pos">+0.37%</span></td><td><span class="neg">−0.90%</span></td><td><span class="neg">−1.90%</span></td></tr>
+<tr><td>Nifty Midcap 100</td><td><span class="pos">+0.30%</span></td><td><span class="neg">−0.94%</span></td><td><span class="neg">−2.55%</span></td></tr>
+<tr><td>Nifty Smallcap 100</td><td><span class="pos">+1.22%</span></td><td><span class="neg">−0.45%</span></td><td><span class="neg">−1.31%</span></td></tr>
+<tr><td>IT</td><td><span class="neg">−1.28%</span></td><td><span class="neg">−2.38%</span></td><td><span class="neg">−3.40%</span></td></tr>
+<tr><td>FMCG</td><td><span class="pos">+0.62%</span></td><td><span class="neg">−2.09%</span></td><td><span class="neg">−3.11%</span></td></tr>
+<tr><td>Realty</td><td><span class="pos">+1.02%</span></td><td><span class="neg">−1.94%</span></td><td><span class="neg">−1.50%</span></td></tr>
+<tr><td>Pharma</td><td><span class="pos">+0.60%</span></td><td><span class="neg">−0.55%</span></td><td><span class="neg">−0.69%</span></td></tr>
+</table></div><h3>Scorecard on the 23-Dec action plan</h3><ul>
+<li><b>Right:</b> "If A/D falls back below 0.7 tomorrow, treat today as a bounce inside a decline" — A/D 0.34.</li>
+<li><b>Right:</b> "Circuit-day moves without earnings or orders often fade" (JBM Auto, Olectra, Bosch) — JBM Auto −2.44%, Olectra −5.83%, Bosch −11.31%.</li>
+<li><b>Right:</b> "₹220 is the line for Capri Global" — it closed at ₹216.10 (−4.28%), below the line.</li>
+<li><b>Right:</b> IT — "no reason to buy the dip before results guidance" — IT fell 2.38%, 0 : 10.</li>
+<li><b>Right:</b> "Expect thin volume" — FII purchases fell to ₹7,177 Cr, the lowest in two weeks.</li>
+<li><b>Partly right:</b> "Support 25,312, then 25,248" — 25,312 broke; 25,248 held by 5 points (low 25,253).</li>
+<li><b>Not met:</b> "A close above 25,563 with A/D above 1 would confirm the turn."</li>
+<li><b>Wrong:</b> "A US close within ±0.5% leaves India neutral" — the S&amp;P 500 rose 0.82%, and India fell 0.96% anyway.</li>
+<li><b>Wrong:</b> "The Nasdaq close tonight is the first input" for IT — the Nasdaq rose 1.14% and IT fell 2.38%.</li>
+</ul><p class="note">Wrong: the two US-linked calls. Details in Notes.</p>
+  </div>
+</section>
+<section id="notes">
+  <div class="hdr"><span><span class="grp">Reference</span>Data notes &amp; corrections · tap to expand</span></div>
+  <div class="body collapsed">
+<p class="note">Everything here is a correction, a provisional-data flag or an integrity note.</p>
+<h3>Corrections to earlier editions</h3>
+<ul>
+<li><b>23-Dec §3, US input:</b> two cards treated the US session as the main input for India (a ±0.5% US close leaving India neutral; the Nasdaq close as the first input for IT). The US rose strongly and India fell on local selling. No factual error was found in the 23-Dec figures.</li>
+<li><b>23-Dec India VIX change:</b> printed as −2.28%; DSIJ prints −2.32%. Both round from the same close (13.07); the difference is the unrounded previous close used.</li>
+</ul>
+<h3>Provisional, live and missing data — this edition</h3>
+<ul>
+<li><b>FII/DII:</b> the pipeline's latest flow row is 18-Dec (pack quality <code>latest_date</code>), four sessions old. 24-Dec, 23-Dec and 22-Dec are the owner's figures: 24-Dec FII 7,177 / 9,032 / −1,855; DII 14,493 / 12,282 / +2,211. The 21-Dec row in the owner's message was cut off after the FII side began; the 22-Dec edition's figures are used and agree with what is shown. Regime Flow and the composite are rebuilt on these figures.</li>
+<li><b>MCX:</b> live at 20:43 IST, not closes. Previous closes are Kite's 23-Dec closes.</li>
+<li><b>Futures OI:</b> read the same evening, so provisional. No option-chain walls were captured this edition.</li>
+<li><b>India VIX:</b> 12.66 from NSE bhavcopy (−3.19%, on an unrounded previous close of 13.0775); open, high and low match the owner's reading. The pack's VIX (13.39, −0.77) is 18-Dec's.</li>
+<li><b>Sensex:</b> the pack's 82,141.19 (−0.99%) differs from BSE's 82,179.20 (−0.95%). The BSE figure is used (Kite, HDFC Sky, ad-hoc-news).</li>
+<li><b>Market breadth sources differ:</b> NSE bhavcopy 1,418 : 2,209 (3,747 stocks); DSIJ 1,518 : 2,100 (3,737); HDFC Sky's BSE count about 1,850 : 2,339. The bhavcopy figure is used.</li>
+<li><b>Bhavcopy top-movers anomaly:</b> the <code>get_top_movers</code> list showed DMART at −30.85%. <code>get_bulk_quote</code> for DMART, dated 24-Dec, gives −1.04%, matching the database, and no corporate action is listed. The top-movers figure is not used.</li>
+</ul>
+<h3>Split and bonus distortion (Bosch)</h3>
+<ul>
+<li><b>Indicators:</b> <code>daily_prices</code> is adjusted only from 16-Dec, so Bosch's RSI (11.7), ADX (57.3), volume multiple (17.87×) and distance from the 20-day average (−92.1%) in the pack are wrong. They are marked n/m or recomputed.</li>
+<li><b>Breadth:</b> Bosch still counts below all its averages in <code>index_breadth</code>. At ₹2,900 it is above its split-adjusted 20-day average (about ₹2,800). Auto %&gt;20DMA would be 33% (5 of 15), not 27%; the tables show the database values.</li>
+<li><b>Fix needed in the pipeline:</b> re-adjust the full price history on an ex-date, then recompute indicators.</li>
+</ul>
+<h3>Search coverage — this edition</h3>
+<ul>
+<li><b>Results calendar:</b> no 24-Dec results calendar was fetched (holiday eve). No company in the database had a result in the press coverage read. One calendar can be incomplete in any case.</li>
+<li><b>Two query types</b> were run for MMTC, Home First and LIC Housing Finance (company + shares + date; the day's volume and gainers lists). No catalyst was found. Clean Science got one query only.</li>
+<li><b>Source conflicts, shown not resolved:</b> Hang Seng (+0.5% half day, AP; +2.17%, SquawkNews) and Shanghai (+0.1% or −1.12%); SquawkNews also prints Nikkei −1.0% in one line and +0.7% in another. Brent ($88.45 or about $90). Rupee (92.93 close or 92.84 morning). Jubilant Ingrevia's intraday gain (15.3% to 20%).</li>
+<li><b>Not captured:</b> GIFT Nifty evening level, US 24-Dec close, Carlsberg India's listing price, IPO subscription figures, option-chain walls.</li>
+</ul>
+<h3>Data-integrity notes</h3>
+<ul>
+<li><b>Closing auction:</b> 25,263.65 is the close of Kite's 15:15 bar. The official close is 25,280.40.</li>
+<li><b>Closing-price check:</b> 160 stock-move mentions checked against <code>daily_prices</code> (close-to-close, ±0.02): 136 matched, 0 real mismatches. The other 24 are false positives: seven MCX commodity rows read as the MCX stock; list cells where several stocks share one line (the validator reads the first move for every name); the 23-Dec Bosch move quoted on purpose; "BSE" as an exchange name; and the DMART top-movers anomaly quoted in these notes. 74 quoted stocks were also checked with NSE bhavcopy <code>get_bulk_quote</code>: all dated 24-Dec and equal to the database move. No 24-Dec ex-dates for SJVN, HUL, ITC, United Spirits, Tech Mahindra or Lodha. Headline figures matched bhavcopy: Nifty 25,280.40, Bank Nifty 62,977.10, India VIX 12.66, all-NSE breadth 1,418 : 2,209.</li>
+<li><b>Pack coverage:</b> <code>s6_structure</code> has 6 broad and 14 sector indices; Nifty 200, Midcap 150, Capital Goods and Hospitals are computed separately (the last two from NSE bhavcopy). Pack 1M and 3M use calendar bases and can differ from the session-based figures here (pack 1M Pharma +11.27% against +8.68% session-based).</li>
+<li><b>Pack sorting:</b> §11 Fresh Entry sorts scores as text, so ABREL (6.2) appears 13th among scores of 43–98. Shown as published.</li>
+<li><b>Trading calendar:</b> 3D back 21-Dec, 5D back 17-Dec, 1M 25-Nov, 3M 22-Sep. No bar for 24-Nov (inferred holiday). 25-Dec is a holiday; the next session is 28-Dec.</li>
+<li><b>Universe base in §11:</b> quadrant shares use <code>instruments.industry</code>, one quadrant per industry (Healthcare as Pharma, Financial Services as Fin Service). An approximation: Hospitals, Bank and PSU Bank sit in other quadrants today.</li>
+</ul>
+  </div>
+</section>
+</main>
+<script>
+  document.querySelectorAll('section > .hdr').forEach(h => {
+    h.addEventListener('click', () => { h.nextElementSibling.classList.toggle('collapsed'); });
+  });
+  document.querySelectorAll('table').forEach(table => {
+    const headers = table.querySelectorAll('th');
+    headers.forEach((th, idx) => {
+      th.addEventListener('click', () => {
+        const rows = Array.from(table.querySelectorAll('tr')).slice(1);
+        const asc = th.dataset.asc !== 'true';
+        headers.forEach(h => h.dataset.asc = '');
+        th.dataset.asc = asc;
+        rows.sort((a, b) => {
+          let x = a.children[idx]?.innerText.replace(/[^0-9.\-]/g,'') || a.children[idx]?.innerText || '';
+          let y = b.children[idx]?.innerText.replace(/[^0-9.\-]/g,'') || b.children[idx]?.innerText || '';
+          const nx = parseFloat(x), ny = parseFloat(y);
+          if (!isNaN(nx) && !isNaN(ny)) return asc ? nx - ny : ny - nx;
+          return asc ? x.localeCompare(y) : y.localeCompare(x);
+        });
+        rows.forEach(r => table.appendChild(r));
+      });
+    });
+  });
+  const sections = ['dash','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','notes'];
+  const navLinks = document.querySelectorAll('#navbar a');
+  window.addEventListener('scroll', () => {
+    let current = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  });
+</script>
+</body>
+</html>
