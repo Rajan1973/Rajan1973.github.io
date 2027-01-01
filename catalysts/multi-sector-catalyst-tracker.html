@@ -2430,7 +2430,7 @@ function render() {
  });
 
  const sorted = [...filtered].sort((a, b) => {
- return sortNewestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+ return (sortNewestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || (({ High: 0, Medium: 1 }[a.conviction] ?? 2) - ({ High: 0, Medium: 1 }[b.conviction] ?? 2)); // same date: High, Medium, then the rest
  });
  document.getElementById("count").textContent =
  `Showing ${sorted.length} of ${events.length} events (${sortNewestFirst ? "latest → oldest" : "oldest → newest"})`;
